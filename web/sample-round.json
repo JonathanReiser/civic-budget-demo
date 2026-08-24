@@ -1,0 +1,863 @@
+{
+  "format": "civic-budget-record-v1",
+  "publishedAt": "2026-08-24T19:18:04.097Z",
+  "note": "Demo round — fictional residents, real arithmetic.",
+  "entries": [
+    {
+      "index": 0,
+      "timestamp": "2026-08-24T19:18:01.578Z",
+      "type": "roll",
+      "data": {
+        "rollHash": "dee3b217f547b890840b23cc65d8a4b3357c1a9fa0c73d5fc337d79782f071f6",
+        "count": 40,
+        "commitments": [
+          "12ac942738123da7c541b9482661674b32521ce355c0102bf5bd47ae2bbc5f36",
+          "1739326549bd2307462ad542c4df474fb35ee899874242cf139adb9b7575e8f4",
+          "17454f43b1e83d049b9f86179d60d1cc16a67b6d5d6a3000238ffeef953f2de4",
+          "1933c467882a7dfe865a49a51ee647336bb2f051e5cb5a797404a503b43a58f3",
+          "1a99644fc604f707d170696874aa69109c58266edf7787a7b61d48a1801c20c3",
+          "29fea09f59332be090579b9b2e1e0cae21d8f91c152363d118a2c677f2d96891",
+          "2e7309c56c7f264dd911a4fbe517c20ad72c8f432260e55951abe8fb5be06814",
+          "3dd2d24bcf7f105679424e7fe7fbe0aaea86b812d18e893dc1ef6541900809b5",
+          "41d6d06c379f451bc773ae2156c8c7d750f6f0b86aeb1ae432deff41c5a70395",
+          "431e45eb204c6a9a3f78b98a53bd7d998e8c82a3de70b4551d7d637aca3de536",
+          "43e06111b8548e7ad66470a9fbbddda697dcd8833f6522a5af5108dd10394bf3",
+          "49a0247fdc652ccd52e524656ebd141a353e3956501231481e281ebb7e3d9c25",
+          "56ca5098f21e885aaac5f83862fb0f2e16d219e5b765b677f5a15994207759da",
+          "5d5ea017025c8801090d5b4007e44900aa2d14262eb3fff471541a4450ff36ae",
+          "87b1497984c142d6f13c2c8132fcdd7a27ed6549d9603392399f85d88d5ba2a0",
+          "899089ebabe3ddd7768682861772e82a62f08344865ae6e65fb411870de7b161",
+          "912cea59bf1e6086a2c766e21e744cc387f3c7ff7f315422239991a4fa1f2aeb",
+          "912ef728e1135071369353bf6e42a80665bba60eb5b66734a69b15f25cba2e1b",
+          "931a8109c36f835745165629757af7369ecb64939d2943e207fffeead7330f68",
+          "9c81b4a7bd5bf78738aef26a8f936ba0131e049273806c8fe217b558df36e9e1",
+          "9ec2107ccf32f554e8525b93471c90d27dffa0727d491bdd4bc7411847a38fd8",
+          "a4ab7145c0c4502978c8d50d03e8c35aebf77f0414f160dc7636b25f40eab322",
+          "a7f4f643944ddac17f1cb6c161ed1470ba3ae7e40d9f3006b3c5941481b64365",
+          "b12a0c46a73f25840ca0e845e6cbd2031c789ae18449668abf479e6262643a06",
+          "b35ce5304b8fc0e7f12765d87bf858710451523b43bfba1039ba58be79dd858d",
+          "b681106c250f25adddaa049fbe7d4b98832df4b03cccde2cff985c6f31a86d55",
+          "bcd0ac83fc65e84e32dd887ddaf9bb3b76ed88ddcda703fff1b7b5ac49a98d34",
+          "bfc42c68a56024d5fcc603578c1547c66261986897bb2eafaeb6e07b0f0c6eae",
+          "c3a2d4429b3101fd558cda437e850e74cc8e8d933a66ea65dcfb5d3ca6597abf",
+          "c3a823f11d328f5bb8cdb674d068d2675c6245f48414590489784355f06be0a3",
+          "c3ce2b8e9a7ccc036bd155eb5aaf2463f02c743189a9fa549808bc2430a631e4",
+          "c4492ec149d1b99939aae5202ed85bed7f173527a4b74cb58f69ed78bd45de31",
+          "c4f90b2f66b573647bad32933926c76fc3708710759684836031d27028dead9a",
+          "c80d69999e872f07278888213f277f1066aca8b1adac95e4dc2c4976bb556c5c",
+          "d06d2380bb1eddf3a448daff2907ac47b446ffb11f0e37214f18b3d5013527c2",
+          "d7bc2c8295cac5db77b5ce989eae440ce1782654ebacedc3e8ed52b3f5b71ea4",
+          "e58d09787cca44b9eae901a8f9e870e786137bf14c7eb920527598b5308cb23b",
+          "e65939771d15062c34d43c97a038a9aa7466838dd3f9da9757bb0869d3aada3d",
+          "f15df40864cc03a952d4371d4e15d6d7a1c31135aa2b534fcd227671894c6abe",
+          "fd733bc3da5778bcfc5c786c4bc9f51461d8fac8ca83330cfb2177b7a60e446b"
+        ],
+        "challengeClosesAt": "2026-09-07T17:00:00Z",
+        "challengeContact": "R. Okonkwo, association secretary, Thursdays 6-8pm at the library",
+        "changeFromPrevious": null
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f51ceddc1d895dd32fe1e1bc4b53f8edd48e33ae1f8fb1fcd01a94ab8db8c93a"
+    },
+    {
+      "index": 1,
+      "timestamp": "2026-08-24T19:18:01.579Z",
+      "type": "commit",
+      "data": {
+        "protocol": "participatory-budget-v1",
+        "rollHash": "dee3b217f547b890840b23cc65d8a4b3357c1a9fa0c73d5fc337d79782f071f6",
+        "proposals": [
+          {
+            "id": "benches",
+            "title": "Dog park benches",
+            "cost": 2000
+          },
+          {
+            "id": "lighting",
+            "title": "Dog park lighting",
+            "cost": 1500
+          },
+          {
+            "id": "fence",
+            "title": "Dog park fence",
+            "cost": 1500
+          },
+          {
+            "id": "garden",
+            "title": "Community garden tools",
+            "cost": 1500
+          },
+          {
+            "id": "snacks",
+            "title": "After-school snacks",
+            "cost": 1500
+          }
+        ],
+        "budget": 5000,
+        "closesAt": "2026-09-21T20:00:00Z",
+        "bindingRule": "most-votes-first-v1",
+        "shadowRule": "method-of-equal-shares-v1",
+        "shadowCompletion": false,
+        "commitmentHash": "d4fae09f04917ca85fe318abc8e62589998cf76933bfe7136ef8f7d164db8f14"
+      },
+      "prevHash": "f51ceddc1d895dd32fe1e1bc4b53f8edd48e33ae1f8fb1fcd01a94ab8db8c93a",
+      "hash": "1170ac7ee8187afe45aca522889680749ff5dc7d9df31e83aaaa5f35e4e0dcde"
+    },
+    {
+      "index": 2,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "899089ebabe3ddd7768682861772e82a62f08344865ae6e65fb411870de7b161",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "1170ac7ee8187afe45aca522889680749ff5dc7d9df31e83aaaa5f35e4e0dcde",
+      "hash": "1bbd029c2758717f3cd8d65059392d80df2d6cf8ef98d4cd4de13e1170f62d89"
+    },
+    {
+      "index": 3,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "e58d09787cca44b9eae901a8f9e870e786137bf14c7eb920527598b5308cb23b",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "1bbd029c2758717f3cd8d65059392d80df2d6cf8ef98d4cd4de13e1170f62d89",
+      "hash": "3ad791b18a5501a1f66e3017c1a67be4260fff4f6fdff4f20d93e1681935a901"
+    },
+    {
+      "index": 4,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "17454f43b1e83d049b9f86179d60d1cc16a67b6d5d6a3000238ffeef953f2de4",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "3ad791b18a5501a1f66e3017c1a67be4260fff4f6fdff4f20d93e1681935a901",
+      "hash": "5f9c32c8ca6ee7cac73ebb11f280ba03aa25cd4f196a0e580ce6bfe819a208e4"
+    },
+    {
+      "index": 5,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "c3a2d4429b3101fd558cda437e850e74cc8e8d933a66ea65dcfb5d3ca6597abf",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "5f9c32c8ca6ee7cac73ebb11f280ba03aa25cd4f196a0e580ce6bfe819a208e4",
+      "hash": "c1436aa36a68daaac05691e26fa4a4f67dcaaf92cbb5e19af428e2d57def563c"
+    },
+    {
+      "index": 6,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "2e7309c56c7f264dd911a4fbe517c20ad72c8f432260e55951abe8fb5be06814",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "c1436aa36a68daaac05691e26fa4a4f67dcaaf92cbb5e19af428e2d57def563c",
+      "hash": "5616e16afa18e7fe5125fcb1e4ebcdbce48ea90c651338002398131c36f83549"
+    },
+    {
+      "index": 7,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "41d6d06c379f451bc773ae2156c8c7d750f6f0b86aeb1ae432deff41c5a70395",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "5616e16afa18e7fe5125fcb1e4ebcdbce48ea90c651338002398131c36f83549",
+      "hash": "694cd8acb3c1f02e962bc2f2f6239c27006debd5f497fee7896ded1523f33180"
+    },
+    {
+      "index": 8,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "b35ce5304b8fc0e7f12765d87bf858710451523b43bfba1039ba58be79dd858d",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "694cd8acb3c1f02e962bc2f2f6239c27006debd5f497fee7896ded1523f33180",
+      "hash": "d8f27c3d8bd026fe9d06ca40fbdc959bd0345b7269f0ec6050764bb961d03b57"
+    },
+    {
+      "index": 9,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "bcd0ac83fc65e84e32dd887ddaf9bb3b76ed88ddcda703fff1b7b5ac49a98d34",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "d8f27c3d8bd026fe9d06ca40fbdc959bd0345b7269f0ec6050764bb961d03b57",
+      "hash": "4c1703168f56e0adbff9c27afb841eeb8d96885ec485f61d89c0e6dbdba596c6"
+    },
+    {
+      "index": 10,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "12ac942738123da7c541b9482661674b32521ce355c0102bf5bd47ae2bbc5f36",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "4c1703168f56e0adbff9c27afb841eeb8d96885ec485f61d89c0e6dbdba596c6",
+      "hash": "b3072c0a5fe902cdfbecb18762ca7544ae5e1ec935e31f997c6c7c6cc7c7b4bb"
+    },
+    {
+      "index": 11,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "c3ce2b8e9a7ccc036bd155eb5aaf2463f02c743189a9fa549808bc2430a631e4",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "b3072c0a5fe902cdfbecb18762ca7544ae5e1ec935e31f997c6c7c6cc7c7b4bb",
+      "hash": "0923ef3fbd441ecafd2b0fa0b78372c62f30be4f77c69dc67c12d098d4341802"
+    },
+    {
+      "index": 12,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "43e06111b8548e7ad66470a9fbbddda697dcd8833f6522a5af5108dd10394bf3",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "0923ef3fbd441ecafd2b0fa0b78372c62f30be4f77c69dc67c12d098d4341802",
+      "hash": "75de90b85a28504139bdf2f99e50db2c0bca28f7d3ce81158dea3cc1f2c883e8"
+    },
+    {
+      "index": 13,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "c4f90b2f66b573647bad32933926c76fc3708710759684836031d27028dead9a",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "75de90b85a28504139bdf2f99e50db2c0bca28f7d3ce81158dea3cc1f2c883e8",
+      "hash": "e3ae0b72597e9dde2fb072c8db22d5f2c669102bb256ece24bfa10285b7c0285"
+    },
+    {
+      "index": 14,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "931a8109c36f835745165629757af7369ecb64939d2943e207fffeead7330f68",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "e3ae0b72597e9dde2fb072c8db22d5f2c669102bb256ece24bfa10285b7c0285",
+      "hash": "1a8932f2933ceba32a3ca345efd1c200152b0d248360715a9e291956e1b659f7"
+    },
+    {
+      "index": 15,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "c4492ec149d1b99939aae5202ed85bed7f173527a4b74cb58f69ed78bd45de31",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "1a8932f2933ceba32a3ca345efd1c200152b0d248360715a9e291956e1b659f7",
+      "hash": "f6686dcfefbedd93efb51376e5c10618500702799d30b414e18f0f7252b2cff3"
+    },
+    {
+      "index": 16,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "c3a823f11d328f5bb8cdb674d068d2675c6245f48414590489784355f06be0a3",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "f6686dcfefbedd93efb51376e5c10618500702799d30b414e18f0f7252b2cff3",
+      "hash": "797fa04cfd3f5ed9303c69511af74719cc568c9aa19917a21a14113fac17b90a"
+    },
+    {
+      "index": 17,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "49a0247fdc652ccd52e524656ebd141a353e3956501231481e281ebb7e3d9c25",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "797fa04cfd3f5ed9303c69511af74719cc568c9aa19917a21a14113fac17b90a",
+      "hash": "78a5edfe4546050ad537122da691b81830d59ce5b5bd4734dec9ac479af8e9f1"
+    },
+    {
+      "index": 18,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "9ec2107ccf32f554e8525b93471c90d27dffa0727d491bdd4bc7411847a38fd8",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "78a5edfe4546050ad537122da691b81830d59ce5b5bd4734dec9ac479af8e9f1",
+      "hash": "65405ccb6f545348826b12a1c221a0597e29972f8d6237dbb3963e44d4ba1fd7"
+    },
+    {
+      "index": 19,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "f15df40864cc03a952d4371d4e15d6d7a1c31135aa2b534fcd227671894c6abe",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "65405ccb6f545348826b12a1c221a0597e29972f8d6237dbb3963e44d4ba1fd7",
+      "hash": "092a5ebe8f1f4fe591084188e7c05b11a7a83a5b0e839b1b56bc22452ea01d87"
+    },
+    {
+      "index": 20,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "e65939771d15062c34d43c97a038a9aa7466838dd3f9da9757bb0869d3aada3d",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "092a5ebe8f1f4fe591084188e7c05b11a7a83a5b0e839b1b56bc22452ea01d87",
+      "hash": "00763e7b7d797a13900cd00cf390a54ddafacc17037b5816ef8e4c5566d59249"
+    },
+    {
+      "index": 21,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "3dd2d24bcf7f105679424e7fe7fbe0aaea86b812d18e893dc1ef6541900809b5",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "00763e7b7d797a13900cd00cf390a54ddafacc17037b5816ef8e4c5566d59249",
+      "hash": "e8f0f5dfa27eac45138356850b32bbea5e81c2bb92d945cf4679a792331d189d"
+    },
+    {
+      "index": 22,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "d06d2380bb1eddf3a448daff2907ac47b446ffb11f0e37214f18b3d5013527c2",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "e8f0f5dfa27eac45138356850b32bbea5e81c2bb92d945cf4679a792331d189d",
+      "hash": "e652acfc1f528faf1def9686eb31e76cb2f5c9dde3c30777316688799a531ea4"
+    },
+    {
+      "index": 23,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "fd733bc3da5778bcfc5c786c4bc9f51461d8fac8ca83330cfb2177b7a60e446b",
+        "approvals": [
+          "benches",
+          "fence",
+          "lighting"
+        ]
+      },
+      "prevHash": "e652acfc1f528faf1def9686eb31e76cb2f5c9dde3c30777316688799a531ea4",
+      "hash": "f6ba015f7b6e55345ed7d424d58c4d7e72edba1d0204c6eac3ac9d76c8717750"
+    },
+    {
+      "index": 24,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "431e45eb204c6a9a3f78b98a53bd7d998e8c82a3de70b4551d7d637aca3de536",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "f6ba015f7b6e55345ed7d424d58c4d7e72edba1d0204c6eac3ac9d76c8717750",
+      "hash": "dbefb430e0e2b0c49a955a7546f98c96e8167fed4b079a72ef09bfa9cf836702"
+    },
+    {
+      "index": 25,
+      "timestamp": "2026-08-24T19:18:01.603Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "b681106c250f25adddaa049fbe7d4b98832df4b03cccde2cff985c6f31a86d55",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "dbefb430e0e2b0c49a955a7546f98c96e8167fed4b079a72ef09bfa9cf836702",
+      "hash": "3fe89b065fc1dc8ef2e8dddf8cdc84adbe14681a0048cf1a5f2fab31fc96189c"
+    },
+    {
+      "index": 26,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "1933c467882a7dfe865a49a51ee647336bb2f051e5cb5a797404a503b43a58f3",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "3fe89b065fc1dc8ef2e8dddf8cdc84adbe14681a0048cf1a5f2fab31fc96189c",
+      "hash": "c12c1b9d7e6911f36c25564a6794515c9a1b695d60e4788102e59bc204611976"
+    },
+    {
+      "index": 27,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "a4ab7145c0c4502978c8d50d03e8c35aebf77f0414f160dc7636b25f40eab322",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "c12c1b9d7e6911f36c25564a6794515c9a1b695d60e4788102e59bc204611976",
+      "hash": "f6e9fdedea907554d5e6c44b626602dd51f2a64a194aab4efc2553bde7267f7d"
+    },
+    {
+      "index": 28,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "56ca5098f21e885aaac5f83862fb0f2e16d219e5b765b677f5a15994207759da",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "f6e9fdedea907554d5e6c44b626602dd51f2a64a194aab4efc2553bde7267f7d",
+      "hash": "cbf2cb8db3bb58ebf4b5067805fe006708006ba0281c73b0b1f6aca48d5734c9"
+    },
+    {
+      "index": 29,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "5d5ea017025c8801090d5b4007e44900aa2d14262eb3fff471541a4450ff36ae",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "cbf2cb8db3bb58ebf4b5067805fe006708006ba0281c73b0b1f6aca48d5734c9",
+      "hash": "57d9e38c1729cb2f66f3f211dc21244d161c1e56953693c8c718eef78c05bd5b"
+    },
+    {
+      "index": 30,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "d7bc2c8295cac5db77b5ce989eae440ce1782654ebacedc3e8ed52b3f5b71ea4",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "57d9e38c1729cb2f66f3f211dc21244d161c1e56953693c8c718eef78c05bd5b",
+      "hash": "9c5dd0b7bec6eec434274c250cb0f6e488f999edd40c25be735006649b75a830"
+    },
+    {
+      "index": 31,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "9c81b4a7bd5bf78738aef26a8f936ba0131e049273806c8fe217b558df36e9e1",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "9c5dd0b7bec6eec434274c250cb0f6e488f999edd40c25be735006649b75a830",
+      "hash": "48030c67399104d6449d16e9db5504a0c3335f190de88be16f5aabbd5d6400e3"
+    },
+    {
+      "index": 32,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "912cea59bf1e6086a2c766e21e744cc387f3c7ff7f315422239991a4fa1f2aeb",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "48030c67399104d6449d16e9db5504a0c3335f190de88be16f5aabbd5d6400e3",
+      "hash": "2db4907df8cc0b2ed6bc90f5291aa443b5835b8a75198fe94c05f7583245e226"
+    },
+    {
+      "index": 33,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "87b1497984c142d6f13c2c8132fcdd7a27ed6549d9603392399f85d88d5ba2a0",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "2db4907df8cc0b2ed6bc90f5291aa443b5835b8a75198fe94c05f7583245e226",
+      "hash": "28c8caa571edd77964a68618869943be9f92f414f938775610a9becceffa70ff"
+    },
+    {
+      "index": 34,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "1a99644fc604f707d170696874aa69109c58266edf7787a7b61d48a1801c20c3",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "28c8caa571edd77964a68618869943be9f92f414f938775610a9becceffa70ff",
+      "hash": "b8ceafadac2cdc33cdb9364b51df1eb88d1fc2b16532af9c1a9ad5c9018715e5"
+    },
+    {
+      "index": 35,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "1739326549bd2307462ad542c4df474fb35ee899874242cf139adb9b7575e8f4",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "b8ceafadac2cdc33cdb9364b51df1eb88d1fc2b16532af9c1a9ad5c9018715e5",
+      "hash": "18ac9e9f387a2ec85afb54ee17dfffb65ee23710b123372f23da054e441d9192"
+    },
+    {
+      "index": 36,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "c80d69999e872f07278888213f277f1066aca8b1adac95e4dc2c4976bb556c5c",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "18ac9e9f387a2ec85afb54ee17dfffb65ee23710b123372f23da054e441d9192",
+      "hash": "d5444ab9ceb02a2ac497706dc7ab6bbc0d577ccb3ef61151f1cac6e7bff64f9f"
+    },
+    {
+      "index": 37,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "a7f4f643944ddac17f1cb6c161ed1470ba3ae7e40d9f3006b3c5941481b64365",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "d5444ab9ceb02a2ac497706dc7ab6bbc0d577ccb3ef61151f1cac6e7bff64f9f",
+      "hash": "4ad6453f48f11a8e501b0551662bf097e2023d6b1f9bbf24fb04ea26ad01cb46"
+    },
+    {
+      "index": 38,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "bfc42c68a56024d5fcc603578c1547c66261986897bb2eafaeb6e07b0f0c6eae",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "4ad6453f48f11a8e501b0551662bf097e2023d6b1f9bbf24fb04ea26ad01cb46",
+      "hash": "4b4bcd5cba7c430e4bcfa8831a2b8421caa9013f0dc846509de29b5f09051d3e"
+    },
+    {
+      "index": 39,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "b12a0c46a73f25840ca0e845e6cbd2031c789ae18449668abf479e6262643a06",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "4b4bcd5cba7c430e4bcfa8831a2b8421caa9013f0dc846509de29b5f09051d3e",
+      "hash": "c4952b4cdf7cfb89931199b1a17fc6eea41ea3a003e71b503505b21e8c9eb2bc"
+    },
+    {
+      "index": 40,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "912ef728e1135071369353bf6e42a80665bba60eb5b66734a69b15f25cba2e1b",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "c4952b4cdf7cfb89931199b1a17fc6eea41ea3a003e71b503505b21e8c9eb2bc",
+      "hash": "2f6f317c813c455f347cdfce3c9d5345812c3d923ce129c821bc9e6628105f34"
+    },
+    {
+      "index": 41,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "ballot",
+      "data": {
+        "voterCommitment": "29fea09f59332be090579b9b2e1e0cae21d8f91c152363d118a2c677f2d96891",
+        "approvals": [
+          "garden",
+          "snacks"
+        ]
+      },
+      "prevHash": "2f6f317c813c455f347cdfce3c9d5345812c3d923ce129c821bc9e6628105f34",
+      "hash": "1f46223b52c4cfe462ea81e663b48595a89a6c30a2857f9cb3b6b4be550c8492"
+    },
+    {
+      "index": 42,
+      "timestamp": "2026-08-24T19:18:01.604Z",
+      "type": "close",
+      "data": {
+        "ballotCount": 40,
+        "ballotSetHash": "4e4b6d24bb840888f07f066f16b07a2a22ec628ee04a10c7df7e8ce69f454863"
+      },
+      "prevHash": "1f46223b52c4cfe462ea81e663b48595a89a6c30a2857f9cb3b6b4be550c8492",
+      "hash": "6b350fbc0a1af93191a7e2386413f41e3ecfd8d7dd8f17e8e6cdf5904ec18bc1"
+    },
+    {
+      "index": 43,
+      "timestamp": "2026-08-24T19:18:04.088Z",
+      "type": "tiebreak",
+      "data": {
+        "ballotSetHash": "4e4b6d24bb840888f07f066f16b07a2a22ec628ee04a10c7df7e8ce69f454863",
+        "rawDraws": [
+          {
+            "value": 33245,
+            "source": "anu-qrng"
+          },
+          {
+            "value": 41943,
+            "source": "math-random-fallback",
+            "detail": "ANU QRNG HTTP 500"
+          },
+          {
+            "value": 23419,
+            "source": "math-random-fallback",
+            "detail": "ANU QRNG HTTP 500"
+          },
+          {
+            "value": 58644,
+            "source": "math-random-fallback",
+            "detail": "ANU QRNG HTTP 500"
+          }
+        ],
+        "nistDraw": {
+          "value": "20FC8D1E3070AC1818533BC87F4CF6DF6DEF0A9C5BDBFB0F70CC99D17844E553CCCA51F8382BE79374E1B9D8F1BD841870C197E0C4F301141EBD5338041E57AF",
+          "source": "nist-beacon",
+          "pulseIndex": 1916362,
+          "timeStamp": "2026-08-24T19:17:00.000Z"
+        },
+        "seed": 2557005448
+      },
+      "prevHash": "6b350fbc0a1af93191a7e2386413f41e3ecfd8d7dd8f17e8e6cdf5904ec18bc1",
+      "hash": "f829c86f600369612ebbcff55fc59499ecbcc7a5c79963f676aba55396392a61"
+    },
+    {
+      "index": 44,
+      "timestamp": "2026-08-24T19:18:04.092Z",
+      "type": "result",
+      "data": {
+        "commitmentHash": "d4fae09f04917ca85fe318abc8e62589998cf76933bfe7136ef8f7d164db8f14",
+        "binding": {
+          "rule": "most-votes-first-v1",
+          "funded": [
+            "fence",
+            "lighting",
+            "benches"
+          ],
+          "steps": [
+            {
+              "proposalId": "fence",
+              "outcome": "funded",
+              "approvals": 22,
+              "cost": 1500,
+              "remainingAfter": 3500
+            },
+            {
+              "proposalId": "lighting",
+              "outcome": "funded",
+              "approvals": 22,
+              "cost": 1500,
+              "remainingAfter": 2000
+            },
+            {
+              "proposalId": "benches",
+              "outcome": "funded",
+              "approvals": 22,
+              "cost": 2000,
+              "remainingAfter": 0
+            },
+            {
+              "proposalId": "garden",
+              "outcome": "skipped",
+              "approvals": 18,
+              "cost": 1500,
+              "remainingAfter": 0,
+              "reason": "does not fit in what is left"
+            },
+            {
+              "proposalId": "snacks",
+              "outcome": "skipped",
+              "approvals": 18,
+              "cost": 1500,
+              "remainingAfter": 0,
+              "reason": "does not fit in what is left"
+            }
+          ],
+          "spent": 5000,
+          "leftover": 0
+        },
+        "shadow": {
+          "rule": "method-of-equal-shares-v1",
+          "funded": [
+            "fence",
+            "garden"
+          ],
+          "steps": [
+            {
+              "proposalId": "fence",
+              "outcome": "funded",
+              "cost": 1500,
+              "pricePerSupporter": 68.18181818181819,
+              "supporterCount": 22
+            },
+            {
+              "proposalId": "garden",
+              "outcome": "funded",
+              "cost": 1500,
+              "pricePerSupporter": 83.33333333333333,
+              "supporterCount": 18
+            }
+          ],
+          "rejected": [
+            {
+              "proposalId": "benches",
+              "outcome": "rejected",
+              "cost": 2000,
+              "supporterCount": 22,
+              "supporterCapacity": 1249.9999999999993,
+              "reason": "its supporters could not cover it from what they had left"
+            },
+            {
+              "proposalId": "lighting",
+              "outcome": "rejected",
+              "cost": 1500,
+              "supporterCount": 22,
+              "supporterCapacity": 1249.9999999999993,
+              "reason": "its supporters could not cover it from what they had left"
+            },
+            {
+              "proposalId": "snacks",
+              "outcome": "rejected",
+              "cost": 1500,
+              "supporterCount": 18,
+              "supporterCapacity": 750,
+              "reason": "its supporters could not cover it from what they had left"
+            }
+          ],
+          "spent": 3000,
+          "leftover": 2000,
+          "perVoter": 125,
+          "budgetMultiplier": 1
+        },
+        "comparison": {
+          "agree": false,
+          "onlyBinding": [
+            "lighting",
+            "benches"
+          ],
+          "onlyShadow": [
+            "garden"
+          ],
+          "bindingSpent": 5000,
+          "shadowSpent": 3000,
+          "divergentCost": 5000
+        }
+      },
+      "prevHash": "f829c86f600369612ebbcff55fc59499ecbcc7a5c79963f676aba55396392a61",
+      "hash": "9acfd0678f95ed8b844061a67f907494c72d303c3d245d1235d06df751c4523a"
+    }
+  ]
+}
