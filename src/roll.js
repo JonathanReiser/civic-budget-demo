@@ -35,14 +35,11 @@
  * added property that the voter, not the operator, is the one who can
  * demonstrate membership.
  */
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
+import { sha256 } from "./sha256.js";
 import { canonicalStringify } from "./canonicalJson.js";
 
 const TOKEN_BYTES = 32;
-
-function sha256(str) {
-  return createHash("sha256").update(str).digest("hex");
-}
 
 /**
  * The published form of one voter's registration. Deliberately NOT

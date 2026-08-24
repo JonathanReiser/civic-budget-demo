@@ -36,15 +36,11 @@
  * nobody — including whoever set the order — can know in advance which way
  * a tie will fall, while every verifier can still reproduce it exactly.
  */
-import { createHash } from "node:crypto";
+import { sha256 } from "./sha256.js";
 
 const BINDING_RULE = "most-votes-first-v1";
 const SHADOW_RULE = "method-of-equal-shares-v1";
 const EPSILON = 1e-9;
-
-function sha256(str) {
-  return createHash("sha256").update(str).digest("hex");
-}
 
 /**
  * The unpredictable-but-reproducible third tie-break key. Lexicographic

@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a budget round</title>
+<!--
+  GENERATED FILE — do not edit web/verify.html by hand.
+  It is built from web/template.html plus the sources in src/ by
+  `node web/build.js`. Editing the output would create a second copy of the
+  counting rules that could drift from the real ones, which is the exact
+  failure this repo exists to argue against.
+
+  Everything is inline on purpose: no fonts, no scripts, no styles from the
+  network. This page must work from a USB stick, on a library computer, with
+  the wifi off.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #eceef0;
+    --surface: #ffffff;
+    --sunk: #e3e6e9;
+    --ink: #14181c;
+    --ink-mid: #4a545e;
+    --ink-soft: #6d7883;
+    --line: #ccd2d8;
+    --hair: #dfe3e7;
+    --pass: #146b52;
+    --pass-bg: #dcece6;
+    --fail: #9c2c1c;
+    --fail-bg: #f6e0dc;
+    --accent: #24506e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #101418; --surface: #181d22; --sunk: #131418;
+      --ink: #e6eaee; --ink-mid: #a6b0ba; --ink-soft: #7f8a94;
+      --line: #2c343c; --hair: #232a31;
+      --pass: #57c39d; --pass-bg: #102c24;
+      --fail: #e88b78; --fail-bg: #33170f;
+      --accent: #8fb6d6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 26px; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 1.12rem; margin: 0; letter-spacing: -0.01em; }
+  h3 { font-size: .95rem; margin: 0; }
+  p { margin: 0; }
+  .lede { color: var(--ink-mid); max-width: 62ch; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .card-head { padding: 14px 18px; border-bottom: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .muted { color: var(--ink-soft); font-size: .86rem; }
+
+  #drop {
+    border: 2px dashed var(--line); border-radius: 8px; background: var(--surface);
+    padding: 34px 20px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center;
+    transition: border-color .15s, background .15s;
+  }
+  #drop.over { border-color: var(--accent); background: var(--sunk); }
+  button {
+    font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 5px; padding: 7px 14px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: var(--sunk); border-color: var(--ink-soft); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  textarea, input[type=text] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem;
+    width: 100%; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+
+  .verdict { border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); }
+  .verdict.pass { background: var(--pass-bg); border-left: 6px solid var(--pass); }
+  .verdict.fail { background: var(--fail-bg); border-left: 6px solid var(--fail); }
+  .verdict .headline { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .verdict.pass .headline { color: var(--pass); }
+  .verdict.fail .headline { color: var(--fail); }
+  .verdict .detail { color: var(--ink-mid); }
+  .verdict .where { font-size: .85rem; color: var(--ink-mid); }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--hair); }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); border-bottom-color: var(--line); white-space: nowrap; }
+  td.r, th.r { text-align: right; }
+  tbody tr:last-child td { border-bottom: none; }
+  .yes { color: var(--pass); font-weight: 600; }
+  .no { color: var(--ink-soft); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .fact { display: flex; flex-direction: column; gap: 2px; }
+  .fact .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); }
+  .fact .v { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hidden { display: none; }
+  .tbl-scroll { overflow-x: auto; }
+  footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  footer p { color: var(--ink-mid); font-size: .9rem; max-width: 66ch; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; background: var(--sunk); padding: 1px 5px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Check a budget round</h1>
+    <p class="lede">
+      Open the published record of a participatory budget round and this page will
+      re-derive the whole result from it &mdash; re-running the counting rules on the
+      published ballots rather than trusting what was written down. Nothing is sent
+      anywhere. It all happens on this computer, and it works with the wifi off.
+    </p>
+  </header>
+
+  <div id="drop">
+    <p><strong>Drop the record file here</strong></p>
+    <p class="muted">a <code>.json</code> file published by whoever ran the round</p>
+    <div>
+      <button id="pick">Choose a file</button>
+      <button id="paste-toggle">Paste it instead</button>
+    </div>
+    <input type="file" id="file" accept=".json,application/json" class="hidden">
+  </div>
+
+  <div id="paste-area" class="hidden card">
+    <div class="card-body">
+      <textarea id="paste" placeholder="Paste the published record here" spellcheck="false"></textarea>
+      <div><button id="paste-go">Check it</button></div>
+    </div>
+  </div>
+
+  <div id="out"></div>
+
+  <footer>
+    <h3>What a pass here does and does not settle</h3>
+    <p>
+      A pass means the published rule was applied exactly to the published ballots of
+      the people on the published roll, and that nothing was altered afterwards. That is
+      worth having, and it is not everything.
+    </p>
+    <p>
+      It cannot tell you the roll was the right roll. If someone was left off the list,
+      or fifteen people were added who should not have been, every check on this page
+      still passes. That question is answered by people looking at the roll during the
+      challenge window &mdash; not by arithmetic.
+    </p>
+    <p class="muted">
+      This page is generated from the same source code that runs the round, so the rule
+      it checks against is the rule itself, not a second copy of it.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/* ============ src/sha256.js ============ */
+/**
+ * sha256.js — one synchronous SHA-256 that runs identically in Node and
+ * in a browser.
+ *
+ * WHY NOT node:crypto. Verification is the point of this repo, and a
+ * verification a community can only run by installing Node is not a
+ * verification most communities can run. The whole record needs to be
+ * checkable from a single HTML file someone opens from a USB stick, which
+ * means every function on the verification path has to work in a browser.
+ *
+ * WHY NOT crypto.subtle. The Web Crypto digest is asynchronous. Making it
+ * work would turn every hash on the verification path async, and with it
+ * the ledger, the tally and every caller — a large change to readable code
+ * for no gain a reader would ever see.
+ *
+ * So: a plain implementation of FIPS 180-4, about sixty lines, no
+ * dependencies, same bytes everywhere.
+ *
+ * THE OBVIOUS OBJECTION is that hand-rolling a hash function is how people
+ * get subtly wrong results, and it is a fair objection. It is answered by
+ * test/sha256.test.js, which checks this implementation against Node's own
+ * `node:crypto` over the published FIPS test vectors, every string length
+ * from 0 to 200 bytes (so every padding and block boundary is crossed),
+ * multi-byte UTF-8, and several thousand randomized inputs. If a single
+ * byte disagreed, that test fails and nothing else in the repo is
+ * trustworthy either.
+ */
+
+const K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]);
+
+const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+
+/**
+ * @param {string} message — hashed as UTF-8, matching what
+ *   `createHash("sha256").update(str)` does with a default-encoded string.
+ * @returns {string} 64 lowercase hex characters.
+ */
+function sha256(message) {
+  const data = new TextEncoder().encode(message);
+
+  // FIPS 180-4 padding: a 1 bit, then zeros, then the message length in
+  // bits as a 64-bit big-endian integer, to a multiple of 64 bytes.
+  const blocks = Math.ceil((data.length + 9) / 64);
+  const buf = new Uint8Array(blocks * 64);
+  buf.set(data);
+  buf[data.length] = 0x80;
+
+  const view = new DataView(buf.buffer);
+  const bitLength = data.length * 8;
+  view.setUint32(buf.length - 8, Math.floor(bitLength / 0x100000000));
+  view.setUint32(buf.length - 4, bitLength >>> 0);
+
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+
+  const w = new Uint32Array(64);
+
+  for (let block = 0; block < blocks; block++) {
+    const offset = block * 64;
+    for (let t = 0; t < 16; t++) w[t] = view.getUint32(offset + t * 4);
+    for (let t = 16; t < 64; t++) {
+      const x = w[t - 15];
+      const y = w[t - 2];
+      const s0 = rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3);
+      const s1 = rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+
+      h = g; g = f; f = e;
+      e = (d + temp1) >>> 0;
+      d = c; c = b; b = a;
+      a = (temp1 + temp2) >>> 0;
+    }
+
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+
+  return [h0, h1, h2, h3, h4, h5, h6, h7]
+    .map((x) => x.toString(16).padStart(8, "0"))
+    .join("");
+}
+
+
+/* ============ src/canonicalJson.js ============ */
+/**
+ * canonicalJson.js — deterministic JSON serialization.
+ *
+ * Plain JSON.stringify is NOT safe for hashing: two independent verifiers
+ * (or the same code run twice) can produce objects with keys in different
+ * insertion order and get different byte strings — and therefore different
+ * hashes — for data that's semantically identical. That would make honest
+ * re-verification fail for the wrong reason (a serialization quirk, not
+ * real tampering), which defeats the entire point of a hash-chained
+ * ledger. This sorts object keys recursively before stringifying so the
+ * same data always produces the same bytes, on any machine, any time.
+ */
+function canonicalStringify(value) {
+  return JSON.stringify(sortKeysDeep(value));
+}
+
+function sortKeysDeep(value) {
+  if (Array.isArray(value)) return value.map(sortKeysDeep);
+  if (value !== null && typeof value === "object") {
+    return Object.keys(value)
+      .sort()
+      .reduce((acc, key) => {
+        acc[key] = sortKeysDeep(value[key]);
+        return acc;
+      }, {});
+  }
+  return value;
+}
+
+
+/* ============ src/ledger.js ============ */
+/**
+ * ledger.js — a minimal hash-chained append-only log.
+ *
+ * Standing in for "publish this on-chain" without needing a real
+ * blockchain deployment for what's fundamentally a protocol demo, not a
+ * distributed-systems one — governance-playground already demonstrates
+ * real Solidity/Hardhat/Sepolia deployment elsewhere in this research
+ * program; the thing worth demonstrating fresh here is the commit-reveal
+ * + real-entropy protocol itself. The property that actually matters
+ * (each entry's hash depends on everything before it, so altering any
+ * past entry is detectable) is real here, not simulated — just backed by
+ * a local hash chain instead of a distributed one. Swapping this for an
+ * actual on-chain publish (append() -> a contract call, one transaction
+ * per entry) would be a real but separable next step; see README.md.
+ */
+
+const GENESIS_HASH = "0".repeat(64);
+
+class Ledger {
+  constructor() {
+    this.entries = [];
+  }
+
+  sha256(str) {
+    return sha256(str);
+  }
+
+  /** Append one entry. Returns the entry, including its own hash. */
+  append(type, data) {
+    const prevHash = this.entries.length > 0 ? this.entries.at(-1).hash : GENESIS_HASH;
+    const index = this.entries.length;
+    const timestamp = new Date().toISOString();
+    const content = { index, timestamp, type, data, prevHash };
+    const hash = this.sha256(canonicalStringify(content));
+    const entry = { ...content, hash };
+    this.entries.push(entry);
+    return entry;
+  }
+
+  /**
+   * Replay the entire chain from scratch and confirm every entry's hash
+   * is exactly what it should be given its own content and the PREVIOUS
+   * entry's hash. Any tampering with any past entry — content or hash —
+   * breaks the chain from that point forward, and this says exactly
+   * where.
+   */
+  verifyChain() {
+    let expectedPrevHash = GENESIS_HASH;
+    for (const entry of this.entries) {
+      const { hash: storedHash, ...content } = entry;
+      if (content.prevHash !== expectedPrevHash) {
+        return { valid: false, brokenAt: entry.index, reason: "prevHash does not match the actual preceding entry" };
+      }
+      const recomputedHash = this.sha256(canonicalStringify(content));
+      if (recomputedHash !== storedHash) {
+        return { valid: false, brokenAt: entry.index, reason: "entry content does not match its own recorded hash" };
+      }
+      expectedPrevHash = storedHash;
+    }
+    return { valid: true, brokenAt: null, reason: null };
+  }
+}
+
+
+/* ============ src/publish.js ============ */
+/**
+ * publish.js — turning the ledger into something that has actually been
+ * published.
+ *
+ * Until this file existed, the repo said "anyone can verify the round from
+ * the published ledger" while the ledger was a JavaScript array that
+ * vanished when the process exited. Nothing was published; nothing could
+ * be checked by anyone who was not running the code. That gap between the
+ * claim and the fact is the reason this module is here.
+ *
+ * A published record is one file. It contains everything a verifier needs
+ * and nothing it doesn't: the roll commitments, the round's parameters,
+ * every ballot as cast, the entropy that seeded the tie-breaks, and the
+ * recorded result. Hand someone that file and they can re-derive the whole
+ * outcome — with web/verify.html, without installing anything.
+ *
+ * WHAT THIS FILE DELIBERATELY DOES NOT DO is trust the record it reads.
+ * `openPublished` checks that the bytes are shaped like a ledger, and
+ * stops there. Whether the hashes chain, whether the ballots came from
+ * people on the roll, whether the recorded result matches what the rule
+ * produces — all of that is verifyRound's job, and keeping the two
+ * separate is what stops "it loaded fine" from being mistaken for "it
+ * checks out."
+ */
+
+const FORMAT = "civic-budget-record-v1";
+
+/**
+ * Serialize a ledger into the published record.
+ *
+ * `publishedAt` is metadata about the file, not part of the chain — it is
+ * outside the entries and outside every hash, so adding it cannot change
+ * whether the record verifies. A timestamp that could alter the outcome
+ * would be a timestamp worth lying about.
+ */
+function publish(ledger, { publishedAt = new Date().toISOString(), note = null } = {}) {
+  return JSON.stringify({ format: FORMAT, publishedAt, note, entries: ledger.entries }, null, 2);
+}
+
+/**
+ * Read a published record back into a ledger, WITHOUT vouching for it.
+ *
+ * Every check here is about shape — is this a ledger-looking file at all —
+ * because a verifier needs to tell "this is not the right kind of file" from
+ * "this file has been tampered with", and reporting the second when the
+ * first is true sends people looking for a fraud that isn't there.
+ */
+function openPublished(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (err) {
+    throw new Error(`not valid JSON: ${err.message}`);
+  }
+
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("not a published record: expected a JSON object");
+  }
+  if (parsed.format !== FORMAT) {
+    throw new Error(`unrecognized record format: expected ${FORMAT}, got ${JSON.stringify(parsed.format)}`);
+  }
+  if (!Array.isArray(parsed.entries)) {
+    throw new Error("not a published record: `entries` is missing or is not a list");
+  }
+
+  parsed.entries.forEach((entry, i) => {
+    for (const field of ["index", "timestamp", "type", "data", "prevHash", "hash"]) {
+      if (!(field in entry)) throw new Error(`entry ${i} is missing its \`${field}\``);
+    }
+    if (typeof entry.hash !== "string" || !/^[0-9a-f]{64}$/.test(entry.hash)) {
+      throw new Error(`entry ${i} does not have a sha256 hash`);
+    }
+    if (typeof entry.prevHash !== "string" || !/^[0-9a-f]{64}$/.test(entry.prevHash)) {
+      throw new Error(`entry ${i} does not have a sha256 prevHash`);
+    }
+  });
+
+  const ledger = new Ledger();
+  ledger.entries = parsed.entries;
+  return { ledger, publishedAt: parsed.publishedAt ?? null, note: parsed.note ?? null };
+}
+
+
+
+/* ============ src/tally.js ============ */
+/**
+ * tally.js — two ways to turn the same approval ballots into a funding
+ * decision, and the comparison between them.
+ *
+ * THE BINDING RULE is `mostVotesFirst`: count approvals, sort, fund down
+ * the list until the money runs out, skip anything that no longer fits.
+ * It is chosen for one reason, and the reason is not that it is the best
+ * rule — it is that a resident can recompute it by hand, in a meeting,
+ * from the published ballots, in about ten minutes. A verification that
+ * requires running this file is a verification most communities cannot
+ * actually perform.
+ *
+ * THE SHADOW RULE is `equalShares` (the Method of Equal Shares): give
+ * every voter an equal slice of the budget, and fund a proposal when its
+ * own supporters can cover it out of what they have left. It is fairer in
+ * a specific, defensible sense — a group that is 45% of the room cannot be
+ * shut out entirely by a group that is 55% — and it is meaningfully harder
+ * to explain, which is exactly why it is not the binding rule here.
+ *
+ * WHY RUN BOTH. Under most-votes-first, a coordinated majority can take
+ * the entire pot while every step of the process remains honest, public
+ * and correctly computed. That is a property of the rule, not a failure of
+ * the protocol, and it is invisible unless something computes the
+ * counterfactual. Running the fair rule alongside the simple one — same
+ * ballots, no extra voting, one more calculation anyone can check — makes
+ * the cost of the simple rule a published number instead of an assumption.
+ * After a few rounds a community has its own evidence about whether the
+ * two rules actually diverge, and can change its own rule for its own
+ * reasons rather than having a designer choose for it up front.
+ *
+ * TIE-BREAKS. Both rules break ties on (1) the objective quantity, then
+ * (2) cost, then (3) a hash of a seed drawn from real entropy AFTER the
+ * ballots close. Step three is deliberate: the obvious alternative is
+ * "whichever was listed first," which hands a quiet tiebreaking vote to
+ * whoever typed up the ballot paper. Seeding from post-close entropy means
+ * nobody — including whoever set the order — can know in advance which way
+ * a tie will fall, while every verifier can still reproduce it exactly.
+ */
+
+const BINDING_RULE = "most-votes-first-v1";
+const SHADOW_RULE = "method-of-equal-shares-v1";
+const EPSILON = 1e-9;
+
+/**
+ * The unpredictable-but-reproducible third tie-break key. Lexicographic
+ * order on sha256(seed:proposalId) is arbitrary with respect to anything
+ * anyone could have arranged in advance, and identical for every verifier
+ * holding the same published seed.
+ */
+function tieKey(seed, proposalId) {
+  return sha256(`${seed}:${proposalId}`);
+}
+
+function approvalCounts(proposals, ballots) {
+  const counts = new Map(proposals.map((p) => [p.id, 0]));
+  for (const ballot of ballots) {
+    for (const id of new Set(ballot.approvals)) {
+      if (counts.has(id)) counts.set(id, counts.get(id) + 1);
+    }
+  }
+  return counts;
+}
+
+/**
+ * Reject malformed input loudly rather than tallying something
+ * meaningless. A budget round that silently counts a vote for a proposal
+ * that does not exist is worse than one that refuses to run.
+ */
+function validateTallyInput(proposals, ballots, budget) {
+  if (!Array.isArray(proposals) || proposals.length === 0) {
+    throw new Error("proposals must be a non-empty array");
+  }
+  const ids = new Set();
+  for (const p of proposals) {
+    if (typeof p.id !== "string" || p.id.trim() === "") {
+      throw new Error(`every proposal needs a non-empty string id, got: ${JSON.stringify(p.id)}`);
+    }
+    if (ids.has(p.id)) throw new Error(`duplicate proposal id: ${p.id}`);
+    ids.add(p.id);
+    if (!Number.isFinite(p.cost) || p.cost <= 0) {
+      throw new Error(`proposal ${p.id} needs a positive cost, got: ${p.cost}`);
+    }
+  }
+  if (!Array.isArray(ballots)) throw new Error("ballots must be an array");
+  for (const b of ballots) {
+    if (!Array.isArray(b.approvals)) {
+      throw new Error("every ballot needs an approvals array");
+    }
+    for (const id of b.approvals) {
+      if (!ids.has(id)) {
+        throw new Error(`ballot approves an unknown proposal: ${id}`);
+      }
+    }
+  }
+  if (!Number.isFinite(budget) || budget <= 0) {
+    throw new Error(`budget must be a positive number, got: ${budget}`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Rule one — the binding rule                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Sort by approvals, fund down the list, stop when the money is gone.
+ *
+ * Note the SKIP rather than STOP: a proposal that no longer fits is passed
+ * over and the walk continues, so a cheap popular item is not stranded
+ * behind an expensive one. That is a real choice with real consequences
+ * and it belongs in the published rule text, not just in this file.
+ */
+function mostVotesFirst(proposals, ballots, budget, tieBreakSeed) {
+  validateTallyInput(proposals, ballots, budget);
+  const counts = approvalCounts(proposals, ballots);
+
+  const order = [...proposals].sort((a, b) =>
+    counts.get(b.id) - counts.get(a.id) ||
+    a.cost - b.cost ||
+    tieKey(tieBreakSeed, a.id).localeCompare(tieKey(tieBreakSeed, b.id))
+  );
+
+  let remaining = budget;
+  const funded = [];
+  const steps = [];
+
+  for (const p of order) {
+    const approvals = counts.get(p.id);
+    if (p.cost <= remaining) {
+      remaining -= p.cost;
+      funded.push(p.id);
+      steps.push({ proposalId: p.id, outcome: "funded", approvals, cost: p.cost, remainingAfter: remaining });
+    } else {
+      steps.push({ proposalId: p.id, outcome: "skipped", approvals, cost: p.cost, remainingAfter: remaining, reason: "does not fit in what is left" });
+    }
+  }
+
+  return { rule: BINDING_RULE, funded, steps, spent: budget - remaining, leftover: remaining };
+}
+
+/* ------------------------------------------------------------------ */
+/* Rule two — the shadow rule                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The smallest price-per-supporter r at which a proposal's own supporters
+ * can cover its cost, with nobody paying more than they have left.
+ *
+ * Walking the supporters cheapest-wallet-first is what makes this correct
+ * rather than just cost/supporters: a supporter who is nearly tapped out
+ * contributes what remains and the rest of the cost is spread over the
+ * others, so one poor wallet does not veto a proposal the group can
+ * collectively afford.
+ */
+function priceFor(cost, wallets) {
+  const sorted = [...wallets].sort((a, b) => a - b);
+  const capacity = sorted.reduce((s, w) => s + w, 0);
+  if (capacity < cost - EPSILON) return { affordable: false, capacity };
+
+  let paid = 0;
+  let remainingSupporters = sorted.length;
+  for (const w of sorted) {
+    const r = (cost - paid) / remainingSupporters;
+    if (r <= w + EPSILON) return { affordable: true, price: r, capacity };
+    paid += w;
+    remainingSupporters -= 1;
+  }
+  return { affordable: true, price: cost / Math.max(1, sorted.length), capacity };
+}
+
+function runEqualShares(proposals, ballots, budget, tieBreakSeed, perVoter) {
+  const counts = approvalCounts(proposals, ballots);
+  const wallets = ballots.map(() => perVoter);
+  const supportersOf = new Map(
+    proposals.map((p) => [p.id, ballots.map((b, i) => (b.approvals.includes(p.id) ? i : -1)).filter((i) => i >= 0)])
+  );
+
+  const funded = [];
+  const steps = [];
+  let pool = proposals.map((p) => p.id);
+
+  for (;;) {
+    let best = null;
+    for (const id of pool) {
+      const supporters = supportersOf.get(id);
+      if (supporters.length === 0) continue;
+      const p = proposals.find((q) => q.id === id);
+      const quote = priceFor(p.cost, supporters.map((i) => wallets[i]));
+      if (!quote.affordable) continue;
+
+      const candidate = { id, price: quote.price, approvals: counts.get(id), cost: p.cost, supporters };
+      if (
+        !best ||
+        candidate.price < best.price - EPSILON ||
+        (Math.abs(candidate.price - best.price) < EPSILON &&
+          (candidate.approvals > best.approvals ||
+            (candidate.approvals === best.approvals &&
+              tieKey(tieBreakSeed, candidate.id).localeCompare(tieKey(tieBreakSeed, best.id)) < 0)))
+      ) {
+        best = candidate;
+      }
+    }
+    if (!best) break;
+
+    for (const i of best.supporters) wallets[i] = Math.max(0, wallets[i] - Math.min(wallets[i], best.price));
+    funded.push(best.id);
+    pool = pool.filter((id) => id !== best.id);
+    steps.push({
+      proposalId: best.id,
+      outcome: "funded",
+      cost: best.cost,
+      pricePerSupporter: best.price,
+      supporterCount: best.supporters.length,
+    });
+  }
+
+  const rejected = pool.map((id) => {
+    const p = proposals.find((q) => q.id === id);
+    const supporters = supportersOf.get(id);
+    const capacity = supporters.reduce((s, i) => s + wallets[i], 0);
+    return {
+      proposalId: id,
+      outcome: "rejected",
+      cost: p.cost,
+      supporterCount: supporters.length,
+      supporterCapacity: capacity,
+      reason: supporters.length === 0 ? "nobody approved it" : "its supporters could not cover it from what they had left",
+    };
+  });
+
+  const spent = funded.reduce((s, id) => s + proposals.find((p) => p.id === id).cost, 0);
+  return { funded, steps, rejected, spent, leftover: budget - spent, perVoter };
+}
+
+/**
+ * Equal shares, optionally with the standard completion step.
+ *
+ * Left alone, this rule frequently stops with money unspent: every
+ * remaining proposal costs more than its own supporters can still cover,
+ * even though the community as a whole has cash. The literature's fix is
+ * to hand every voter a larger imaginary wallet and run the whole thing
+ * again, repeatedly, keeping the most expensive outcome that still fits
+ * the real budget.
+ *
+ * It is implemented here because leaving it out would misrepresent the
+ * rule — and gated behind a flag, off by default, because it is precisely
+ * the step that turns "every voter gets an equal slice" into something you
+ * cannot finish explaining before people stop listening. That difficulty
+ * is evidence in the argument this repo is making, not an inconvenience to
+ * be smoothed over.
+ */
+function equalShares(proposals, ballots, budget, tieBreakSeed, { completion = false } = {}) {
+  validateTallyInput(proposals, ballots, budget);
+  if (ballots.length === 0) {
+    return { rule: SHADOW_RULE, funded: [], steps: [], rejected: [], spent: 0, leftover: budget, perVoter: 0, budgetMultiplier: 1 };
+  }
+
+  const base = budget / ballots.length;
+  let best = { ...runEqualShares(proposals, ballots, budget, tieBreakSeed, base), budgetMultiplier: 1 };
+  if (!completion) return { rule: SHADOW_RULE, ...best };
+
+  // Fixed grid rather than a binary search: the outcome is a step function
+  // of the multiplier, so a search that assumes monotone continuity can
+  // land between steps. A fixed, published grid is also reproducible by a
+  // verifier to the last cent, which a floating-point search is not.
+  for (let m = 1.01; m <= 12 + EPSILON; m += 0.01) {
+    const attempt = runEqualShares(proposals, ballots, budget, tieBreakSeed, base * m);
+    if (attempt.spent <= budget + EPSILON && attempt.spent > best.spent + EPSILON) {
+      best = { ...attempt, budgetMultiplier: Number(m.toFixed(2)) };
+    }
+  }
+  return { rule: SHADOW_RULE, ...best };
+}
+
+/* ------------------------------------------------------------------ */
+/* The comparison                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * What the binding rule cost, stated as a number rather than assumed away.
+ *
+ * `spentOnEachGroupsApprovals` answers the question a voter in the losing
+ * half actually asks: of the money that went out the door, how much went
+ * to things I voted for? It is reported per ballot-pattern rather than per
+ * person because that is the unit anyone can check against the published
+ * ballots.
+ */
+function compare(binding, shadow, proposals) {
+  const inBinding = new Set(binding.funded);
+  const inShadow = new Set(shadow.funded);
+  const onlyBinding = binding.funded.filter((id) => !inShadow.has(id));
+  const onlyShadow = shadow.funded.filter((id) => !inBinding.has(id));
+  const costOf = (ids) => ids.reduce((s, id) => s + proposals.find((p) => p.id === id).cost, 0);
+
+  return {
+    agree: onlyBinding.length === 0 && onlyShadow.length === 0,
+    onlyBinding,
+    onlyShadow,
+    bindingSpent: binding.spent,
+    shadowSpent: shadow.spent,
+    divergentCost: costOf(onlyBinding) + costOf(onlyShadow),
+  };
+}
+
+/**
+ * Per-voter: how much of the funded money went to proposals this ballot
+ * approved. Overlapping approvals mean these do not sum to the total, and
+ * that is correct — a proposal two groups both wanted counts for both.
+ */
+function spentOnApprovals(fundedIds, proposals, ballot) {
+  return fundedIds.reduce((sum, id) => {
+    if (!ballot.approvals.includes(id)) return sum;
+    return sum + proposals.find((p) => p.id === id).cost;
+  }, 0);
+}
+
+
+
+/* ============ src/quantumRng.js ============ */
+/**
+ * quantumRng.js — real quantum entropy for the civic lottery's draw step.
+ *
+ * Same pattern as governance-playground's frontend/src/lib/quantumRng.js
+ * (built 2026-08-23, same session as this demo) — sources randomness from
+ * the ANU Quantum Random Numbers Server (qrng.anu.edu.au), a public API
+ * backed by a physical experiment (laser vacuum-fluctuation measurement),
+ * not a relabeled PRNG. Falls back to Math.random() on any failure, and
+ * always says which one actually happened — never silently wears a label
+ * it didn't earn.
+ *
+ * WHY THIS MATTERS HERE SPECIFICALLY (see README.md for the full argument):
+ * commit-reveal alone stops the lottery operator from changing an input
+ * AFTER committing to it — it does not stop them from choosing which input
+ * to commit to in the first place, if they generated that input
+ * themselves. A PRNG-sourced seed is, in principle, something a motivated
+ * operator could pre-compute many candidates of and pick a favorable one
+ * from before ever publishing a commitment. A real, independent third
+ * party's physical measurement can't be known by anyone — including the
+ * operator — before it happens. That's the actual load-bearing property,
+ * not just a nicer statistical distribution.
+ */
+
+const ANU_QRNG_URL = "https://qrng.anu.edu.au/API/jsonI.php?length=1&type=uint16";
+const UINT16_RANGE = 65536;
+
+/**
+ * One real (or honestly-labeled fallback) random integer in [0, 65535].
+ * Returns the raw integer (not a float) because the lottery seed wants
+ * real entropy bits, not a pre-divided probability — callers combine
+ * several of these into a larger seed (see lottery.js's drawSeed()).
+ *
+ * @returns {Promise<{value: number, source: "anu-qrng"|"math-random-fallback", detail?: string}>}
+ */
+async function quantumRandomUint16({
+  fetchImpl = typeof fetch === "function" ? fetch : undefined,
+  fallbackRng = Math.random,
+  timeoutMs = 5000,
+} = {}) {
+  const fallback = (detail) => ({ value: Math.floor(fallbackRng() * UINT16_RANGE), source: "math-random-fallback", detail });
+
+  if (typeof fetchImpl !== "function") {
+    return fallback("no fetch implementation available in this environment");
+  }
+
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  try {
+    const response = await fetchImpl(ANU_QRNG_URL, controller ? { signal: controller.signal } : undefined);
+    if (!response.ok) return fallback(`ANU QRNG HTTP ${response.status}`);
+
+    const body = await response.json();
+    const raw = body?.data?.[0];
+    if (body?.success !== true || typeof raw !== "number" || !Number.isFinite(raw)) {
+      return fallback("ANU QRNG returned an unexpected response shape");
+    }
+    if (raw < 0 || raw > UINT16_RANGE - 1) {
+      return fallback(`ANU QRNG value ${raw} out of the expected uint16 range`);
+    }
+
+    return { value: raw, source: "anu-qrng" };
+  } catch (err) {
+    const reason = err?.name === "AbortError" ? `ANU QRNG request timed out after ${timeoutMs}ms` : `ANU QRNG request failed: ${err.message}`;
+    return fallback(reason);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+
+/* ============ src/nistBeacon.js ============ */
+/**
+ * nistBeacon.js — a second, independent real entropy source.
+ *
+ * Confirmed live 2026-08-23 while building this: https://beacon.nist.gov/
+ * beacon/2.0/pulse/last returns a real, current pulse — 512-bit
+ * `localRandomValue` as hex, a 60-second cadence, CORS-open
+ * (access-control-allow-origin: *), and each pulse cryptographically
+ * references the previous one (`listValues[type=previous]`) — NIST's
+ * beacon is, itself, already a hash-chained public ledger, government-
+ * operated instead of self-hosted.
+ *
+ * WHY A SECOND SOURCE AT ALL: today's real ANU outage (see README.md) is
+ * the argument, not a hypothetical. Relying on exactly one external
+ * entropy provider means that provider's downtime — or, worse, a future
+ * compromise or quiet bias — fully controls the fallback rate. Combining
+ * two INDEPENDENT real sources via XOR means neither one alone controls
+ * the final seed: if ANU is down, NIST's real entropy still grounds the
+ * draw in something genuinely unpredictable rather than falling all the
+ * way back to a plain PRNG; same in reverse.
+ *
+ * NIST's beacon updates only once per 60 seconds (period: 60000) — unlike
+ * ANU, calling it multiple times in quick succession returns the SAME
+ * pulse. That's fine here: lottery.js calls this once per draw, not once
+ * per seed-component, precisely because of that cadence.
+ */
+
+const NIST_BEACON_URL = "https://beacon.nist.gov/beacon/2.0/pulse/last";
+
+/**
+ * One real (or honestly-labeled fallback) entropy value from NIST's
+ * beacon, as a hex string (the full 512-bit localRandomValue).
+ *
+ * @returns {Promise<{value: string, source: "nist-beacon"|"math-random-fallback", detail?: string}>}
+ */
+async function nistRandomHex({
+  fetchImpl = typeof fetch === "function" ? fetch : undefined,
+  fallbackRng = Math.random,
+  timeoutMs = 5000,
+} = {}) {
+  const fallback = (detail) => {
+    // 128 hex chars, same length as a real localRandomValue, so downstream
+    // combining code never has to special-case the fallback's shape.
+    const hex = Array.from({ length: 128 }, () => Math.floor(fallbackRng() * 16).toString(16)).join("");
+    return { value: hex, source: "math-random-fallback", detail };
+  };
+
+  if (typeof fetchImpl !== "function") {
+    return fallback("no fetch implementation available in this environment");
+  }
+
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  try {
+    const response = await fetchImpl(NIST_BEACON_URL, controller ? { signal: controller.signal } : undefined);
+    if (!response.ok) return fallback(`NIST beacon HTTP ${response.status}`);
+
+    const body = await response.json();
+    const raw = body?.pulse?.localRandomValue;
+    if (typeof raw !== "string" || !/^[0-9A-Fa-f]{128}$/.test(raw)) {
+      return fallback("NIST beacon returned an unexpected response shape");
+    }
+
+    return { value: raw, source: "nist-beacon", pulseIndex: body.pulse.pulseIndex, timeStamp: body.pulse.timeStamp };
+  } catch (err) {
+    const reason = err?.name === "AbortError" ? `NIST beacon request timed out after ${timeoutMs}ms` : `NIST beacon request failed: ${err.message}`;
+    return fallback(reason);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+
+/* ============ src/budget.js ============ */
+/**
+ * budget.js — one participatory budget round, end to end.
+ *
+ *   1. COMMIT  the roll hash, the proposals and their costs, the pot, the
+ *              rule, and when voting closes. All in the clear, all before
+ *              a single ballot exists.
+ *   2. VOTE    each ballot published as it is cast, with a receipt its
+ *              voter can check against the published record.
+ *   3. CLOSE   the ballot set frozen and hashed. Nothing joins it after.
+ *   4. DRAW    real entropy pulled from two independent public sources,
+ *              AFTER the close, to seed tie-breaks.
+ *   5. TALLY   the binding rule and the shadow rule, both recorded.
+ *   6. VERIFY  anyone replays all of it from the published ledger alone.
+ *
+ * WHY BALLOTS ARE PUBLIC. Verifiable and secret at the same time is a
+ * solved problem, but the solutions (Helios, ElectionGuard and relatives)
+ * are systems a small community can run and cannot understand, and being
+ * understood is the whole requirement here. So this protocol drops
+ * secrecy, and the price is real and specific: with public ballots,
+ * vote-buying and pressure from a landlord, a boss or a spouse are all
+ * possible. There is no clever fix; you bound the stakes instead. This is
+ * for a discretionary pot, decided among neighbors. It is emphatically not
+ * for anything where somebody's housing, immigration status, job or safety
+ * turns on how they voted.
+ *
+ * WHAT STEP 6 DOES AND DOESN'T SETTLE. Verification here proves the
+ * published rule was applied exactly to the published ballots of the
+ * people on the published roll. Whether that roll is the right roll is a
+ * question about the community, not about the arithmetic, and roll.js says
+ * more about how little of it a hash chain can answer.
+ */
+
+const PROTOCOL = "participatory-budget-v1";
+const SEED_DRAWS = 4; // independent ANU draws combined into one tie-break seed
+
+// Must be computed identically by drawTieBreak() and verifyRound() from
+// whatever raw values are on record, or an honest round fails its own
+// verification for no reason. Same shape as civic-lottery-demo's
+// seedMaterial(), deliberately — it is the same job.
+function seedMaterial(anuDraws, nistValue) {
+  return [...anuDraws.map((d) => d.value), nistValue];
+}
+
+function deriveSeed(anuDraws, nistValue) {
+  return parseInt(sha256(canonicalStringify(seedMaterial(anuDraws, nistValue))).slice(0, 8), 16);
+}
+
+function ballotEntries(ledger) {
+  return ledger.entries.filter((e) => e.type === "ballot");
+}
+
+function ballotsFrom(ledger) {
+  return ballotEntries(ledger).map((e) => ({
+    voterCommitment: e.data.voterCommitment,
+    approvals: e.data.approvals,
+  }));
+}
+
+function hashBallotSet(ballots) {
+  return sha256(canonicalStringify(ballots));
+}
+
+function findEntry(ledger, type) {
+  return ledger.entries.find((e) => e.type === type);
+}
+
+/* ------------------------------------------------------------------ */
+/* Step 1 — commit                                                    */
+/* ------------------------------------------------------------------ */
+
+function validateRoundParams({ rollHash, proposals, budget, closesAt }) {
+  if (typeof rollHash !== "string" || !/^[0-9a-f]{64}$/.test(rollHash)) {
+    throw new Error("rollHash must be the sha256 hex of a roll published before this round — commit the roll first");
+  }
+  if (!Array.isArray(proposals) || proposals.length === 0) {
+    throw new Error("proposals must be a non-empty array");
+  }
+  const ids = new Set();
+  for (const p of proposals) {
+    if (typeof p.id !== "string" || p.id.trim() === "") {
+      throw new Error(`every proposal needs a non-empty string id, got: ${JSON.stringify(p.id)}`);
+    }
+    if (ids.has(p.id)) throw new Error(`duplicate proposal id: ${p.id}`);
+    ids.add(p.id);
+    if (!Number.isFinite(p.cost) || p.cost <= 0) {
+      throw new Error(`proposal ${p.id} needs a positive cost, got: ${p.cost}`);
+    }
+  }
+  if (!Number.isFinite(budget) || budget <= 0) {
+    throw new Error(`budget must be a positive number, got: ${budget}`);
+  }
+  if (typeof closesAt !== "string" || closesAt.trim() === "") {
+    throw new Error("closesAt must be a non-empty string (an ISO timestamp or equivalent)");
+  }
+  if (proposals.every((p) => p.cost > budget)) {
+    throw new Error("every proposal costs more than the entire budget — nothing could be funded, check the numbers before publishing this");
+  }
+}
+
+/**
+ * Publish the round's parameters before any ballot exists. Everything a
+ * verifier needs to re-derive the outcome, other than the ballots
+ * themselves, is fixed at this point and hashed into `commitmentHash`.
+ */
+function commitRound(ledger, { rollHash, proposals, budget, closesAt, shadowCompletion = false }) {
+  validateRoundParams({ rollHash, proposals, budget, closesAt });
+  const payload = {
+    protocol: PROTOCOL,
+    rollHash,
+    proposals,
+    budget,
+    closesAt,
+    bindingRule: BINDING_RULE,
+    shadowRule: SHADOW_RULE,
+    shadowCompletion,
+  };
+  return ledger.append("commit", { ...payload, commitmentHash: sha256(canonicalStringify(payload)) });
+}
+
+/* ------------------------------------------------------------------ */
+/* Step 2 — vote                                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Cast one ballot into the public record.
+ *
+ * Every rejection here is a rejection a verifier could also have caught
+ * after the fact by replaying the ledger — checking at cast time just
+ * means the voter finds out while they can still do something about it,
+ * rather than the round being quietly invalid.
+ */
+function castBallot(ledger, { voterCommitment, approvals }) {
+  const commitEntry = findEntry(ledger, "commit");
+  const rollEntry = findEntry(ledger, "roll");
+  if (!commitEntry) throw new Error("no committed round — call commitRound() first");
+  if (!rollEntry) throw new Error("no committed roll — call commitRoll() before opening voting");
+  if (findEntry(ledger, "close")) throw new Error("voting has closed — this ballot arrived too late to count");
+
+  if (!rollEntry.data.commitments.includes(voterCommitment)) {
+    throw new Error("this voter commitment is not on the published roll");
+  }
+  if (ballotEntries(ledger).some((e) => e.data.voterCommitment === voterCommitment)) {
+    throw new Error("this voter has already cast a ballot in this round");
+  }
+  if (!Array.isArray(approvals)) throw new Error("approvals must be an array of proposal ids");
+
+  const validIds = new Set(commitEntry.data.proposals.map((p) => p.id));
+  const unique = [...new Set(approvals)];
+  for (const id of unique) {
+    if (!validIds.has(id)) throw new Error(`approves a proposal that is not in this round: ${id}`);
+  }
+
+  // Approvals are sorted before recording so that two voters who approved
+  // the same things produce byte-identical ballots. Otherwise the order a
+  // voter happened to tick the boxes in is published alongside their vote,
+  // which is a small but needless piece of information about them.
+  const entry = ledger.append("ballot", { voterCommitment, approvals: unique.sort() });
+  return { entry, receipt: entry.hash };
+}
+
+/**
+ * A voter's own check: "is the ballot I cast in the published record, as I
+ * cast it?" Answerable from the receipt they were handed and nothing else.
+ */
+function checkReceipt(ledger, receipt) {
+  const entry = ballotEntries(ledger).find((e) => e.hash === receipt);
+  if (!entry) return { found: false, reason: "no ballot in the published record has this receipt" };
+  return { found: true, approvals: entry.data.approvals, index: entry.index };
+}
+
+/* ------------------------------------------------------------------ */
+/* Steps 3 and 4 — close, then draw                                   */
+/* ------------------------------------------------------------------ */
+
+function closeBallots(ledger) {
+  if (!findEntry(ledger, "commit")) throw new Error("no committed round to close");
+  if (findEntry(ledger, "close")) throw new Error("this round is already closed");
+  const ballots = ballotsFrom(ledger);
+  return ledger.append("close", { ballotCount: ballots.length, ballotSetHash: hashBallotSet(ballots) });
+}
+
+/**
+ * Draw the tie-break seed from two independent real sources, after the
+ * close, exactly as civic-lottery-demo draws its lottery seed.
+ *
+ * This runs on EVERY round, whether or not the tally actually has a tie to
+ * break. Drawing only when needed would make the presence of a draw entry
+ * a public signal that some tie existed, which is information about the
+ * ballots that the protocol has no reason to emit; it would also give an
+ * operator a reason to be interested in whether a tie occurred, which is
+ * the sort of interest worth designing out.
+ */
+async function drawTieBreak(ledger, anuImpl = quantumRandomUint16, nistImpl = nistRandomHex) {
+  const closeEntry = findEntry(ledger, "close");
+  if (!closeEntry) throw new Error("ballots must be closed before the tie-break entropy is drawn");
+  if (findEntry(ledger, "tiebreak")) throw new Error("tie-break entropy has already been drawn for this round");
+
+  const anuDraws = [];
+  for (let i = 0; i < SEED_DRAWS; i++) anuDraws.push(await anuImpl());
+  const nistDraw = await nistImpl();
+
+  return ledger.append("tiebreak", {
+    ballotSetHash: closeEntry.data.ballotSetHash,
+    rawDraws: anuDraws,
+    nistDraw,
+    seed: deriveSeed(anuDraws, nistDraw.value),
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Step 5 — tally                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Run both rules and record both. The binding result is what the money
+ * follows; the shadow result is published beside it so the cost of using
+ * the simple rule is a number on the record rather than something nobody
+ * computed.
+ */
+function tallyRound(ledger) {
+  const commitEntry = findEntry(ledger, "commit");
+  const tiebreakEntry = findEntry(ledger, "tiebreak");
+  if (!commitEntry) throw new Error("no committed round to tally");
+  if (!tiebreakEntry) throw new Error("tie-break entropy must be drawn before tallying");
+  if (findEntry(ledger, "result")) throw new Error("this round has already been tallied");
+
+  const { proposals, budget, shadowCompletion } = commitEntry.data;
+  const seed = tiebreakEntry.data.seed;
+  const ballots = ballotsFrom(ledger);
+
+  const binding = mostVotesFirst(proposals, ballots, budget, seed);
+  const shadow = equalShares(proposals, ballots, budget, seed, { completion: shadowCompletion });
+
+  return ledger.append("result", {
+    commitmentHash: commitEntry.data.commitmentHash,
+    binding,
+    shadow,
+    comparison: compare(binding, shadow, proposals),
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Step 6 — verify                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Replay the entire round from the published ledger and nothing else.
+ *
+ * Each check returns the FIRST thing that is wrong, and says which entry
+ * it is wrong at. "Something doesn't add up" is not a finding anyone can
+ * act on; "ballot at entry 27 is from a voter who is not on the roll" is
+ * something a person can take to a meeting.
+ */
+function verifyRound(ledger) {
+  const fail = (reason, at = null) => ({ valid: false, reason, at });
+
+  const chain = ledger.verifyChain();
+  if (!chain.valid) return fail(`ledger tampered: ${chain.reason}`, chain.brokenAt);
+
+  const rollEntry = findEntry(ledger, "roll");
+  const commitEntry = findEntry(ledger, "commit");
+  const closeEntry = findEntry(ledger, "close");
+  const tiebreakEntry = findEntry(ledger, "tiebreak");
+  const resultEntry = findEntry(ledger, "result");
+  if (!rollEntry) return fail("no roll entry: there is no published record of who was entitled to vote");
+  if (!commitEntry) return fail("no commit entry: the round's parameters were never published");
+  if (!closeEntry) return fail("no close entry: the ballot set was never frozen");
+  if (!tiebreakEntry) return fail("no tiebreak entry: the tie-break seed was never drawn");
+  if (!resultEntry) return fail("no result entry: the round was never tallied");
+
+  // The roll's own hash covers the commitments it lists.
+  if (sha256(canonicalStringify(rollEntry.data.commitments)) !== rollEntry.data.rollHash) {
+    return fail("the roll entry's commitments do not hash to its own recorded rollHash", rollEntry.index);
+  }
+  if (rollEntry.data.count !== rollEntry.data.commitments.length) {
+    return fail("the roll entry's published count does not match how many commitments it actually lists", rollEntry.index);
+  }
+
+  // The round committed to that exact roll, and to its own parameters.
+  if (commitEntry.data.rollHash !== rollEntry.data.rollHash) {
+    return fail("the round was committed against a different roll than the one published here", commitEntry.index);
+  }
+  const expectedCommitment = sha256(canonicalStringify({
+    protocol: commitEntry.data.protocol,
+    rollHash: commitEntry.data.rollHash,
+    proposals: commitEntry.data.proposals,
+    budget: commitEntry.data.budget,
+    closesAt: commitEntry.data.closesAt,
+    bindingRule: commitEntry.data.bindingRule,
+    shadowRule: commitEntry.data.shadowRule,
+    shadowCompletion: commitEntry.data.shadowCompletion,
+  }));
+  if (expectedCommitment !== commitEntry.data.commitmentHash) {
+    return fail("the commit entry's parameters do not hash to its own recorded commitmentHash", commitEntry.index);
+  }
+
+  // Every ballot came from someone on the roll, once, for real proposals,
+  // and was cast before the close.
+  const onRoll = new Set(rollEntry.data.commitments);
+  const validIds = new Set(commitEntry.data.proposals.map((p) => p.id));
+  const seenVoters = new Set();
+  for (const e of ballotEntries(ledger)) {
+    if (e.index > closeEntry.index) {
+      return fail("a ballot was recorded after voting closed", e.index);
+    }
+    if (!onRoll.has(e.data.voterCommitment)) {
+      return fail("a ballot was cast by someone who is not on the published roll", e.index);
+    }
+    if (seenVoters.has(e.data.voterCommitment)) {
+      return fail("the same voter appears twice in the published ballots", e.index);
+    }
+    seenVoters.add(e.data.voterCommitment);
+    for (const id of e.data.approvals) {
+      if (!validIds.has(id)) return fail(`a ballot approves a proposal that was not in this round: ${id}`, e.index);
+    }
+  }
+
+  // Nothing was added to or removed from the ballot set after the close.
+  const ballots = ballotsFrom(ledger);
+  if (hashBallotSet(ballots) !== closeEntry.data.ballotSetHash) {
+    return fail("the published ballots do not match the ballot set that was frozen at close", closeEntry.index);
+  }
+  if (closeEntry.data.ballotCount !== ballots.length) {
+    return fail("the close entry's ballot count does not match how many ballots are published", closeEntry.index);
+  }
+
+  // The tie-break seed really is what the recorded entropy hashes to, and
+  // it was drawn against this ballot set rather than some other one.
+  if (tiebreakEntry.data.ballotSetHash !== closeEntry.data.ballotSetHash) {
+    return fail("the tie-break was drawn against a different ballot set than the one that was closed", tiebreakEntry.index);
+  }
+  if (!tiebreakEntry.data.nistDraw) {
+    return fail("the tie-break entry is missing its NIST beacon contribution", tiebreakEntry.index);
+  }
+  const expectedSeed = deriveSeed(tiebreakEntry.data.rawDraws, tiebreakEntry.data.nistDraw.value);
+  if (expectedSeed !== tiebreakEntry.data.seed) {
+    return fail("the recorded tie-break seed is not what the recorded raw entropy hashes to", tiebreakEntry.index);
+  }
+
+  // Re-run both published rules and confirm they reproduce what was
+  // recorded. This is the check that catches a hand-edited outcome.
+  if (resultEntry.data.commitmentHash !== commitEntry.data.commitmentHash) {
+    return fail("the result entry references a different commitment than the one on record", resultEntry.index);
+  }
+  const { proposals, budget, shadowCompletion } = commitEntry.data;
+  const binding = mostVotesFirst(proposals, ballots, budget, expectedSeed);
+  const shadow = equalShares(proposals, ballots, budget, expectedSeed, { completion: shadowCompletion });
+
+  if (canonicalStringify(binding.funded) !== canonicalStringify(resultEntry.data.binding.funded)) {
+    return fail("re-running the binding rule on the published ballots does not reproduce the recorded funded list", resultEntry.index);
+  }
+  if (canonicalStringify(shadow.funded) !== canonicalStringify(resultEntry.data.shadow.funded)) {
+    return fail("re-running the shadow rule on the published ballots does not reproduce the recorded funded list", resultEntry.index);
+  }
+
+  return {
+    valid: true,
+    reason: null,
+    at: null,
+    ballotCount: ballots.length,
+    rollCount: rollEntry.data.count,
+    turnout: rollEntry.data.count > 0 ? ballots.length / rollEntry.data.count : 0,
+    binding,
+    shadow,
+    comparison: compare(binding, shadow, proposals),
+  };
+}
+
+
+
+/* ============ page ============ */
+(function () {
+  "use strict";
+
+  var out = document.getElementById("out");
+  var drop = document.getElementById("drop");
+  var fileInput = document.getElementById("file");
+  var pasteArea = document.getElementById("paste-area");
+  var pasteBox = document.getElementById("paste");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function money(n) {
+    return n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+  }
+
+  function card(title, aside) {
+    var c = el("div", "card");
+    var h = el("div", "card-head");
+    h.appendChild(el("h2", null, title));
+    if (aside) h.appendChild(el("span", "muted", aside));
+    var b = el("div", "card-body");
+    c.appendChild(h); c.appendChild(b);
+    return { card: c, body: b };
+  }
+
+  function verdictBox(ok, headline, detail, where) {
+    var v = el("div", "verdict " + (ok ? "pass" : "fail"));
+    v.appendChild(el("p", "headline", headline));
+    if (detail) v.appendChild(el("p", "detail", detail));
+    if (where) v.appendChild(el("p", "where", where));
+    return v;
+  }
+
+  function show(text) {
+    out.textContent = "";
+
+    var opened;
+    try {
+      opened = openPublished(text);
+    } catch (err) {
+      out.appendChild(verdictBox(false, "This is not a budget record",
+        err.message,
+        "Nothing is wrong with the round — this file is the wrong kind of file."));
+      return;
+    }
+
+    var result;
+    try {
+      result = verifyRound(opened.ledger);
+    } catch (err) {
+      out.appendChild(verdictBox(false, "The record could not be checked", err.message, null));
+      return;
+    }
+
+    if (!result.valid) {
+      out.appendChild(verdictBox(false, "This record does not check out",
+        result.reason,
+        result.at !== null && result.at !== undefined
+          ? "The problem is at entry " + result.at + " of " + opened.ledger.entries.length + "."
+          : null));
+      return;
+    }
+
+    out.appendChild(verdictBox(true, "This record checks out",
+      "Every ballot came from someone on the published roll, nobody voted twice, nothing was " +
+      "added or changed after voting closed, and re-running the published rule on the published " +
+      "ballots reproduces exactly the recorded result.",
+      opened.publishedAt ? "Published " + opened.publishedAt : null));
+
+    renderRound(opened, result);
+    renderReceipt(opened.ledger);
+  }
+
+  function renderRound(opened, result) {
+    var ledger = opened.ledger;
+    var commit = ledger.entries.filter(function (e) { return e.type === "commit"; })[0];
+    var roll = ledger.entries.filter(function (e) { return e.type === "roll"; })[0];
+    var proposals = commit.data.proposals;
+    var byId = {};
+    proposals.forEach(function (p) { byId[p.id] = p; });
+
+    var c = card("The round");
+    var facts = el("div", "facts");
+    [["Budget", money(commit.data.budget)],
+     ["On the roll", money(roll.data.count)],
+     ["Ballots cast", money(result.ballotCount)],
+     ["Turnout", Math.round(result.turnout * 100) + "%"]].forEach(function (pair) {
+      var f = el("div", "fact");
+      f.appendChild(el("span", "k", pair[0]));
+      f.appendChild(el("span", "v", pair[1]));
+      facts.appendChild(f);
+    });
+    c.body.appendChild(facts);
+
+    if (roll.data.challengeContact) {
+      c.body.appendChild(el("p", "muted",
+        "Roll challenges went to: " + roll.data.challengeContact +
+        (roll.data.challengeClosesAt ? " (closed " + roll.data.challengeClosesAt + ")" : "")));
+    }
+    out.appendChild(c.card);
+
+    var funded = {};
+    result.binding.funded.forEach(function (id) { funded[id] = true; });
+    var shadow = {};
+    result.shadow.funded.forEach(function (id) { shadow[id] = true; });
+
+    var t = card("What was funded", "the rule on the left is the one the money followed");
+    var scroll = el("div", "tbl-scroll");
+    var table = el("table");
+    var thead = el("thead");
+    var hr = el("tr");
+    ["Proposal", "Cost", "Approvals", "Funded", "A fairer rule would have"].forEach(function (h, i) {
+      var th = el("th", i === 1 || i === 2 ? "r" : null, h);
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr); table.appendChild(thead);
+
+    var counts = approvalCounts(proposals, ballotsFrom(ledger));
+    var rows = proposals.slice().sort(function (a, b) {
+      return counts.get(b.id) - counts.get(a.id) || a.cost - b.cost;
+    });
+    var tb = el("tbody");
+    rows.forEach(function (p) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, p.title || p.name || p.id));
+      tr.appendChild(el("td", "r mono", money(p.cost)));
+      tr.appendChild(el("td", "r mono", money(counts.get(p.id))));
+      tr.appendChild(el("td", funded[p.id] ? "yes" : "no", funded[p.id] ? "funded" : "—"));
+      tr.appendChild(el("td", shadow[p.id] ? "yes" : "no", shadow[p.id] ? "funded it" : "—"));
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    scroll.appendChild(table);
+    t.body.appendChild(scroll);
+
+    var cmp = result.comparison;
+    t.body.appendChild(el("p", "muted", cmp.agree
+      ? "Both rules would have funded exactly the same things. The simple rule cost nothing in fairness this round."
+      : "The two rules disagree about proposals worth " + money(cmp.divergentCost) + ". Neither result is dishonest — " +
+        "this is what the choice of rule does, which is why both are published."));
+    out.appendChild(t.card);
+  }
+
+  function renderReceipt(ledger) {
+    var c = card("Check your own ballot");
+    c.body.appendChild(el("p", "muted",
+      "If you voted, you were given a receipt. Paste it here to confirm your ballot is in the " +
+      "published record, exactly as you cast it."));
+    var input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "your receipt";
+    input.spellcheck = false;
+    var answer = el("p");
+    var go = el("button", null, "Look it up");
+
+    function look() {
+      var r = checkReceipt(ledger, input.value.trim());
+      answer.textContent = "";
+      if (!r.found) {
+        answer.className = "no";
+        answer.textContent = "No ballot in this record has that receipt.";
+        return;
+      }
+      answer.className = "yes";
+      answer.textContent = "Found it — entry " + r.index + ", approving: " + r.approvals.join(", ");
+    }
+    go.addEventListener("click", look);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") look(); });
+
+    var row = el("div");
+    row.style.display = "flex";
+    row.style.gap = "8px";
+    row.appendChild(input);
+    row.appendChild(go);
+    c.body.appendChild(row);
+    c.body.appendChild(answer);
+    out.appendChild(c.card);
+  }
+
+  function readFile(f) {
+    var reader = new FileReader();
+    reader.onload = function () { show(String(reader.result)); };
+    reader.onerror = function () {
+      out.textContent = "";
+      out.appendChild(verdictBox(false, "That file could not be read", "The browser refused to open it.", null));
+    };
+    reader.readAsText(f);
+  }
+
+  document.getElementById("pick").addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () { if (fileInput.files[0]) readFile(fileInput.files[0]); });
+
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    pasteArea.classList.toggle("hidden");
+    if (!pasteArea.classList.contains("hidden")) pasteBox.focus();
+  });
+  document.getElementById("paste-go").addEventListener("click", function () { show(pasteBox.value); });
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+  });
+})();
+</script>
+</body>
+</html>

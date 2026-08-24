@@ -13,7 +13,7 @@
  * actual on-chain publish (append() -> a contract call, one transaction
  * per entry) would be a real but separable next step; see README.md.
  */
-import { createHash } from "node:crypto";
+import { sha256 } from "./sha256.js";
 import { canonicalStringify } from "./canonicalJson.js";
 
 const GENESIS_HASH = "0".repeat(64);
@@ -24,7 +24,7 @@ export class Ledger {
   }
 
   sha256(str) {
-    return createHash("sha256").update(str).digest("hex");
+    return sha256(str);
   }
 
   /** Append one entry. Returns the entry, including its own hash. */

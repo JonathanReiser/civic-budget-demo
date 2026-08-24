@@ -209,9 +209,13 @@ written down.
 ## Running it
 
 ```
-npm test     # 117 tests, no network
-npm run demo # full round against the real ANU + NIST endpoints
+npm test     # 141 tests, no network
+npm run demo # full round against the real ANU + NIST endpoints, writes published-round.json
 ```
+
+Then open `web/verify.html` in any browser and drop `published-round.json`
+on it. No server, no install, no network — it re-derives the entire result
+locally and says whether the record holds up.
 
 The demo makes real network calls and does not mock them. If either source
 is down, the fallback is labeled as such in the output — the entropy never
@@ -232,10 +236,14 @@ not just a naive one.
 
 **A stand-in:**
 
-- **The ledger is a local hash chain, not a published one.** The property
-  that matters — altering any past entry is detectable — is real, but
-  "published" here means an in-memory array. Making it an actual on-chain
-  publish (one transaction per entry) is a real but separable step.
+- **The record is a file, not a public bulletin board.** `src/publish.js`
+  writes the whole round to one JSON file and `web/verify.html` checks it
+  offline, so "published" now means something a person can be handed. What
+  it does not mean is *broadcast*: somebody still has to put that file where
+  everyone can get it, and nothing here stops an operator from handing
+  different files to different people. A single canonical location — a
+  notice board, a website, one transaction per entry on a chain — is the
+  next real step, and `src/ledger.js` says the same in its own header.
   `src/ledger.js` says the same thing in its own header;
   governance-playground demonstrates the real Solidity/Hardhat deployment
   elsewhere in this research program.
@@ -251,12 +259,19 @@ not just a naive one.
 
 ## Shared with civic-lottery-demo
 
-`src/canonicalJson.js`, `src/ledger.js`, `src/quantumRng.js` and
-`src/nistBeacon.js` are byte-identical copies from
+`src/canonicalJson.js`, `src/quantumRng.js` and `src/nistBeacon.js` are
+byte-identical copies from
 [civic-lottery-demo](https://github.com/JonathanReiser/civic-lottery-demo),
 along with their tests. Copied rather than packaged, deliberately: each
-repo should run standalone with no install step. They are not kept in sync
-automatically, so treat the lottery repo as upstream if they ever diverge.
+repo should run standalone with no install step.
+
+**`src/ledger.js` has since diverged.** It used to be a byte-identical copy
+too; it now hashes through `src/sha256.js` instead of `node:crypto`, so that
+the same verification code can run in a browser. Nothing about the hash
+chain changed — `sha256.js` is checked against `node:crypto` on every
+padding and block boundary — but the file is no longer the same bytes, and
+saying otherwise would be exactly the kind of stale claim this repo keeps
+having to correct. Treat the lottery repo as upstream for the other three.
 
 ## Files
 
@@ -268,7 +283,13 @@ src/ledger.js        hash-chained append-only log          (shared)
 src/canonicalJson.js deterministic serialization for hashing (shared)
 src/quantumRng.js    ANU QRNG entropy, honest fallback     (shared)
 src/nistBeacon.js    NIST beacon entropy, honest fallback  (shared)
-demo.js              one full round, then four attacks on it
+demo.js              one full round, publishes it, then four attacks on it
+src/publish.js       write and read the published record
+src/sha256.js        one sha256 that runs in Node and in a browser
+
+web/verify.html      the verifier — one file, no server, works offline
+  template.html      its markup and styling
+  build.js           inlines src/ into verify.html; --check catches drift
 
 analysis/            does the choice of rule actually matter? (see analysis/README.md)
   fetch.js           catalogue and download real elections from pabulib.org

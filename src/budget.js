@@ -29,7 +29,7 @@
  * question about the community, not about the arithmetic, and roll.js says
  * more about how little of it a hash chain can answer.
  */
-import { createHash } from "node:crypto";
+import { sha256 } from "./sha256.js";
 import { canonicalStringify } from "./canonicalJson.js";
 import { quantumRandomUint16 } from "./quantumRng.js";
 import { nistRandomHex } from "./nistBeacon.js";
@@ -37,10 +37,6 @@ import { mostVotesFirst, equalShares, compare, BINDING_RULE, SHADOW_RULE } from 
 
 const PROTOCOL = "participatory-budget-v1";
 const SEED_DRAWS = 4; // independent ANU draws combined into one tie-break seed
-
-function sha256(str) {
-  return createHash("sha256").update(str).digest("hex");
-}
 
 // Must be computed identically by drawTieBreak() and verifyRound() from
 // whatever raw values are on record, or an honest round fails its own

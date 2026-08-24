@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a budget round</title>
+<!--
+  GENERATED FILE — do not edit web/verify.html by hand.
+  It is built from web/template.html plus the sources in src/ by
+  `node web/build.js`. Editing the output would create a second copy of the
+  counting rules that could drift from the real ones, which is the exact
+  failure this repo exists to argue against.
+
+  Everything is inline on purpose: no fonts, no scripts, no styles from the
+  network. This page must work from a USB stick, on a library computer, with
+  the wifi off.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #eceef0;
+    --surface: #ffffff;
+    --sunk: #e3e6e9;
+    --ink: #14181c;
+    --ink-mid: #4a545e;
+    --ink-soft: #6d7883;
+    --line: #ccd2d8;
+    --hair: #dfe3e7;
+    --pass: #146b52;
+    --pass-bg: #dcece6;
+    --fail: #9c2c1c;
+    --fail-bg: #f6e0dc;
+    --accent: #24506e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #101418; --surface: #181d22; --sunk: #131418;
+      --ink: #e6eaee; --ink-mid: #a6b0ba; --ink-soft: #7f8a94;
+      --line: #2c343c; --hair: #232a31;
+      --pass: #57c39d; --pass-bg: #102c24;
+      --fail: #e88b78; --fail-bg: #33170f;
+      --accent: #8fb6d6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 26px; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 1.12rem; margin: 0; letter-spacing: -0.01em; }
+  h3 { font-size: .95rem; margin: 0; }
+  p { margin: 0; }
+  .lede { color: var(--ink-mid); max-width: 62ch; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .card-head { padding: 14px 18px; border-bottom: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .muted { color: var(--ink-soft); font-size: .86rem; }
+
+  #drop {
+    border: 2px dashed var(--line); border-radius: 8px; background: var(--surface);
+    padding: 34px 20px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center;
+    transition: border-color .15s, background .15s;
+  }
+  #drop.over { border-color: var(--accent); background: var(--sunk); }
+  button {
+    font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 5px; padding: 7px 14px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: var(--sunk); border-color: var(--ink-soft); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  textarea, input[type=text] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem;
+    width: 100%; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+
+  .verdict { border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); }
+  .verdict.pass { background: var(--pass-bg); border-left: 6px solid var(--pass); }
+  .verdict.fail { background: var(--fail-bg); border-left: 6px solid var(--fail); }
+  .verdict .headline { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .verdict.pass .headline { color: var(--pass); }
+  .verdict.fail .headline { color: var(--fail); }
+  .verdict .detail { color: var(--ink-mid); }
+  .verdict .where { font-size: .85rem; color: var(--ink-mid); }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--hair); }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); border-bottom-color: var(--line); white-space: nowrap; }
+  td.r, th.r { text-align: right; }
+  tbody tr:last-child td { border-bottom: none; }
+  .yes { color: var(--pass); font-weight: 600; }
+  .no { color: var(--ink-soft); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .fact { display: flex; flex-direction: column; gap: 2px; }
+  .fact .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); }
+  .fact .v { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hidden { display: none; }
+  .tbl-scroll { overflow-x: auto; }
+  footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  footer p { color: var(--ink-mid); font-size: .9rem; max-width: 66ch; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; background: var(--sunk); padding: 1px 5px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Check a budget round</h1>
+    <p class="lede">
+      Open the published record of a participatory budget round and this page will
+      re-derive the whole result from it &mdash; re-running the counting rules on the
+      published ballots rather than trusting what was written down. Nothing is sent
+      anywhere. It all happens on this computer, and it works with the wifi off.
+    </p>
+  </header>
+
+  <div id="drop">
+    <p><strong>Drop the record file here</strong></p>
+    <p class="muted">a <code>.json</code> file published by whoever ran the round</p>
+    <div>
+      <button id="pick">Choose a file</button>
+      <button id="paste-toggle">Paste it instead</button>
+    </div>
+    <input type="file" id="file" accept=".json,application/json" class="hidden">
+  </div>
+
+  <div id="paste-area" class="hidden card">
+    <div class="card-body">
+      <textarea id="paste" placeholder="Paste the published record here" spellcheck="false"></textarea>
+      <div><button id="paste-go">Check it</button></div>
+    </div>
+  </div>
+
+  <div id="out"></div>
+
+  <footer>
+    <h3>What a pass here does and does not settle</h3>
+    <p>
+      A pass means the published rule was applied exactly to the published ballots of
+      the people on the published roll, and that nothing was altered afterwards. That is
+      worth having, and it is not everything.
+    </p>
+    <p>
+      It cannot tell you the roll was the right roll. If someone was left off the list,
+      or fifteen people were added who should not have been, every check on this page
+      still passes. That question is answered by people looking at the roll during the
+      challenge window &mdash; not by arithmetic.
+    </p>
+    <p class="muted">
+      This page is generated from the same source code that runs the round, so the rule
+      it checks against is the rule itself, not a second copy of it.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/*INLINE_SOURCES*/
+
+/* ============ page ============ */
+(function () {
+  "use strict";
+
+  var out = document.getElementById("out");
+  var drop = document.getElementById("drop");
+  var fileInput = document.getElementById("file");
+  var pasteArea = document.getElementById("paste-area");
+  var pasteBox = document.getElementById("paste");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function money(n) {
+    return n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+  }
+
+  function card(title, aside) {
+    var c = el("div", "card");
+    var h = el("div", "card-head");
+    h.appendChild(el("h2", null, title));
+    if (aside) h.appendChild(el("span", "muted", aside));
+    var b = el("div", "card-body");
+    c.appendChild(h); c.appendChild(b);
+    return { card: c, body: b };
+  }
+
+  function verdictBox(ok, headline, detail, where) {
+    var v = el("div", "verdict " + (ok ? "pass" : "fail"));
+    v.appendChild(el("p", "headline", headline));
+    if (detail) v.appendChild(el("p", "detail", detail));
+    if (where) v.appendChild(el("p", "where", where));
+    return v;
+  }
+
+  function show(text) {
+    out.textContent = "";
+
+    var opened;
+    try {
+      opened = openPublished(text);
+    } catch (err) {
+      out.appendChild(verdictBox(false, "This is not a budget record",
+        err.message,
+        "Nothing is wrong with the round — this file is the wrong kind of file."));
+      return;
+    }
+
+    var result;
+    try {
+      result = verifyRound(opened.ledger);
+    } catch (err) {
+      out.appendChild(verdictBox(false, "The record could not be checked", err.message, null));
+      return;
+    }
+
+    if (!result.valid) {
+      out.appendChild(verdictBox(false, "This record does not check out",
+        result.reason,
+        result.at !== null && result.at !== undefined
+          ? "The problem is at entry " + result.at + " of " + opened.ledger.entries.length + "."
+          : null));
+      return;
+    }
+
+    out.appendChild(verdictBox(true, "This record checks out",
+      "Every ballot came from someone on the published roll, nobody voted twice, nothing was " +
+      "added or changed after voting closed, and re-running the published rule on the published " +
+      "ballots reproduces exactly the recorded result.",
+      opened.publishedAt ? "Published " + opened.publishedAt : null));
+
+    renderRound(opened, result);
+    renderReceipt(opened.ledger);
+  }
+
+  function renderRound(opened, result) {
+    var ledger = opened.ledger;
+    var commit = ledger.entries.filter(function (e) { return e.type === "commit"; })[0];
+    var roll = ledger.entries.filter(function (e) { return e.type === "roll"; })[0];
+    var proposals = commit.data.proposals;
+    var byId = {};
+    proposals.forEach(function (p) { byId[p.id] = p; });
+
+    var c = card("The round");
+    var facts = el("div", "facts");
+    [["Budget", money(commit.data.budget)],
+     ["On the roll", money(roll.data.count)],
+     ["Ballots cast", money(result.ballotCount)],
+     ["Turnout", Math.round(result.turnout * 100) + "%"]].forEach(function (pair) {
+      var f = el("div", "fact");
+      f.appendChild(el("span", "k", pair[0]));
+      f.appendChild(el("span", "v", pair[1]));
+      facts.appendChild(f);
+    });
+    c.body.appendChild(facts);
+
+    if (roll.data.challengeContact) {
+      c.body.appendChild(el("p", "muted",
+        "Roll challenges went to: " + roll.data.challengeContact +
+        (roll.data.challengeClosesAt ? " (closed " + roll.data.challengeClosesAt + ")" : "")));
+    }
+    out.appendChild(c.card);
+
+    var funded = {};
+    result.binding.funded.forEach(function (id) { funded[id] = true; });
+    var shadow = {};
+    result.shadow.funded.forEach(function (id) { shadow[id] = true; });
+
+    var t = card("What was funded", "the rule on the left is the one the money followed");
+    var scroll = el("div", "tbl-scroll");
+    var table = el("table");
+    var thead = el("thead");
+    var hr = el("tr");
+    ["Proposal", "Cost", "Approvals", "Funded", "A fairer rule would have"].forEach(function (h, i) {
+      var th = el("th", i === 1 || i === 2 ? "r" : null, h);
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr); table.appendChild(thead);
+
+    var counts = approvalCounts(proposals, ballotsFrom(ledger));
+    var rows = proposals.slice().sort(function (a, b) {
+      return counts.get(b.id) - counts.get(a.id) || a.cost - b.cost;
+    });
+    var tb = el("tbody");
+    rows.forEach(function (p) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, p.title || p.name || p.id));
+      tr.appendChild(el("td", "r mono", money(p.cost)));
+      tr.appendChild(el("td", "r mono", money(counts.get(p.id))));
+      tr.appendChild(el("td", funded[p.id] ? "yes" : "no", funded[p.id] ? "funded" : "—"));
+      tr.appendChild(el("td", shadow[p.id] ? "yes" : "no", shadow[p.id] ? "funded it" : "—"));
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    scroll.appendChild(table);
+    t.body.appendChild(scroll);
+
+    var cmp = result.comparison;
+    t.body.appendChild(el("p", "muted", cmp.agree
+      ? "Both rules would have funded exactly the same things. The simple rule cost nothing in fairness this round."
+      : "The two rules disagree about proposals worth " + money(cmp.divergentCost) + ". Neither result is dishonest — " +
+        "this is what the choice of rule does, which is why both are published."));
+    out.appendChild(t.card);
+  }
+
+  function renderReceipt(ledger) {
+    var c = card("Check your own ballot");
+    c.body.appendChild(el("p", "muted",
+      "If you voted, you were given a receipt. Paste it here to confirm your ballot is in the " +
+      "published record, exactly as you cast it."));
+    var input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "your receipt";
+    input.spellcheck = false;
+    var answer = el("p");
+    var go = el("button", null, "Look it up");
+
+    function look() {
+      var r = checkReceipt(ledger, input.value.trim());
+      answer.textContent = "";
+      if (!r.found) {
+        answer.className = "no";
+        answer.textContent = "No ballot in this record has that receipt.";
+        return;
+      }
+      answer.className = "yes";
+      answer.textContent = "Found it — entry " + r.index + ", approving: " + r.approvals.join(", ");
+    }
+    go.addEventListener("click", look);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") look(); });
+
+    var row = el("div");
+    row.style.display = "flex";
+    row.style.gap = "8px";
+    row.appendChild(input);
+    row.appendChild(go);
+    c.body.appendChild(row);
+    c.body.appendChild(answer);
+    out.appendChild(c.card);
+  }
+
+  function readFile(f) {
+    var reader = new FileReader();
+    reader.onload = function () { show(String(reader.result)); };
+    reader.onerror = function () {
+      out.textContent = "";
+      out.appendChild(verdictBox(false, "That file could not be read", "The browser refused to open it.", null));
+    };
+    reader.readAsText(f);
+  }
+
+  document.getElementById("pick").addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () { if (fileInput.files[0]) readFile(fileInput.files[0]); });
+
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    pasteArea.classList.toggle("hidden");
+    if (!pasteArea.classList.contains("hidden")) pasteBox.focus();
+  });
+  document.getElementById("paste-go").addEventListener("click", function () { show(pasteBox.value); });
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+  });
+})();
+</script>
+</body>
+</html>

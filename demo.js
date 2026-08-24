@@ -15,6 +15,8 @@ import { Ledger } from "./src/ledger.js";
 import { issueTokens, buildRoll, commitRoll, isOnRoll, commitmentFor } from "./src/roll.js";
 import { commitRound, castBallot, checkReceipt, closeBallots, drawTieBreak, tallyRound, verifyRound } from "./src/budget.js";
 import { spentOnApprovals } from "./src/tally.js";
+import { publish } from "./src/publish.js";
+import { writeFileSync } from "node:fs";
 
 const BUDGET = 5000;
 
@@ -187,7 +189,21 @@ async function main() {
   console.log(`Ledger entries: ${ledger.entries.length}`);
 
   /* ---------------------------------------------------------------- */
-  step(8, "NOW BREAK IT ON PURPOSE");
+  step(8, "PUBLISH (the file anyone can check, without installing anything)");
+
+  const record = publish(ledger, { note: "Demo round — fictional residents, real arithmetic." });
+  writeFileSync("published-round.json", record);
+  console.log(`Wrote published-round.json (${(record.length / 1024).toFixed(0)} KB)`);
+  console.log("");
+  console.log("That one file is the whole published record: the roll commitments, the");
+  console.log("proposals and costs, every ballot as cast, the entropy that seeded the");
+  console.log("tie-breaks, and the recorded result.");
+  console.log("");
+  console.log("Open web/verify.html in any browser and drop the file on it. No server,");
+  console.log("no install, no network — it re-runs every check on this page locally.");
+
+  /* ---------------------------------------------------------------- */
+  step(9, "NOW BREAK IT ON PURPOSE");
 
   console.log("Four tampering attempts, each one what an interested party would");
   console.log("actually try, against a ledger that has already been published.\n");
