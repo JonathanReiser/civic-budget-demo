@@ -1,0 +1,11 @@
+{
+  "name": "civic-budget-demo",
+  "version": "1.0.0",
+  "description": "A small participatory budget round a community can understand, verify and trust — committed roll, public ballots, hash-chained record, and the fair rule published beside the simple one",
+  "type": "module",
+  "scripts": {
+    "demo": "node demo.js",
+    "test": "node --test"
+  },
+  "license": "ISC"
+}
