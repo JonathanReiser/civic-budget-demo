@@ -1,0 +1,464 @@
+file,country,unit,district,year,projects,ballots,budget,greedy_funded,greedy_spent,mes_funded,mes_spent,mes_multiplier,both_cost,greedy_only_cost,mes_only_cost,overlap_pct,identical
+Canada_Stanford_Dataset_PB_Dieppe_2018_vote_approvals.pb,Canada,Stanford Dataset,vote approvals,PB Dieppe 2018,16,378,180000,5,178000,7,142000,1.19,93000,85000,49000,51.67,false
+Hungary_Budapest_2022_VIII_Jozsefvaros.pb,Hungary,Budapest,VIII Józsefváros,2022,33,520,122600000,19,122600000,26,114600000,2.05,82600000,40000000,32000000,67.37,false
+Hungary_Budapest_2023_VIII_Jozsefvaros.pb,Hungary,Budapest,VIII Józsefváros,2023,40,918,150000000,18,150000000,30,141000000,1.48,107700000,42300000,33300000,71.80,false
+Hungary_Budapest_2024.pb,Hungary,Budapest,,2024,175,28943,1000000000,16,1000000000,42,979000000,1.83,440000000,560000000,539000000,44.00,false
+Hungary_Budapest_2024_VIII_Jozsefvaros.pb,Hungary,Budapest,VIII Józsefváros,2024,40,864,187500000,13,186500000,26,179000000,1.34,106500000,80000000,72500000,56.80,false
+Hungary_Budapest_2025_VIII_Jozsefvaros.pb,Hungary,Budapest,VIII Józsefváros,2025,40,1792,216000000,20,214500000,25,199000000,1.18,169500000,45000000,29500000,78.47,false
+Hungary_Budapest_2025_XI_Ujbuda.pb,Hungary,Budapest,XI Újbuda,2025,40,2040,120000000,8,120000000,17,102600000,1.9,55000000,65000000,47600000,45.83,false
+Hungary_Veszprem_2025.pb,Hungary,Veszprém,,2025,63,1607,120000000,4,120000000,4,120000000,1.98,100000000,20000000,20000000,83.33,false
+Netherlands_Amsterdam_2019_Kleine_Wereld.pb,Netherlands,Amsterdam,Noord,2019,52,426,250000,30,248221,32,245021,1.3,218221,30000,26800,87.29,false
+Netherlands_Amsterdam_2020_Bloemenbuurt.pb,Netherlands,Amsterdam,Noord,2020,24,219,250000,22,248763,22,195623,1.06,188763,60000,6860,75.51,false
+Netherlands_Amsterdam_2020_Buitenveldert_Zuidas.pb,Netherlands,Amsterdam,Zuid,2020,14,3057,100000,7,91503,7,91503,1.26,91503,0,0,91.50,true
+Netherlands_Amsterdam_2020_Centrum.pb,Netherlands,Amsterdam,Centrum,2020,85,8520,500000,23,499700,44,478000,1.21,199700,300000,278300,39.94,false
+Netherlands_Amsterdam_2020_Geuzenveld_Slotermeer.pb,Netherlands,Amsterdam,Nieuw-West,2020,97,5510,400000,14,399600,38,389350,1.51,184600,215000,204750,46.15,false
+Netherlands_Amsterdam_2020_Oost_-_IJburg_Zeeburgereiland.pb,Netherlands,Amsterdam,Oost,2020,53,3184,200000,15,199777,19,197047,1.62,145077,54700,51970,72.54,false
+Netherlands_Amsterdam_2020_Oost_-_Indischebuurt.pb,Netherlands,Amsterdam,Oost,2020,34,5448,200000,17,197046,19,193380,1.4,160896,36150,32484,80.45,false
+Netherlands_Amsterdam_2020_Oost_-_Oud_Oost.pb,Netherlands,Amsterdam,Oost,2020,57,3834,200000,13,197477,19,189818,1.15,122102,75375,67716,61.05,false
+Netherlands_Amsterdam_2020_Oost_-_Watergraafmeer.pb,Netherlands,Amsterdam,Oost,2020,56,4984,200000,21,197242,23,190257,1.38,159587,37655,30670,79.79,false
+Netherlands_Amsterdam_2020_Oud-Zuid.pb,Netherlands,Amsterdam,Zuid,2020,19,6187,100000,9,95313,9,95313,1.68,95313,0,0,95.31,true
+Netherlands_Amsterdam_2020_Terrasdorp.pb,Netherlands,Amsterdam,Noord,2020,29,624,250000,18,249150,22,243855,1.15,199150,50000,44705,79.66,false
+Netherlands_Amsterdam_2020_Tuindorpen.pb,Netherlands,Amsterdam,Noord,2020,29,1182,250000,22,249081,23,236621,1.25,212081,37000,24540,84.83,false
+Netherlands_Amsterdam_2020_Weesp.pb,Netherlands,Amsterdam,Weesp,2020,18,4453,30000,3,30000,6,28900,2.51,10000,20000,18900,33.33,false
+Netherlands_Amsterdam_2020_West.pb,Netherlands,Amsterdam,West,2020,58,14411,300000,13,298622,23,288433,1.33,143431,155191,145002,47.81,false
+Netherlands_Amsterdam_2020_de_Pijp_Rivierenbuurt.pb,Netherlands,Amsterdam,Zuid,2020,38,7045,100000,8,99290,10,99785,1.6,79290,20000,20495,79.29,false
+Netherlands_Amsterdam_2021_Buitenveldert_Zuidas.pb,Netherlands,Amsterdam,Zuid,2021,7,938,155000,2,145000,4,127150,1.47,45000,100000,82150,29.03,false
+Netherlands_Amsterdam_2021_Centrum.pb,Netherlands,Amsterdam,Centrum,2021,39,9562,300000,20,299550,23,285550,1.23,219550,80000,66000,73.18,false
+Netherlands_Amsterdam_2021_De_Aker_Sloten_Nieuw_Sloten.pb,Netherlands,Amsterdam,Nieuw-West,2021,18,3218,154000,11,153900,14,148900,1.37,113900,40000,35000,73.96,false
+Netherlands_Amsterdam_2021_Diamantbuurt.pb,Netherlands,Amsterdam,Zuid,2021,15,318,100000,5,92300,6,91550,1.2,63300,29000,28250,63.30,false
+Netherlands_Amsterdam_2021_Geuzenveld_Slotermeer_Sloterdijken.pb,Netherlands,Amsterdam,Nieuw-West,2021,32,3978,255000,10,250305,16,254800,1.33,158080,92225,96720,61.99,false
+Netherlands_Amsterdam_2021_Osdorp.pb,Netherlands,Amsterdam,Nieuw-West,2021,31,2791,215000,7,214100,16,197750,1.28,94100,120000,103650,43.77,false
+Netherlands_Amsterdam_2021_Oud-Zuid.pb,Netherlands,Amsterdam,Zuid,2021,19,3162,155000,11,150854,15,153984,1.28,77154,73700,76830,49.78,false
+Netherlands_Amsterdam_2021_Slotervaart.pb,Netherlands,Amsterdam,Nieuw-West,2021,29,4528,240000,10,235170,18,219970,1.56,111450,123720,108520,46.44,false
+Netherlands_Amsterdam_2021_Weesp.pb,Netherlands,Amsterdam,Weesp,2021,8,3140,30000,4,30000,4,24000,1.1,20000,10000,4000,66.67,false
+Netherlands_Amsterdam_2021_West.pb,Netherlands,Amsterdam,West,2021,24,12283,300000,16,297726,16,268456,1.06,261426,36300,7030,87.14,false
+Netherlands_Amsterdam_2021_de_Pijp_Rivierenbuurt.pb,Netherlands,Amsterdam,Zuid,2021,20,3428,155000,7,153890,8,136690,1.17,113890,40000,22800,73.48,false
+Netherlands_Amsterdam_2022_Buitenveldert_Oost.pb,Netherlands,Amsterdam,Zuid,2022,9,865,100000,5,96856,6,87100,1.07,67600,29256,19500,67.60,false
+Netherlands_Amsterdam_2022_Centrum.pb,Netherlands,Amsterdam,Centrum,2022,60,10081,450000,25,448463,39,440463,1.23,292463,156000,148000,64.99,false
+Netherlands_Amsterdam_2022_De_Aker_Sloten_Nieuw_Sloten.pb,Netherlands,Amsterdam,Nieuw-West,2022,19,3190,163000,12,160974,15,159779,1.19,120974,40000,38805,74.22,false
+Netherlands_Amsterdam_2022_Geuzenveld_Slotermeer.pb,Netherlands,Amsterdam,Nieuw-West,2022,43,2742,265900,8,265500,20,265760,1.42,118500,147000,147260,44.57,false
+Netherlands_Amsterdam_2022_Noord_Oost.pb,Netherlands,Amsterdam,Noord,2022,41,1961,262474,15,260678,27,254522,1.45,170028,90650,84494,64.78,false
+Netherlands_Amsterdam_2022_Noord_West.pb,Netherlands,Amsterdam,Noord,2022,35,2472,320068,18,319781,26,282106,1.26,208508,111273,73598,65.14,false
+Netherlands_Amsterdam_2022_Oost_-_IJburg_Zeeburgereiland.pb,Netherlands,Amsterdam,Oost,2022,25,2037,300000,10,295272,16,276571,1.21,191088,104184,85483,63.70,false
+Netherlands_Amsterdam_2022_Oost_-_Oud_Oost.pb,Netherlands,Amsterdam,Oost,2022,24,2324,300000,22,297413,22,297413,1.42,297413,0,0,99.14,true
+Netherlands_Amsterdam_2022_Osdorp.pb,Netherlands,Amsterdam,Nieuw-West,2022,23,2323,227800,11,227520,14,210920,1.32,177520,50000,33400,77.93,false
+Netherlands_Amsterdam_2022_Oud_Noord.pb,Netherlands,Amsterdam,Noord,2022,67,2575,256769,11,255957,28,251919,1.66,102197,153760,149722,39.80,false
+Netherlands_Amsterdam_2022_Rijnbuurt_West.pb,Netherlands,Amsterdam,Zuid,2022,15,212,100000,9,99802,10,90802,1.3,74802,25000,16000,74.80,false
+Netherlands_Amsterdam_2022_Slotervaart.pb,Netherlands,Amsterdam,Nieuw-West,2022,38,3908,254200,7,252000,19,231065,1.21,97000,155000,134065,38.16,false
+Netherlands_Amsterdam_2022_West.pb,Netherlands,Amsterdam,West,2022,62,11519,300000,25,299873,33,294596,1.26,204865,95008,89731,68.29,false
+Netherlands_Assen_2025.pb,Netherlands,Assen,,2025,32,332,100000,9,99792,13,89837,1.86,42742,57050,47095,42.74,false
+Poland_Gdynia_2021_Babie_Doly__large.pb,Poland,Gdynia,Babie Doły,2021,12,525,219835,1,205000,2,131000,2.21,0,205000,131000,0.00,false
+Poland_Gdynia_2021_Chwarzno-Wiczlino__small.pb,Poland,Gdynia,Chwarzno-Wiczlino,2021,12,3168,105794,11,101500,11,101500,1.47,101500,0,0,95.94,true
+Poland_Gdynia_2021_Maly_Kack__small.pb,Poland,Gdynia,Mały Kack,2021,11,2114,44108,4,39990,4,34850,1.11,29990,10000,4860,67.99,false
+Poland_Gdynia_2022_Chwarzno-Wiczlino__large.pb,Poland,Gdynia,Chwarzno-Wiczlino,2022,7,2677,713289,4,702000,4,530000,1.17,402000,300000,128000,56.36,false
+Poland_Gdynia_2022_Dzialki_Lesne__small.pb,Poland,Gdynia,Działki Leśne,2022,6,784,36793,3,36070,2,22570,1,22570,13500,0,61.34,false
+Poland_Gdynia_2022_Wielki_Kack__small.pb,Poland,Gdynia,Wielki Kack,2022,5,1693,51821,3,44860,3,44860,1.17,44860,0,0,86.57,true
+Poland_Gdynia_2023_Babie_Doly__large.pb,Poland,Gdynia,Babie Doły,2023,6,538,226980,3,202200,3,202200,2.31,202200,0,0,89.08,true
+Poland_Gdynia_2023_Chwarzno-Wiczlino__small.pb,Poland,Gdynia,Chwarzno-Wiczlino,2023,15,3633,116996,8,111950,8,105450,1.25,91950,20000,13500,78.59,false
+Poland_Gdynia_2023_Wzgorze_Sw._Maksymiliana__small.pb,Poland,Gdynia,Wzgórze Św. Maksymiliana,2023,14,1350,32150,2,30845,2,30845,1.69,30845,0,0,95.94,true
+Poland_Gdynia_2024_Babie_Doly__small.pb,Poland,Gdynia,Babie Doły,2024,7,391,40248,3,37500,3,34650,1.46,17500,20000,17150,43.48,false
+Poland_Gdynia_2024_Kamienna_Gora__small.pb,Poland,Gdynia,Kamienna Góra,2024,7,636,47271,3,42803,3,38349,1.57,26749,16054,11600,56.59,false
+Poland_Gdynia_2025_Maly_Kack__small.pb,Poland,Gdynia,Mały Kack,2025,12,1786,57103,3,53520,3,53520,1.82,53520,0,0,93.73,true
+Poland_Gdynia_2025_Wielki_Kack__large.pb,Poland,Gdynia,Wielki Kack,2025,5,2512,483395,1,483395,1,29000,1,0,483395,29000,0.00,false
+Poland_Kielce_2026_Rejon_2.pb,Poland,Kielce,Rejon 2,2026,8,9920,1260000,5,1260000,5,1260000,1.49,1260000,0,0,100.00,true
+Poland_Kielce_2026_Rejon_4.pb,Poland,Kielce,Rejon 4,2026,9,3399,1260000,4,1200000,4,970000,1.49,900000,300000,70000,71.43,false
+Poland_Kielce_2026_Rejon_5.pb,Poland,Kielce,Rejon 5,2026,10,6614,1260000,7,1260000,7,1260000,2.31,1260000,0,0,100.00,true
+Poland_Lodz_2020.pb,Poland,Łódź,,2020,151,51472,5715627,22,5713327,49,5521693,2.17,4294327,1419000,1227366,75.13,false
+Poland_Lodz_2023.pb,Poland,Łódź,,2023,139,70747,7605325,19,7604600,63,7569005,1.96,5154600,2450000,2414405,67.78,false
+Poland_Lodz_2024.pb,Poland,Łódź,,2024,163,66045,9632750,14,9632750,77,9446401,1.78,3928000,5704750,5518401,40.78,false
+Poland_Lodz_2024_Baluty-Centrum.pb,Poland,Łódź,Bałuty,2024,41,4363,1169000,8,1168100,25,1156300,2.13,423100,745000,733200,36.19,false
+Poland_Lodz_2024_Im._Jozefa_Montwilla-Mireckiego.pb,Poland,Łódź,Polesie,2024,13,898,429000,8,428915,7,357000,1.58,335000,93915,22000,78.09,false
+Poland_Lodz_2024_Ruda.pb,Poland,Łódź,Górna,2024,15,1250,605000,10,586500,10,449500,1.94,424500,162000,25000,70.17,false
+Poland_Lodz_2024_Stoki-Sikawa-Podgorze.pb,Poland,Łódź,Widzew,2024,25,1929,612000,6,611000,15,573000,1.72,289000,322000,284000,47.22,false
+Poland_Lodz_2025.pb,Poland,Łódź,,2025,114,60272,8694120,22,8694120,65,8539220,1.9,4664120,4030000,3875100,53.65,false
+Poland_Lublin_2020_hard.pb,Poland,Lublin,hard,2020,32,17858,4978831,5,4978831,7,4647900,3.13,3791000,1187831,856900,76.14,false
+Poland_Lublin_2020_soft.pb,Poland,Lublin,soft,2020,31,10643,2133785,8,2133785,12,1938215,1.88,1533785,600000,404430,71.88,false
+Poland_Lublin_2026_hard.pb,Poland,Lublin,hard,2026,28,13390,6075098,7,6021038,8,5197846,2.38,4021438,1999600,1176408,66.20,false
+Poland_Olsztyn_2027_Generalow.pb,Poland,Olsztyn,Generałów,2027,5,1345,604832,2,604832,4,590500,1.55,335500,269332,255000,55.47,false
+Poland_Olsztyn_2027_Jaroty.pb,Poland,Olsztyn,Jaroty,2027,7,2083,1157775,3,1157775,4,678775,1.29,657775,500000,21000,56.81,false
+Poland_Olsztyn_2027_Pojezierze.pb,Poland,Olsztyn,Pojezierze,2027,5,1480,390650,2,390650,3,352650,1.9,156650,234000,196000,40.10,false
+Poland_Poznan_2023_10_-_Swierczewo_Wilda_Zielony_Debiec.pb,Poland,Poznań,"10 - Świerczewo, Wilda, Zielony Dębiec",2023,8,10923,1640000,3,1576000,3,1576000,2.52,1576000,0,0,96.10,true
+Poland_Poznan_2023_11_-_Fabianowo-Kotowo_Gorczyn_Junikowo_Kwiatowe_Lawica.pb,Poland,Poznań,"11 - Fabianowo-Kotowo, Górczyn, Junikowo, Kwiatowe, Ławica",2023,6,10857,1820000,4,1555000,3,1325000,1.6,1325000,230000,0,72.80,false
+Poland_Poznan_2023_12_-_Antoninek-Zieliniec-Kobylepole_Glowna_Ostrow_Tumski-_Srodka-Zawady-Komandoria_Warszawskie-Pomet-Maltanskie.pb,Poland,Poznań,"12 - Antoninek-Zieliniec-Kobylepole, Główna, Ostrów Tumski- Śródka-Zawady-Komandoria, Warszawskie-Pomet-Maltańskie",2023,12,11332,1700000,4,1350650,3,1013650,1.66,423650,927000,590000,24.92,false
+Poland_Poznan_2023_13_-_Jezyce_sw.Lazarz.pb,Poland,Poznań,"13 - Jeżyce, św.Łazarz",2023,14,11402,1310000,3,1215000,4,1137000,2.87,815000,400000,322000,62.21,false
+Poland_Poznan_2023_1_-_Nowe_Winogrady_Polnoc_Nowe_Winogrady_Poludnie_Nowe_Winogrady_Wschod_Stare_Winogrady.pb,Poland,Poznań,"1 - Nowe Winogrady Północ, Nowe Winogrady Południe, Nowe Winogrady Wschód, Stare Winogrady",2023,11,18384,1170000,4,1149000,1,769000,1.27,769000,380000,0,65.73,false
+Poland_Poznan_2023_2_-_Kiekrz_Krzyzowniki-Smochowice_Podolany_Strzeszyn.pb,Poland,Poznań,"2 - Kiekrz, Krzyżowniki-Smochowice, Podolany, Strzeszyn",2023,9,9552,1760000,3,1643400,3,1133400,1.15,893400,750000,240000,50.76,false
+Poland_Poznan_2023_3_-_Piatkowo_Polnoc_Piatkowo.pb,Poland,Poznań,"3 - Piątkowo Północ, Piątkowo",2023,6,10007,1140000,2,708150,2,708150,1,708150,0,0,62.12,true
+Poland_Poznan_2023_4_-_Gluszyna_Krzesiny-Pokrzywno-Garaszewo_Staroleka-Minikowo_Szczepankowo-Splawie-Krzesinki.pb,Poland,Poznań,"4 - Głuszyna, Krzesiny-Pokrzywno-Garaszewo, Starołęka-Minikowo, Szczepankowo-Spławie-Krzesinki",2023,8,12546,2030000,5,2010400,6,1905400,2.52,1220400,790000,685000,60.12,false
+Poland_Poznan_2023_5_-_Grunwald_Polnoc_Grunwald_Poludnie_Stary_Grunwald.pb,Poland,Poznań,"5 - Grunwald Północ, Grunwald Południe, Stary Grunwald",2023,7,19257,1050000,2,1050000,1,315000,1.06,0,1050000,315000,0.00,false
+Poland_Poznan_2023_6_-_Ogrody_Solacz_Winiary_Wola.pb,Poland,Poznań,"6 - Ogrody, Sołacz, Winiary, Wola",2023,6,11337,1040000,1,773000,1,773000,1.92,773000,0,0,74.33,true
+Poland_Poznan_2023_7-_Morasko-Radojewo_Naramowice_Umultowo.pb,Poland,Poznań,"7- Morasko-Radojewo, Naramowice, Umultowo",2023,6,9527,1510000,3,1048200,3,1048200,1.87,1048200,0,0,69.42,true
+Poland_Poznan_2023_8_-_Chartowo_Rataje_Zegrze.pb,Poland,Poznań,"8 - Chartowo, Rataje, Żegrze",2023,6,16243,2030000,2,1544000,2,1544000,1.07,1544000,0,0,76.06,true
+Poland_Poznan_2023_9_-_Stare_Miasto.pb,Poland,Poznań,9 - Stare Miasto,2023,7,6119,800000,1,800000,1,172000,1.53,0,800000,172000,0.00,false
+Poland_Warszawa_2017_Wawer.pb,Poland,Warszawa,Wawer,2017,51,3604,426483,13,425730,25,369519,2.27,171990,253740,197529,40.33,false
+Poland_Warszawa_2017_subunit_Wawer.pb,Poland,Warszawa,Wawer,2017,5,373,115208,3,115076,3,12900,1,12000,103076,900,10.42,false
+Poland_Warszawa_2018_Aleksandrow.pb,Poland,Warszawa,Wawer,2018,6,475,117431,2,117000,2,117000,1.37,117000,0,0,99.63,true
+Poland_Warszawa_2018_Anin.pb,Poland,Warszawa,Wawer,2018,17,585,136877,8,135400,12,121842,1.39,60900,74500,60942,44.49,false
+Poland_Warszawa_2018_Bialoleka.pb,Poland,Warszawa,Białołęka,2018,29,8274,1000000,1,1000000,20,985204,2.67,0,1000000,985204,0.00,false
+Poland_Warszawa_2018_Bialoleka_obszar_1.pb,Poland,Warszawa,Białołęka,2018,48,5220,1000000,13,994594,27,995055,1.61,626644,367950,368411,62.66,false
+Poland_Warszawa_2018_Bialoleka_obszar_2.pb,Poland,Warszawa,Białołęka,2018,35,2438,1000000,21,994372,24,842699,1.62,628232,366140,214467,62.82,false
+Poland_Warszawa_2018_Bialoleka_obszar_3.pb,Poland,Warszawa,Białołęka,2018,21,2176,1000000,20,941560,20,941560,1.37,941560,0,0,94.16,true
+Poland_Warszawa_2018_Bielany.pb,Poland,Warszawa,Bielany,2018,43,8171,1535183,19,1530286,27,1491973,1.73,1153316,376970,338657,75.13,false
+Poland_Warszawa_2018_BoernerowoFort_RadiowoGrotyGorce.pb,Poland,Warszawa,Bemowo,2018,15,1147,616000,8,577419,9,474665,1.25,255919,321500,218746,41.55,false
+Poland_Warszawa_2018_Brodno-Podgrodzie.pb,Poland,Warszawa,Targówek,2018,18,2006,521100,6,517274,9,179982,1.18,41274,476000,138708,7.92,false
+Poland_Warszawa_2018_Brodno.pb,Poland,Warszawa,Targówek,2018,31,1779,521100,6,519849,24,496387,1.92,129549,390300,366838,24.86,false
+Poland_Warszawa_2018_Chomiczowka.pb,Poland,Warszawa,Bielany,2018,16,1541,1200000,10,1180120,14,1159680,1.35,807880,372240,351800,67.32,false
+Poland_Warszawa_2018_ChrzanowJelonki_PolnocneJelonki_Poludniowe.pb,Poland,Warszawa,Bemowo,2018,23,2632,1108000,14,1094677,19,1094747,1.5,897997,196680,196750,81.05,false
+Poland_Warszawa_2018_Czyste__Mirow.pb,Poland,Warszawa,Wola,2018,5,586,1011464,4,976108,4,746238,1.13,476238,499870,270000,47.08,false
+Poland_Warszawa_2018_Falenica.pb,Poland,Warszawa,Wawer,2018,8,498,162175,5,136120,5,124720,1.03,93720,42400,31000,57.79,false
+Poland_Warszawa_2018_Goclaw.pb,Poland,Warszawa,Praga-Południe,2018,34,2827,972679.04,19,950657,24,896737,1.43,570657,380000,326080,58.67,false
+Poland_Warszawa_2018_Grochow_Centrum.pb,Poland,Warszawa,Praga-Południe,2018,15,976,361677.8,10,342492,11,357192,1.65,290492,52000,66700,80.32,false
+Poland_Warszawa_2018_Grochow_Kinowa.pb,Poland,Warszawa,Praga-Południe,2018,18,826,214386.4,10,207165,10,149937,1.3,139365,67800,10572,65.01,false
+Poland_Warszawa_2018_Grochow_Polnocny.pb,Poland,Warszawa,Praga-Południe,2018,9,936,541057.09,8,452707,8,452707,1.18,452707,0,0,83.67,true
+Poland_Warszawa_2018_Grochow_Poludniowy.pb,Poland,Warszawa,Praga-Południe,2018,19,2260,770039.52,12,756640,14,675898,1.3,360350,396290,315548,46.80,false
+Poland_Warszawa_2018_Kamionek.pb,Poland,Warszawa,Praga-Południe,2018,11,1225,308151.26,5,296500,5,180500,1.1,155500,141000,25000,50.46,false
+Poland_Warszawa_2018_Kolo.pb,Poland,Warszawa,Wola,2018,13,609,754436,12,683770,12,683770,1.25,683770,0,0,90.63,true
+Poland_Warszawa_2018_Las.pb,Poland,Warszawa,Wawer,2018,12,388,123927,12,122063,12,122063,2.51,122063,0,0,98.50,true
+Poland_Warszawa_2018_LotniskoBemowo_LotniskoFort_Bema.pb,Poland,Warszawa,Bemowo,2018,22,1448,1026000,17,1020881,19,1003242,1.42,892811,128070,110431,87.02,false
+Poland_Warszawa_2018_Marysin_Wawerski_Polnocny.pb,Poland,Warszawa,Wawer,2018,8,300,141968,4,138520,4,70260,1,58020,80500,12240,40.87,false
+Poland_Warszawa_2018_Miedzeszyn.pb,Poland,Warszawa,Wawer,2018,7,454,126341,3,119600,4,90180,1.03,73600,46000,16580,58.26,false
+Poland_Warszawa_2018_Miedzylesie.pb,Poland,Warszawa,Wawer,2018,6,446,156239,3,154600,4,98820,1,61600,93000,37220,39.43,false
+Poland_Warszawa_2018_Mlynow.pb,Poland,Warszawa,Wola,2018,23,2136,1091081,7,1088108,14,867656,2.15,327540,760568,540116,30.02,false
+Poland_Warszawa_2018_Muranow.pb,Poland,Warszawa,Śródmieście,2018,8,882,920000,7,893098,7,624268,1,453098,440000,171170,49.25,false
+Poland_Warszawa_2018_Niskie_Okecie.pb,Poland,Warszawa,Włochy,2018,12,229,372500,7,357735,7,357735,1.15,357735,0,0,96.04,true
+Poland_Warszawa_2018_Nowe_Wlochy.pb,Poland,Warszawa,Włochy,2018,23,1067,372500,8,368720,11,322957,1.45,218720,150000,104237,58.72,false
+Poland_Warszawa_2018_Nowolipki__Powazki.pb,Poland,Warszawa,Wola,2018,18,1672,805637,9,735075,9,619555,1.59,538075,197000,81480,66.79,false
+Poland_Warszawa_2018_Obszar_1-Zoliborz_Centralny.pb,Poland,Warszawa,Żoliborz,2018,30,1131,487500,13,486251,18,471027,1.58,309377,176874,161650,63.46,false
+Poland_Warszawa_2018_Obszar_1_Plac_Wojska_PolskiegoWola_GrzybowskaCentrumGroszowkaGrzybowaZielona.pb,Poland,Warszawa,Wesoła,2018,11,1061,354466,4,351193,7,150324,1.13,32600,318593,117724,9.20,false
+Poland_Warszawa_2018_Obszar_2-Sady_Zoliborskie-Zatrasie.pb,Poland,Warszawa,Żoliborz,2018,27,1518,487500,8,485930,14,446880,1.57,297030,188900,149850,60.93,false
+Poland_Warszawa_2018_Obszar_2_Stara_Milosna.pb,Poland,Warszawa,Wesoła,2018,12,856,327724,5,321800,9,194682,1.36,66800,255000,127882,20.38,false
+Poland_Warszawa_2018_Obszar_3-Marymont-Potok-Zoliborz_Dziennikarski.pb,Poland,Warszawa,Żoliborz,2018,21,861,487500,11,456811,11,444819,1.74,394311,62500,50508,80.88,false
+Poland_Warszawa_2018_Obszar_4-Zoliborz_Poludniowy-Powazki.pb,Poland,Warszawa,Żoliborz,2018,5,3482,487500,1,485000,3,190500,1.45,0,485000,190500,0.00,false
+Poland_Warszawa_2018_Obszar_I-Nowa_Praga_z_Pelcowizna.pb,Poland,Warszawa,Praga-Północ,2018,24,2149,1000000,10,991500,13,857400,1.66,536600,454900,320800,53.66,false
+Poland_Warszawa_2018_Obszar_II-Stara_Praga_ze_Szmulowizna_z_Michalowem.pb,Poland,Warszawa,Praga-Północ,2018,27,1507,1000000,15,953725,16,901725,1.58,784725,169000,117000,78.47,false
+Poland_Warszawa_2018_Piaski.pb,Poland,Warszawa,Bielany,2018,15,823,900000,14,892050,14,892050,2.3,892050,0,0,99.12,true
+Poland_Warszawa_2018_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2018,32,3157,1000000,13,997590,21,927350,1.57,431130,566460,496220,43.11,false
+Poland_Warszawa_2018_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2018,35,8699,748772.64,10,740998,18,682023,1.75,338498,402500,343525,45.21,false
+Poland_Warszawa_2018_Przywisle.pb,Poland,Warszawa,Śródmieście,2018,11,824,1120000,11,836775,11,836775,1,836775,0,0,74.71,true
+Poland_Warszawa_2018_Radosc.pb,Poland,Warszawa,Wawer,2018,11,792,162345,6,160740,7,144740,2.24,110740,50000,34000,68.21,false
+Poland_Warszawa_2018_Rakowiec.pb,Poland,Warszawa,Ochota,2018,29,1364,820000,18,819286,21,818479,1.6,613902,205384,204577,74.87,false
+Poland_Warszawa_2018_Rembertow.pb,Poland,Warszawa,Rembertów,2018,31,1517,700000,10,691320,20,622920,1.52,210820,480500,412100,30.12,false
+Poland_Warszawa_2018_RudaMarymontLas_Bielanski.pb,Poland,Warszawa,Bielany,2018,14,1746,550000,6,541566,10,493346,2.06,199866,341700,293480,36.34,false
+Poland_Warszawa_2018_Saska_Kepa.pb,Poland,Warszawa,Praga-Południe,2018,21,1472,735616.25,12,733091,17,703051,1.48,454851,278240,248200,61.83,false
+Poland_Warszawa_2018_Slodowiec.pb,Poland,Warszawa,Bielany,2018,6,716,650000,6,455266,6,455266,1.23,455266,0,0,70.04,true
+Poland_Warszawa_2018_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2018,32,3819,900000,11,869550,16,828866,1.78,497550,372000,331316,55.28,false
+Poland_Warszawa_2018_Srodmiescie_Polnocne.pb,Poland,Warszawa,Śródmieście,2018,9,477,1120000,8,1111440,8,797610,1.04,770350,341090,27260,68.78,false
+Poland_Warszawa_2018_Srodmiescie_Poludniowe.pb,Poland,Warszawa,Śródmieście,2018,28,1391,1846775,17,1837790,21,1771790,1.69,1122790,715000,649000,60.80,false
+Poland_Warszawa_2018_Stara_Ochota.pb,Poland,Warszawa,Ochota,2018,29,1717,710000,11,704701,17,700999,1.76,222701,482000,478298,31.37,false
+Poland_Warszawa_2018_Stare_Bielany.pb,Poland,Warszawa,Bielany,2018,15,1205,800000,10,767150,10,504400,1.31,457150,310000,47250,57.14,false
+Poland_Warszawa_2018_Stare_Miasto.pb,Poland,Warszawa,Śródmieście,2018,7,302,920000,7,576450,7,576450,1.24,576450,0,0,62.66,true
+Poland_Warszawa_2018_Stare_Wlochy.pb,Poland,Warszawa,Włochy,2018,19,1253,372500,7,369490,12,315485,1.47,135290,234200,180195,36.32,false
+Poland_Warszawa_2018_Szczesliwice.pb,Poland,Warszawa,Ochota,2018,34,2082,1070000,19,1068645,24,974283,1.3,648645,420000,325638,60.62,false
+Poland_Warszawa_2018_Targowek.pb,Poland,Warszawa,Targówek,2018,21,4091,583109,8,572365,12,536860,1.37,317560,254805,219300,54.46,false
+Poland_Warszawa_2018_Targowek_FabrycznyElsnerow_i_Utrata.pb,Poland,Warszawa,Targówek,2018,17,605,521100,7,518655,13,514635,1.73,118655,400000,395980,22.77,false
+Poland_Warszawa_2018_Targowek_Mieszkaniowy.pb,Poland,Warszawa,Targówek,2018,17,652,521100,17,459091,17,459091,1.57,459091,0,0,88.10,true
+Poland_Warszawa_2018_Ulrychow__Odolany.pb,Poland,Warszawa,Wola,2018,26,2777,1037382,15,1033286,17,963376,1.6,795786,237500,167590,76.71,false
+Poland_Warszawa_2018_Ursus_Polnocny.pb,Poland,Warszawa,Ursus,2018,20,1551,827838.5,10,819492,15,688449,1.78,244492,575000,443957,29.53,false
+Poland_Warszawa_2018_Ursus_Poludniowy.pb,Poland,Warszawa,Ursus,2018,32,2242,827838.5,11,820650,21,771957,1.72,357630,463020,414327,43.20,false
+Poland_Warszawa_2018_Ursynow_Wysoki_Polnocny.pb,Poland,Warszawa,Ursynów,2018,62,5201,2700000,26,2694295,45,2573398,1.7,1542295,1152000,1031103,57.12,false
+Poland_Warszawa_2018_Ursynow_Wysoki_Poludniowy.pb,Poland,Warszawa,Ursynów,2018,48,4392,2100000,22,2098525,41,2035205,1.87,1133525,965000,901680,53.98,false
+Poland_Warszawa_2018_Wawer.pb,Poland,Warszawa,Wawer,2018,55,4641,450087,17,446646,28,450080,2.1,204720,241926,245360,45.48,false
+Poland_Warszawa_2018_Wawrzyszew.pb,Poland,Warszawa,Bielany,2018,12,1866,700000,12,598901,12,598901,1.28,598901,0,0,85.56,true
+Poland_Warszawa_2018_Wilanow.pb,Poland,Warszawa,Wilanów,2018,17,2413,300000,6,295625,7,244325,2.71,107125,188500,137200,35.71,false
+Poland_Warszawa_2018_Wilanow_Obszar_I.pb,Poland,Warszawa,Wilanów,2018,9,1664,600000,6,523220,7,562520,1.02,377120,146100,185400,62.85,false
+Poland_Warszawa_2018_Wilanow_Obszar_II.pb,Poland,Warszawa,Wilanów,2018,13,901,600000,8,586926,8,586926,1.28,586926,0,0,97.82,true
+Poland_Warszawa_2018_Wola.pb,Poland,Warszawa,Wola,2018,11,5544,500000,11,367110,11,367110,1.28,367110,0,0,73.42,true
+Poland_Warszawa_2018_WrzecionoMlociny.pb,Poland,Warszawa,Bielany,2018,22,1356,1300000,15,1290339,16,1051360,1.6,960339,330000,91021,73.87,false
+Poland_Warszawa_2018_Wysokie_Okecie.pb,Poland,Warszawa,Włochy,2018,18,426,372500,18,250882,18,250882,1,250882,0,0,67.35,true
+Poland_Warszawa_2018_Zacisze.pb,Poland,Warszawa,Targówek,2018,21,780,521100,11,515940,15,507265,1.26,374140,141800,133125,71.80,false
+Poland_Warszawa_2018_Zerzen.pb,Poland,Warszawa,Wawer,2018,6,678,156573,4,152794,4,152794,2.26,152794,0,0,97.59,true
+Poland_Warszawa_2018_Zielony_Ursynow.pb,Poland,Warszawa,Ursynów,2018,17,1533,1500000,9,1494195,15,1324545,1.29,980795,513400,343750,65.39,false
+Poland_Warszawa_2018_rejon_1.pb,Poland,Warszawa,Mokotów,2018,14,1484,406430,4,395300,9,391275,2.68,75300,320000,315975,18.53,false
+Poland_Warszawa_2018_rejon_3.pb,Poland,Warszawa,Mokotów,2018,39,1601,791850,19,784716,26,791716,1.93,456516,328200,335200,57.65,false
+Poland_Warszawa_2018_rejon_4.pb,Poland,Warszawa,Mokotów,2018,13,1058,280330,6,269129,7,232723,1.85,141129,128000,91594,50.34,false
+Poland_Warszawa_2018_rejon_5.pb,Poland,Warszawa,Mokotów,2018,25,1286,553670,1,550000,11,504333,2.39,0,550000,504333,0.00,false
+Poland_Warszawa_2018_rejon_6.pb,Poland,Warszawa,Mokotów,2018,39,2736,881160,12,878860,25,813718,1.84,186320,692540,627398,21.14,false
+Poland_Warszawa_2018_rejon_7.pb,Poland,Warszawa,Mokotów,2018,13,955,639560,11,615390,11,459060,1.76,329390,286000,129670,51.50,false
+Poland_Warszawa_2018_rejon_8.pb,Poland,Warszawa,Mokotów,2018,37,2119,850340,20,848638,25,803473,1.59,429513,419125,373960,50.51,false
+Poland_Warszawa_2018_rejon_9.pb,Poland,Warszawa,Mokotów,2018,18,1069,459900,4,444830,9,439886,1.59,178330,266500,261556,38.78,false
+Poland_Warszawa_2018_subunit_Wawer.pb,Poland,Warszawa,Wawer,2018,5,301,125794,2,124484,2,75084,1,60984,63500,14100,48.48,false
+Poland_Warszawa_2019_Wawer.pb,Poland,Warszawa,Wawer,2019,48,3495,394076,8,391060,26,389019,1.94,116960,274100,272059,29.68,false
+Poland_Warszawa_2019_subunit_Wawer.pb,Poland,Warszawa,Wawer,2019,6,287,136447,4,124252,4,124252,1.71,124252,0,0,91.06,true
+Poland_Warszawa_2020.pb,Poland,Warszawa,,2020,101,86721,24933409,29,24931960,77,23727827,1.65,14633643,10298317,9094184,58.69,false
+Poland_Warszawa_2020_Bemowo.pb,Poland,Warszawa,Bemowo,2020,44,5458,3989345,24,3986335,41,3963250,1.59,3191700,794635,771550,80.01,false
+Poland_Warszawa_2020_Bialoleka.pb,Poland,Warszawa,Białołęka,2020,113,10756,3906234,24,3902275,63,3898357,1.61,2003520,1898755,1894837,51.29,false
+Poland_Warszawa_2020_Bielany.pb,Poland,Warszawa,Bielany,2020,108,8003,4321791,26,4320370,74,4290998,1.46,2039840,2280530,2251158,47.20,false
+Poland_Warszawa_2020_Mokotow.pb,Poland,Warszawa,Mokotów,2020,118,12021,7147577,24,7146781,78,6878828,1.57,2248096,4898685,4630732,31.45,false
+Poland_Warszawa_2020_Ochota.pb,Poland,Warszawa,Ochota,2020,51,5115,2742675,25,2741349,39,2662983,1.49,1992833,748516,670150,72.66,false
+Poland_Warszawa_2020_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2020,68,2948,2160895,9,2153100,32,2123182,1.52,568900,1584200,1554282,26.33,false
+Poland_Warszawa_2020_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2020,134,14897,5900907,26,5900440,81,5694978,1.61,2573700,3326740,3121278,43.62,false
+Poland_Warszawa_2020_Rembertow.pb,Poland,Warszawa,Rembertów,2020,41,1515,831114,19,830682,28,778993,1.54,534682,296000,244311,64.33,false
+Poland_Warszawa_2020_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2020,38,3197,3823123,22,3822475,32,3656297,1.38,2652475,1170000,1003822,69.38,false
+Poland_Warszawa_2020_Targowek.pb,Poland,Warszawa,Targówek,2020,88,5438,4072457,15,4071515,62,3925641,1.57,1839715,2231800,2085926,45.17,false
+Poland_Warszawa_2020_Ursus.pb,Poland,Warszawa,Ursus,2020,30,3187,1994673,24,1992261,27,1904994,1.38,1792261,200000,112733,89.85,false
+Poland_Warszawa_2020_Ursynow.pb,Poland,Warszawa,Ursynów,2020,121,10105,4986682,22,4986601,68,4899407,1.41,1948101,3038500,2951306,39.07,false
+Poland_Warszawa_2020_Wawer.pb,Poland,Warszawa,Wawer,2020,137,5452,2493341,16,2492150,96,2380779,1.53,404150,2088000,1976629,16.21,false
+Poland_Warszawa_2020_Wesola.pb,Poland,Warszawa,Wesoła,2020,21,1505,831114,15,795830,15,795830,1.48,795830,0,0,95.75,true
+Poland_Warszawa_2020_Wilanow.pb,Poland,Warszawa,Wilanów,2020,43,2600,1246670,10,1241070,25,1232041,1.5,664570,576500,567471,53.31,false
+Poland_Warszawa_2020_Wlochy.pb,Poland,Warszawa,Włochy,2020,45,2374,1412893,18,1412440,34,1194230,1.29,648440,764000,545790,45.89,false
+Poland_Warszawa_2020_Wola.pb,Poland,Warszawa,Wola,2020,98,6848,4654236,37,4652986,81,4603261,1.69,2592986,2060000,2010275,55.71,false
+Poland_Warszawa_2020_Zoliborz.pb,Poland,Warszawa,Żoliborz,2020,26,3522,1662227,26,1646575,26,1646575,2.04,1646575,0,0,99.06,true
+Poland_Warszawa_2021.pb,Poland,Warszawa,,2021,106,95899,24933409,18,24930966,73,24742490,1.53,12457666,12473300,12284824,49.96,false
+Poland_Warszawa_2021_Bemowo.pb,Poland,Warszawa,Bemowo,2021,48,5867,3989345,19,3984691,40,3904701,1.38,2740816,1243875,1163885,68.70,false
+Poland_Warszawa_2021_Bialoleka.pb,Poland,Warszawa,Białołęka,2021,110,11063,3906234,14,3896250,56,3901226,1.67,1272900,2623350,2628326,32.59,false
+Poland_Warszawa_2021_Bielany.pb,Poland,Warszawa,Bielany,2021,132,8172,4321791,26,4321775,81,4284750,1.37,2190800,2130975,2093950,50.69,false
+Poland_Warszawa_2021_Mokotow.pb,Poland,Warszawa,Mokotów,2021,98,12933,7147577,22,7146872,66,6662886,1.47,3052460,4094412,3610426,42.71,false
+Poland_Warszawa_2021_Ochota.pb,Poland,Warszawa,Ochota,2021,90,5552,2742675,21,2740550,58,2683365,1.49,1313800,1426750,1369565,47.90,false
+Poland_Warszawa_2021_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2021,59,3007,2160895,16,2156900,32,2027832,1.34,981900,1175000,1045932,45.44,false
+Poland_Warszawa_2021_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2021,106,10568,5900907,12,5898784,59,5897155,1.44,2046797,3851987,3850358,34.69,false
+Poland_Warszawa_2021_Rembertow.pb,Poland,Warszawa,Rembertów,2021,53,1811,831114,14,830468,30,830050,1.22,543600,286868,286450,65.41,false
+Poland_Warszawa_2021_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2021,51,4092,3823123,31,3817144,44,3612544,1.47,2969844,847300,642700,77.68,false
+Poland_Warszawa_2021_Targowek.pb,Poland,Warszawa,Targówek,2021,91,5495,4072457,21,4071944,58,4042910,1.51,2177500,1894444,1865410,53.47,false
+Poland_Warszawa_2021_Ursus.pb,Poland,Warszawa,Ursus,2021,65,4255,1994673,22,1994259,50,1920092,1.43,1069264,924995,850828,53.61,false
+Poland_Warszawa_2021_Ursynow.pb,Poland,Warszawa,Ursynów,2021,105,9338,4986682,15,4985080,60,4963088,1.41,853980,4131100,4109108,17.13,false
+Poland_Warszawa_2021_Wawer.pb,Poland,Warszawa,Wawer,2021,100,4662,2493341,23,2490900,64,2461860,1.57,961240,1529660,1500620,38.55,false
+Poland_Warszawa_2021_Wesola.pb,Poland,Warszawa,Wesoła,2021,40,1487,831114,10,828042,29,807827,1.42,345832,482210,461995,41.61,false
+Poland_Warszawa_2021_Wilanow.pb,Poland,Warszawa,Wilanów,2021,26,3007,1246670,11,1243529,19,1027781,1.19,626329,617200,401452,50.24,false
+Poland_Warszawa_2021_Wlochy.pb,Poland,Warszawa,Włochy,2021,49,3079,1412893,15,1412091,31,1407612,1.28,793512,618579,614100,56.16,false
+Poland_Warszawa_2021_Wola.pb,Poland,Warszawa,Wola,2021,107,8647,4654236,30,4653718,69,4617407,1.46,2438468,2215250,2178939,52.39,false
+Poland_Warszawa_2021_Zoliborz.pb,Poland,Warszawa,Żoliborz,2021,67,4697,1662227,21,1658270,35,1627230,1.48,1019430,638840,607800,61.33,false
+Poland_Warszawa_2022.pb,Poland,Warszawa,,2022,129,81234,28072528,17,28068044,73,24506785,1.44,10269805,17798239,14236980,36.58,false
+Poland_Warszawa_2022_Bemowo.pb,Poland,Warszawa,Bemowo,2022,49,4940,4491605,35,4483718,44,4455678,1.47,3707718,776000,747960,82.55,false
+Poland_Warszawa_2022_Bialoleka.pb,Poland,Warszawa,Białołęka,2022,79,7405,4398029,13,4396234,51,4378228,1.39,1012100,3384134,3366128,23.01,false
+Poland_Warszawa_2022_Bielany.pb,Poland,Warszawa,Bielany,2022,109,6603,4865905,10,4863722,61,4852938,1.5,390000,4473722,4462938,8.01,false
+Poland_Warszawa_2022_Mokotow.pb,Poland,Warszawa,Mokotów,2022,97,11039,8047458,26,8046720,63,7942875,1.67,3090270,4956450,4852605,38.40,false
+Poland_Warszawa_2022_Ochota.pb,Poland,Warszawa,Ochota,2022,54,4930,3087978,17,3086092,41,3037483,1.22,1459140,1626952,1578343,47.25,false
+Poland_Warszawa_2022_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2022,90,2614,2432952,16,2432090,52,2388708,1.32,861100,1570990,1527608,35.39,false
+Poland_Warszawa_2022_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2022,96,10424,6643832,18,6640775,54,5933110,1.43,2323525,4317250,3609585,34.97,false
+Poland_Warszawa_2022_Rembertow.pb,Poland,Warszawa,Rembertów,2022,66,1288,935751,12,935310,40,929800,1.51,441310,494000,488490,47.16,false
+Poland_Warszawa_2022_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2022,31,3880,4304454,17,4301700,22,3607890,1.3,2701700,1600000,906190,62.77,false
+Poland_Warszawa_2022_Targowek.pb,Poland,Warszawa,Targówek,2022,87,4940,4585180,22,4581476,52,4507420,1.55,1830440,2751036,2676980,39.92,false
+Poland_Warszawa_2022_Ursus.pb,Poland,Warszawa,Ursus,2022,75,3628,2245802,23,2242538,48,2221104,1.36,1056618,1185920,1164486,47.05,false
+Poland_Warszawa_2022_Ursynow.pb,Poland,Warszawa,Ursynów,2022,107,6672,5614506,15,5609820,62,5236485,1.24,1921825,3687995,3314660,34.23,false
+Poland_Warszawa_2022_Wawer.pb,Poland,Warszawa,Wawer,2022,111,5045,2807253,19,2806350,61,2539274,1.55,498800,2307550,2040474,17.77,false
+Poland_Warszawa_2022_Wesola.pb,Poland,Warszawa,Wesoła,2022,44,1320,935751,15,932850,25,915135,1.47,562850,370000,352285,60.15,false
+Poland_Warszawa_2022_Wilanow.pb,Poland,Warszawa,Wilanów,2022,25,2400,1403626,13,1393810,16,1355210,1.39,1113810,280000,241400,79.35,false
+Poland_Warszawa_2022_Wlochy.pb,Poland,Warszawa,Włochy,2022,54,2468,1590777,17,1589789,30,1532775,1.24,790985,798804,741790,49.72,false
+Poland_Warszawa_2022_Wola.pb,Poland,Warszawa,Wola,2022,94,9256,5240205,16,5235686,56,5192770,1.36,2164200,3071486,3028570,41.30,false
+Poland_Warszawa_2022_Zoliborz.pb,Poland,Warszawa,Żoliborz,2022,32,2718,1871502,24,1867500,28,1778300,1.56,1493300,374200,285000,79.79,false
+Poland_Warszawa_2023.pb,Poland,Warszawa,,2023,138,78904,30339246,22,30336684,78,28949746,1.27,15236734,15099950,13713012,50.22,false
+Poland_Warszawa_2023_Bemowo.pb,Poland,Warszawa,Bemowo,2023,83,5180,4854279,31,4853670,62,4676916,1.29,3025670,1828000,1651246,62.33,false
+Poland_Warszawa_2023_Bialoleka.pb,Poland,Warszawa,Białołęka,2023,72,9173,4753148,14,4747440,40,4658730,1.57,1528480,3218960,3130250,32.16,false
+Poland_Warszawa_2023_Bielany.pb,Poland,Warszawa,Bielany,2023,98,4956,5258802,19,5256886,62,5193490,1.45,1992942,3263944,3200548,37.90,false
+Poland_Warszawa_2023_Mokotow.pb,Poland,Warszawa,Mokotów,2023,81,11067,8697250,24,8693845,57,8503860,1.51,5153845,3540000,3350015,59.26,false
+Poland_Warszawa_2023_Ochota.pb,Poland,Warszawa,Ochota,2023,81,4392,3337317,15,3336680,48,3303990,1.31,1745680,1591000,1558310,52.31,false
+Poland_Warszawa_2023_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2023,91,2818,2629401,10,2629246,44,2497050,1.37,439820,2189426,2057230,16.73,false
+Poland_Warszawa_2023_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2023,81,8922,7180288,14,7177892,45,6766292,1.46,2911834,4266058,3854458,40.55,false
+Poland_Warszawa_2023_Rembertow.pb,Poland,Warszawa,Rembertów,2023,38,1172,1011308,9,1004015,20,842901,1.15,79915,924100,762986,7.90,false
+Poland_Warszawa_2023_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2023,47,3883,4652017,23,4650087,37,4612092,1.4,3275087,1375000,1337005,70.40,false
+Poland_Warszawa_2023_Targowek.pb,Poland,Warszawa,Targówek,2023,97,4680,4955410,16,4952861,53,4784307,1.59,2176861,2776000,2607446,43.93,false
+Poland_Warszawa_2023_Ursus.pb,Poland,Warszawa,Ursus,2023,72,4519,2427140,17,2426510,49,2402655,1.45,926510,1500000,1476145,38.17,false
+Poland_Warszawa_2023_Ursynow.pb,Poland,Warszawa,Ursynów,2023,64,6260,6067849,16,6066465,44,5899150,1.22,3005565,3060900,2893585,49.53,false
+Poland_Warszawa_2023_Wawer.pb,Poland,Warszawa,Wawer,2023,79,5091,3033924,17,3033650,47,2729110,1.61,1063000,1970650,1666110,35.04,false
+Poland_Warszawa_2023_Wesola.pb,Poland,Warszawa,Wesoła,2023,29,1181,1011308,17,1009166,21,823490,1.22,605490,403676,218000,59.87,false
+Poland_Warszawa_2023_Wilanow.pb,Poland,Warszawa,Wilanów,2023,35,2358,1516962,10,1510324,21,1247224,1.22,390324,1120000,856900,25.73,false
+Poland_Warszawa_2023_Wlochy.pb,Poland,Warszawa,Włochy,2023,43,2220,1719224,24,1717792,36,1680292,1.53,1204792,513000,475500,70.08,false
+Poland_Warszawa_2023_Wola.pb,Poland,Warszawa,Wola,2023,67,6760,5663326,10,5662181,47,5133552,1.44,1587010,4075171,3546542,28.02,false
+Poland_Warszawa_2023_Zoliborz.pb,Poland,Warszawa,Żoliborz,2023,31,2506,2022616,18,2011370,24,1865170,1.29,1611370,400000,253800,79.67,false
+Poland_Warszawa_2024.pb,Poland,Warszawa,,2024,118,75255,30428140,13,30423596,66,29576611,1.5,8948906,21474690,20627705,29.41,false
+Poland_Warszawa_2024_Bemowo.pb,Poland,Warszawa,Bemowo,2024,74,5951,4868502,26,4865694,56,4590073,1.17,2839414,2026280,1750659,58.32,false
+Poland_Warszawa_2024_Bialoleka.pb,Poland,Warszawa,Białołęka,2024,54,8422,4767075,15,4766510,34,4667225,1.56,1975250,2791260,2691975,41.44,false
+Poland_Warszawa_2024_Bielany.pb,Poland,Warszawa,Bielany,2024,100,5501,5274211,12,5271850,52,5201650,1.36,1668850,3603000,3532800,31.64,false
+Poland_Warszawa_2024_Mokotow.pb,Poland,Warszawa,Mokotów,2024,76,9442,8722733,23,8714851,54,8683625,1.53,4666304,4048547,4017321,53.50,false
+Poland_Warszawa_2024_Ochota.pb,Poland,Warszawa,Ochota,2024,49,4038,3347095,16,3336800,30,3120100,1.28,1788800,1548000,1331300,53.44,false
+Poland_Warszawa_2024_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2024,52,2601,2637105,13,2632861,37,2624192,1.3,1079960,1552901,1544232,40.95,false
+Poland_Warszawa_2024_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2024,66,8244,7201326,17,7199469,42,7014939,1.34,2879469,4320000,4135470,39.99,false
+Poland_Warszawa_2024_Rembertow.pb,Poland,Warszawa,Rembertów,2024,36,1374,1014271,16,1012020,26,978110,1.42,484500,527520,493610,47.77,false
+Poland_Warszawa_2024_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2024,51,4044,4665648,21,4663648,40,4483448,1.53,3033648,1630000,1449800,65.02,false
+Poland_Warszawa_2024_Targowek.pb,Poland,Warszawa,Targówek,2024,81,4510,4969929,16,4966470,51,4963524,1.48,1571470,3395000,3392054,31.62,false
+Poland_Warszawa_2024_Ursus.pb,Poland,Warszawa,Ursus,2024,55,4235,2434251,20,2433473,40,2391688,1.37,1567473,866000,824215,64.39,false
+Poland_Warszawa_2024_Ursynow.pb,Poland,Warszawa,Ursynów,2024,60,5870,6085628,21,6082289,44,5981314,1.36,4184749,1897540,1796565,68.76,false
+Poland_Warszawa_2024_Wawer.pb,Poland,Warszawa,Wawer,2024,95,4761,3042814,19,3041511,53,3027385,1.61,1536511,1505000,1490874,50.50,false
+Poland_Warszawa_2024_Wesola.pb,Poland,Warszawa,Wesoła,2024,32,1009,1014271,14,1011974,25,951725,1.23,606417,405557,345308,59.79,false
+Poland_Warszawa_2024_Wilanow.pb,Poland,Warszawa,Wilanów,2024,18,1837,1521407,15,1429705,15,1379705,1.31,1279705,150000,100000,84.11,false
+Poland_Warszawa_2024_Wlochy.pb,Poland,Warszawa,Włochy,2024,59,1754,1724261,20,1724200,40,1710300,1.29,1216600,507600,493700,70.56,false
+Poland_Warszawa_2024_Wola.pb,Poland,Warszawa,Wola,2024,61,5689,5679919,13,5679915,43,5515686,1.38,2564915,3115000,2950771,45.16,false
+Poland_Warszawa_2024_Zoliborz.pb,Poland,Warszawa,Żoliborz,2024,46,2845,2028543,15,2028189,32,1857805,1.29,1222480,805709,635325,60.26,false
+Poland_Warszawa_2025.pb,Poland,Warszawa,,2025,86,67615,31734758,20,31730098,62,31627028,1.58,14889898,16840200,16737130,46.92,false
+Poland_Warszawa_2025_Bemowo.pb,Poland,Warszawa,Bemowo,2025,82,4580,5077561,25,5073042,60,4990669,1.4,2869642,2203400,2121027,56.52,false
+Poland_Warszawa_2025_Bialoleka.pb,Poland,Warszawa,Białołęka,2025,74,7888,4971779,16,4967884,31,4483845,1.37,1980000,2987884,2503845,39.82,false
+Poland_Warszawa_2025_Bielany.pb,Poland,Warszawa,Bielany,2025,104,4915,5500692,14,5499910,58,5318690,1.39,1379795,4120115,3938895,25.08,false
+Poland_Warszawa_2025_Mokotow.pb,Poland,Warszawa,Mokotów,2025,73,7625,9097298,22,9097282,56,8957550,1.41,4606532,4490750,4351018,50.64,false
+Poland_Warszawa_2025_Ochota.pb,Poland,Warszawa,Ochota,2025,45,3261,3490823,15,3489615,28,3463434,1.38,2271450,1218165,1191984,65.07,false
+Poland_Warszawa_2025_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2025,64,1853,2750346,16,2748800,32,2577425,1.26,1581860,1166940,995565,57.51,false
+Poland_Warszawa_2025_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2025,76,8298,7510560,12,7508386,46,7491850,1.48,888300,6620086,6603550,11.83,false
+Poland_Warszawa_2025_Rembertow.pb,Poland,Warszawa,Rembertów,2025,34,989,1057825,8,1055419,25,968860,1.18,381300,674119,587560,36.05,false
+Poland_Warszawa_2025_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2025,53,3842,4865996,22,4863120,38,4685965,1.41,3459120,1404000,1226845,71.09,false
+Poland_Warszawa_2025_Targowek.pb,Poland,Warszawa,Targówek,2025,88,4938,5183344,12,5177084,52,4902108,1.42,803746,4373338,4098362,15.51,false
+Poland_Warszawa_2025_Ursus.pb,Poland,Warszawa,Ursus,2025,72,4055,2538781,12,2535710,42,2477688,1.46,568250,1967460,1909438,22.38,false
+Poland_Warszawa_2025_Ursynow.pb,Poland,Warszawa,Ursynów,2025,63,5011,6346952,13,6346444,42,6085662,1.37,2578944,3767500,3506718,40.63,false
+Poland_Warszawa_2025_Wawer.pb,Poland,Warszawa,Wawer,2025,54,4124,3173476,19,3173395,39,2870550,1.25,1579200,1594195,1291350,49.76,false
+Poland_Warszawa_2025_Wesola.pb,Poland,Warszawa,Wesoła,2025,44,1586,1057825,12,1056385,23,1003440,1.33,424820,631565,578620,40.16,false
+Poland_Warszawa_2025_Wilanow.pb,Poland,Warszawa,Wilanów,2025,18,1394,1586738,10,1528834,12,1368921,1.06,913486,615348,455435,57.57,false
+Poland_Warszawa_2025_Wlochy.pb,Poland,Warszawa,Włochy,2025,44,1881,1798303,23,1795590,33,1741090,1.17,1418590,377000,322500,78.88,false
+Poland_Warszawa_2025_Wola.pb,Poland,Warszawa,Wola,2025,63,5050,5923822,10,5922500,44,5186415,1.36,2574300,3348200,2612115,43.46,false
+Poland_Warszawa_2025_Zoliborz.pb,Poland,Warszawa,Żoliborz,2025,46,3014,2115651,12,2112200,31,2081145,1.57,1137700,974500,943445,53.78,false
+Poland_Warszawa_2026.pb,Poland,Warszawa,,2026,83,61668,24186815,18,24185003,52,22136771,1.7,11555640,12629363,10581131,47.78,false
+Poland_Warszawa_2026_Bemowo-Lotnisko_Fort_Bema_Gorce.pb,Poland,Warszawa,Bemowo,2026,40,2440,2297747,10,2291619,20,2175775,1.37,1278949,1012670,896826,55.66,false
+Poland_Warszawa_2026_Bemowo.pb,Poland,Warszawa,Bemowo,2026,35,4714,2539616,14,2536535,27,2442315,1.19,1846535,690000,595780,72.71,false
+Poland_Warszawa_2026_Bialoleka.pb,Poland,Warszawa,Białołęka,2026,30,6542,2902417,11,2898949,20,2762599,1.23,2398949,500000,363650,82.65,false
+Poland_Warszawa_2026_Bielany.pb,Poland,Warszawa,Bielany,2026,27,4656,2539616,5,2535155,16,2498275,1.44,425505,2109650,2072770,16.75,false
+Poland_Warszawa_2026_Blonia_Wilanowskie.pb,Poland,Warszawa,Wilanów,2026,12,593,846539,10,845180,10,607780,1,582780,262400,25000,68.84,false
+Poland_Warszawa_2026_Brodno-Podgrodzie_Zacisze.pb,Poland,Warszawa,Targówek,2026,5,729,1209341,3,1203839,4,1199489,1.2,349489,854350,850000,28.90,false
+Poland_Warszawa_2026_Brodno.pb,Poland,Warszawa,Targówek,2026,29,1446,1572143,7,1565341,22,1462050,1.88,356000,1209341,1106050,22.64,false
+Poland_Warszawa_2026_Chomiczowka.pb,Poland,Warszawa,Bielany,2026,14,920,846539,5,792000,7,694500,1.43,188000,604000,506500,22.21,false
+Poland_Warszawa_2026_Choszczowka_Dabrowka_Szlachecka_Henrykow_Bialoleka_Dworska_Szamocin_Zeran.pb,Poland,Warszawa,Białołęka,2026,15,2064,1088407,3,1064400,7,913312,1.36,356400,708000,556912,32.75,false
+Poland_Warszawa_2026_Czechowice_Skorosze.pb,Poland,Warszawa,Ursus,2026,34,1915,1209341,10,1203626,21,1082868,1.36,483368,720258,599500,39.97,false
+Poland_Warszawa_2026_Czerniakow_Sadyba.pb,Poland,Warszawa,Mokotów,2026,20,1629,1088407,3,1080000,12,859285,1.25,380000,700000,479285,34.91,false
+Poland_Warszawa_2026_Goclaw.pb,Poland,Warszawa,Praga-Południe,2026,14,1679,1814011,10,1794285,11,1658510,1.23,1424285,370000,234225,78.52,false
+Poland_Warszawa_2026_Golabki_Szamoty_Niedzwiadek.pb,Poland,Warszawa,Ursus,2026,24,1702,967473,5,961328,18,878720,1.41,187350,773978,691370,19.36,false
+Poland_Warszawa_2026_Grochow.pb,Poland,Warszawa,Praga-Południe,2026,21,2106,2055879,7,2054700,14,1866300,1.32,1294700,760000,571600,62.98,false
+Poland_Warszawa_2026_Jelonki_Polnocne_Jelonki_Poludniowe_Chrzanow.pb,Poland,Warszawa,Bemowo,2026,16,1723,1814011,16,1318780,16,1318780,1.39,1318780,0,0,72.70,true
+Poland_Warszawa_2026_Kamionek_Saska_Kepa.pb,Poland,Warszawa,Praga-Południe,2026,17,2122,1330275,5,1323450,10,1204570,1.38,733450,590000,471120,55.14,false
+Poland_Warszawa_2026_Kobialka_Grodzisk_Brzeziny.pb,Poland,Warszawa,Białołęka,2026,7,1610,1451209,3,1421000,4,1204000,1.04,635000,786000,569000,43.76,false
+Poland_Warszawa_2026_Kolo_Ulrychow.pb,Poland,Warszawa,Wola,2026,22,1581,1330275,13,1326740,18,1320520,1.69,813500,513240,507020,61.15,false
+Poland_Warszawa_2026_Las_Bielanski_Marymont-Ruda_Marymont-Kaskada.pb,Poland,Warszawa,Bielany,2026,13,553,362802,3,362000,7,349700,1.64,142000,220000,207700,39.14,false
+Poland_Warszawa_2026_Las_Zerzen_Wawer_Sadul.pb,Poland,Warszawa,Wawer,2026,12,1130,725604,6,714280,10,485500,1,188000,526280,297500,25.91,false
+Poland_Warszawa_2026_Marymont-Potok_Stary_Zoliborz.pb,Poland,Warszawa,Żoliborz,2026,30,968,967473,15,967245,21,785345,1.28,501745,465500,283600,51.86,false
+Poland_Warszawa_2026_Marysin_Wawerski_Anin.pb,Poland,Warszawa,Wawer,2026,27,827,725604,7,716450,15,622750,1.71,136450,580000,486300,18.81,false
+Poland_Warszawa_2026_Miedzylesie_Radosc.pb,Poland,Warszawa,Wawer,2026,13,777,604670,5,596448,6,535448,1.5,356448,240000,179000,58.95,false
+Poland_Warszawa_2026_Mirow_Czyste_Odolany.pb,Poland,Warszawa,Wola,2026,10,2186,1693077,4,1621162,6,1506490,1.61,266700,1354462,1239790,15.75,false
+Poland_Warszawa_2026_Mlociny_Wolka_Weglowa_Placowka_Radiowo_Huta.pb,Poland,Warszawa,Bielany,2026,5,310,241868,2,233780,2,71420,1,43780,190000,27640,18.10,false
+Poland_Warszawa_2026_Mokotow.pb,Poland,Warszawa,Mokotów,2026,17,6902,4353626,9,4324955,15,3681345,1.38,2151955,2173000,1529390,49.43,false
+Poland_Warszawa_2026_Muranow_Nowe_Miasto_Stare_Miasto.pb,Poland,Warszawa,Śródmieście,2026,8,501,967473,7,666920,7,666920,1,666920,0,0,68.93,true
+Poland_Warszawa_2026_Nadwisle_Miedzeszyn_Aleksandrow_Falenica.pb,Poland,Warszawa,Wawer,2026,17,1381,846539,6,843961,13,796730,1.65,176730,667231,620000,20.88,false
+Poland_Warszawa_2026_Natolin_Kabaty.pb,Poland,Warszawa,Ursynów,2026,28,2527,1934945,10,1924500,20,1782100,1.34,1180500,744000,601600,61.01,false
+Poland_Warszawa_2026_Nowe_Wlochy_Stare_Wlochy.pb,Poland,Warszawa,Włochy,2026,20,1143,846539,8,843520,12,757040,1.41,556800,286720,200240,65.77,false
+Poland_Warszawa_2026_Nowodwory.pb,Poland,Warszawa,Białołęka,2026,12,2076,1209341,4,1111288,4,371288,1,211288,900000,160000,17.47,false
+Poland_Warszawa_2026_Ochota.pb,Poland,Warszawa,Ochota,2026,23,3060,1572143,9,1564030,14,1137960,1.01,629030,935000,508930,40.01,false
+Poland_Warszawa_2026_Olszynka_Grochowska_Goclawek.pb,Poland,Warszawa,Praga-Południe,2026,6,538,846539,4,825631,4,498400,1,148400,677231,350000,17.53,false
+Poland_Warszawa_2026_Pelcowizna_Nowa_Praga.pb,Poland,Warszawa,Praga-Północ,2026,18,889,967473,8,964000,8,624000,1,574000,390000,50000,59.33,false
+Poland_Warszawa_2026_Powazki_Nowolipki_Mlynow.pb,Poland,Warszawa,Wola,2026,13,1013,1693077,9,1596100,10,1496600,1.68,936100,660000,560500,55.29,false
+Poland_Warszawa_2026_Powisle_Solec_Ujazdow.pb,Poland,Warszawa,Śródmieście,2026,14,799,846539,3,837800,7,591760,1,337800,500000,253960,39.90,false
+Poland_Warszawa_2026_Praga-Polnoc.pb,Poland,Warszawa,Praga-Północ,2026,25,1746,1209340,9,1205230,17,1029930,1.32,455230,750000,574700,37.64,false
+Poland_Warszawa_2026_Praga-Poludnie.pb,Poland,Warszawa,Praga-Południe,2026,21,6202,3628022,12,3626460,17,3557460,1.43,2986460,640000,571000,82.32,false
+Poland_Warszawa_2026_Rakowiec.pb,Poland,Warszawa,Ochota,2026,14,1040,725604,6,720200,8,555000,1.14,343200,377000,211800,47.30,false
+Poland_Warszawa_2026_Rembertow.pb,Poland,Warszawa,Rembertów,2026,40,1555,1330275,7,1329033,27,1241350,1.51,374300,954733,867050,28.14,false
+Poland_Warszawa_2026_Sady_Zoliborskie.pb,Poland,Warszawa,Żoliborz,2026,21,1449,967473,13,961630,14,540445,1.53,433945,527685,106500,44.85,false
+Poland_Warszawa_2026_Salomea_Opacz_Wielka_Rakow_Okecie_Zaluski_Paluch.pb,Poland,Warszawa,Włochy,2026,15,974,725604,7,716500,10,661500,1.42,396500,320000,265000,54.64,false
+Poland_Warszawa_2026_Siekierki_Augustowka.pb,Poland,Warszawa,Mokotów,2026,6,315,241868,2,233155,4,146675,1,59825,173330,86850,24.73,false
+Poland_Warszawa_2026_Slodowiec_Piaski.pb,Poland,Warszawa,Bielany,2026,14,910,967473,11,964000,12,896000,1.27,664000,300000,232000,68.63,false
+Poland_Warszawa_2026_Sluzew.pb,Poland,Warszawa,Mokotów,2026,7,1055,1209341,4,1170975,4,775975,1,655975,515000,120000,54.24,false
+Poland_Warszawa_2026_Srodmiescie.pb,Poland,Warszawa,Śródmieście,2026,10,2113,2176812,9,1953550,9,1953550,1.13,1953550,0,0,89.74,true
+Poland_Warszawa_2026_Srodmiescie_Polnocne.pb,Poland,Warszawa,Śródmieście,2026,9,308,846539,8,807558,8,807558,1.35,807558,0,0,95.40,true
+Poland_Warszawa_2026_Srodmiescie_Poludniowe.pb,Poland,Warszawa,Śródmieście,2026,13,620,967473,11,959420,12,775320,1.7,609420,350000,165900,62.99,false
+Poland_Warszawa_2026_Stara_Ochota_Filtry.pb,Poland,Warszawa,Ochota,2026,24,867,1088407,7,1083000,11,954500,1.38,358000,725000,596500,32.89,false
+Poland_Warszawa_2026_Stara_Praga_Szmulowizna.pb,Poland,Warszawa,Praga-Północ,2026,14,720,967473,6,923800,8,841800,1.33,573800,350000,268000,59.31,false
+Poland_Warszawa_2026_Stare_Bielany.pb,Poland,Warszawa,Bielany,2026,14,487,483736,5,473415,5,443415,1.98,343415,130000,100000,70.99,false
+Poland_Warszawa_2026_Stary_Mokotow.pb,Poland,Warszawa,Mokotów,2026,12,1534,1209341,6,1198500,8,898134,1.01,415500,783000,482634,34.36,false
+Poland_Warszawa_2026_Stegny.pb,Poland,Warszawa,Mokotów,2026,12,891,846539,11,741630,11,741630,1.2,741630,0,0,87.61,true
+Poland_Warszawa_2026_Szczesliwice.pb,Poland,Warszawa,Ochota,2026,16,1058,846539,6,818500,9,734000,1.27,513500,305000,220500,60.66,false
+Poland_Warszawa_2026_Tarchomin.pb,Poland,Warszawa,Białołęka,2026,9,948,967473,4,964880,6,838108,1.12,191880,773000,646228,19.83,false
+Poland_Warszawa_2026_Targowek.pb,Poland,Warszawa,Targówek,2026,24,3793,2418681,8,2413231,17,2361290,1.38,1203890,1209341,1157400,49.77,false
+Poland_Warszawa_2026_Targowek_Mieszkaniowy_Targowek_Fabryczny_Elsnerow_Utrata.pb,Poland,Warszawa,Targówek,2026,36,1674,1330275,9,1327400,27,1246740,1.58,527400,800000,719340,39.65,false
+Poland_Warszawa_2026_Ursus.pb,Poland,Warszawa,Ursus,2026,15,3415,1330274,9,1327099,14,1303299,1.62,877099,450000,426200,65.93,false
+Poland_Warszawa_2026_Ursynow.pb,Poland,Warszawa,Ursynów,2026,36,5782,3023356,9,3015710,22,2535655,1.26,1335710,1680000,1199945,44.18,false
+Poland_Warszawa_2026_Ursynow_Polnocny_Ursynow-Centrum_Stary_Sluzew_Stary_Imielin.pb,Poland,Warszawa,Ursynów,2026,19,2639,2418682,12,2392340,15,2115640,1.38,1691440,700900,424200,69.93,false
+Poland_Warszawa_2026_Wawer.pb,Poland,Warszawa,Wawer,2026,19,3259,1693078,12,1692600,17,1416500,1.46,1019600,673000,396900,60.22,false
+Poland_Warszawa_2026_Wawrzyszew.pb,Poland,Warszawa,Bielany,2026,13,857,483736,4,474875,5,328000,1.26,138000,336875,190000,28.53,false
+Poland_Warszawa_2026_Wesola.pb,Poland,Warszawa,Wesoła,2026,49,1256,1330275,15,1329900,29,1200235,1.39,783500,546400,416735,58.90,false
+Poland_Warszawa_2026_Wierzbno_Ksawerow.pb,Poland,Warszawa,Mokotów,2026,14,947,1209341,10,1179525,10,812145,1.06,647645,531880,164500,53.55,false
+Poland_Warszawa_2026_Wilanow.pb,Poland,Warszawa,Wilanów,2026,8,1367,967473,8,711466,8,711466,1,711466,0,0,73.54,true
+Poland_Warszawa_2026_Wilanow_Niski_Wilanow_Wysoki_Wilanow_Krolewski_Zawady_Powsinek_Kepa_Zawadowska_Powsin.pb,Poland,Warszawa,Wilanów,2026,14,601,725604,9,681500,9,513900,1,441500,240000,72400,60.85,false
+Poland_Warszawa_2026_Wlochy.pb,Poland,Warszawa,Włochy,2026,10,2102,967473,6,945000,8,889000,1.03,719000,226000,170000,74.32,false
+Poland_Warszawa_2026_Wola.pb,Poland,Warszawa,Wola,2026,15,4210,2902418,5,2896600,13,2432970,1.02,1550600,1346000,882370,53.42,false
+Poland_Warszawa_2026_Wrzeciono.pb,Poland,Warszawa,Bielany,2026,12,629,725604,6,694112,7,521400,1.07,194400,499712,327000,26.79,false
+Poland_Warszawa_2026_Wyczolki_Grabow_Jeziorki_Polnocne_Jeziorki_Poludniowe_Pyry_Dabrowka_Skarpa_Powsinska_Teren_Wydzielony_Rezerwat_Las_Kabacki.pb,Poland,Warszawa,Ursynów,2026,14,595,604670,5,583200,8,509100,1.09,340000,243200,169100,56.23,false
+Poland_Warszawa_2026_Zoliborz.pb,Poland,Warszawa,Żoliborz,2026,20,2282,1088406,9,1087900,11,984400,1.2,732900,355000,251500,67.34,false
+US_Stanford_Dataset_2021-22_Cal_High_Library_PB_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,2021-22 Cal High Library PB,9,238,1300,1,1300,7,1210,1.32,0,1300,1210,0.00,false
+US_Stanford_Dataset_2022_Central_Falls_High_School_Participatory_Budgeting_Vote_vote_approvals.pb,US,Stanford Dataset,vote approvals,2022 Central Falls High School Participatory Budgeting Vote,8,356,10000,2,8700,3,8500,1.59,2000,6700,6500,20.00,false
+US_Stanford_Dataset_2022_Jersey_City_Ward_B_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,2022 Jersey City Ward B,7,127,50000,1,50000,1,10000,2.54,0,50000,10000,0.00,false
+US_Stanford_Dataset_2022_Jersey_City_Ward_C_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,2022 Jersey City Ward C,10,187,50000,1,50000,1,50000,3.74,50000,0,0,100.00,true
+US_Stanford_Dataset_2022_Jersey_City_Ward_D_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,2022 Jersey City Ward D,12,245,50000,1,50000,3,20000,1.89,0,50000,20000,0.00,false
+US_Stanford_Dataset_2022_Jersey_City_Ward_E_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,2022 Jersey City Ward E,12,364,50000,7,49000,7,49000,2.59,49000,0,0,98.00,true
+US_Stanford_Dataset_2022_Jersey_City_Ward_F_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,2022 Jersey City Ward F,9,132,50000,4,50000,5,45000,1.67,20000,30000,25000,40.00,false
+US_Stanford_Dataset_2023_Youth_Power_PB_LB_vote_approvals.pb,US,Stanford Dataset,vote approvals,2023 Youth Power PB LB,19,822,300000,6,292392,9,269250,1.57,165500,126892,103750,55.17,false
+US_Stanford_Dataset_PB_Adler_2021_Employees_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Adler 2021 Employees,36,104,200000,11,199300,19,174600,1.27,44300,155000,130300,22.15,false
+US_Stanford_Dataset_PB_Adler_2021_Students_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Adler 2021 Students,36,148,200000,3,200000,20,175850,1.22,10000,190000,165850,5.00,false
+US_Stanford_Dataset_PB_Cambridge_2015_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Cambridge 2015,23,3263,600000,7,590000,11,521250,1.4,340000,250000,181250,56.67,false
+US_Stanford_Dataset_PB_Cambridge_2015_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Cambridge 2015,23,941,600000,10,590250,11,521250,1.22,400250,190000,121000,66.71,false
+US_Stanford_Dataset_PB_Cambridge_2016_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Cambridge 2016,20,3762,700000,9,697000,13,684000,1.38,437000,260000,247000,62.43,false
+US_Stanford_Dataset_PB_Cambridge_2017_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Cambridge 2017,20,6014,800000,7,787000,10,708500,1.09,411000,376000,297500,51.38,false
+US_Stanford_Dataset_PB_Cambridge_2018_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Cambridge 2018,20,5846,900000,6,900000,7,795000,1.15,650000,250000,145000,72.22,false
+US_Stanford_Dataset_PB_Cambridge_2019_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Cambridge 2019,20,6447,1000000,9,950000,9,950000,1.27,950000,0,0,95.00,true
+US_Stanford_Dataset_PB_Chicago_10th_Ward_2017_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 10th Ward 2017,6,107,1000000,1,1000000,5,392000,1,0,1000000,392000,0.00,false
+US_Stanford_Dataset_PB_Chicago_29th_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 29th Ward 2020,7,106,1000000,1,1000000,6,536800,1,0,1000000,536800,0.00,false
+US_Stanford_Dataset_PB_Chicago_29th_Ward_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 29th Ward 2021,8,274,1000000,1,1000000,7,513000,1,0,1000000,513000,0.00,false
+US_Stanford_Dataset_PB_Chicago_33rd_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 33rd Ward 2020,8,713,1000000,1,1000000,7,545000,1,0,1000000,545000,0.00,false
+US_Stanford_Dataset_PB_Chicago_33rd_Ward_2020_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 33rd Ward 2020,8,234,1000000,1,1000000,7,545000,1,0,1000000,545000,0.00,false
+US_Stanford_Dataset_PB_Chicago_33rd_Ward_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 33rd Ward 2021,13,764,1000000,1,1000000,12,600000,1,0,1000000,600000,0.00,false
+US_Stanford_Dataset_PB_Chicago_33rd_Ward_2021_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 33rd Ward 2021,13,267,1000000,1,1000000,12,600000,1,0,1000000,600000,0.00,false
+US_Stanford_Dataset_PB_Chicago_35th_Ward_2019_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 35th Ward 2019,5,115,1000000,1,1000000,3,340000,1,0,1000000,340000,0.00,false
+US_Stanford_Dataset_PB_Chicago_36th_Ward_2017_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 36th Ward 2017,8,158,1000000,1,1000000,7,520000,1.36,0,1000000,520000,0.00,false
+US_Stanford_Dataset_PB_Chicago_36th_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 36th Ward 2020,8,497,1000000,1,1000000,7,945000,1.5,0,1000000,945000,0.00,false
+US_Stanford_Dataset_PB_Chicago_36th_Ward_2020_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 36th Ward 2020,8,214,1000000,1,1000000,7,945000,1.75,0,1000000,945000,0.00,false
+US_Stanford_Dataset_PB_Chicago_39th_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 39th Ward 2020,13,946,500000,7,499900,12,308900,1,99900,400000,209000,19.98,false
+US_Stanford_Dataset_PB_Chicago_39th_Ward_2020_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 39th Ward 2020,13,280,500000,12,308900,12,308900,1.11,308900,0,0,61.78,true
+US_Stanford_Dataset_PB_Chicago_39th_Ward_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 39th Ward 2021,22,1536,500000,8,496900,15,454000,1.27,183000,313900,271000,36.60,false
+US_Stanford_Dataset_PB_Chicago_39th_Ward_2021_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 39th Ward 2021,22,407,500000,14,492000,15,454000,1.14,392000,100000,62000,78.40,false
+US_Stanford_Dataset_PB_Chicago_40th_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 40th Ward 2020,6,246,1000000,1,1000000,5,550000,1,0,1000000,550000,0.00,false
+US_Stanford_Dataset_PB_Chicago_40th_Ward_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 40th Ward 2021,7,679,1000000,1,1000000,6,466000,1,0,1000000,466000,0.00,false
+US_Stanford_Dataset_PB_Chicago_40th_Ward_2021_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 40th Ward 2021,7,246,1000000,1,1000000,6,466000,1,0,1000000,466000,0.00,false
+US_Stanford_Dataset_PB_Chicago_45th_Ward_2017_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 45th Ward 2017,17,364,1000000,1,1000000,12,986000,1.37,0,1000000,986000,0.00,false
+US_Stanford_Dataset_PB_Chicago_45th_Ward_2019_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 45th Ward 2019,18,373,1000000,1,1000000,13,880000,1.29,0,1000000,880000,0.00,false
+US_Stanford_Dataset_PB_Chicago_47th_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 47th Ward 2020,7,1398,150000,4,149000,5,142000,1.11,55000,94000,87000,36.67,false
+US_Stanford_Dataset_PB_Chicago_47th_Ward_2020_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 47th Ward 2020,7,517,150000,4,149000,5,136000,1.04,89000,60000,47000,59.33,false
+US_Stanford_Dataset_PB_Chicago_47th_Ward_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 47th Ward 2021,5,1358,250000,3,205000,3,159000,1,105000,100000,54000,42.00,false
+US_Stanford_Dataset_PB_Chicago_47th_Ward_2021_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 47th Ward 2021,5,447,250000,3,159000,3,159000,1,159000,0,0,63.60,true
+US_Stanford_Dataset_PB_Chicago_47th_Ward_2022_Youth_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 47th Ward 2022 Youth,5,1521,200000,2,180000,2,180000,1.64,180000,0,0,90.00,true
+US_Stanford_Dataset_PB_Chicago_47th_Ward_2022_Youth_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Chicago 47th Ward 2022 Youth,5,472,200000,2,170000,2,170000,1.5,170000,0,0,85.00,true
+US_Stanford_Dataset_PB_Chicago_49th_Ward_2015_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 49th Ward 2015,10,355,1000000,1,1000000,9,671700,1.03,0,1000000,671700,0.00,false
+US_Stanford_Dataset_PB_Chicago_49th_Ward_2016_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 49th Ward 2016,9,484,1000000,1,1000000,8,576200,1,0,1000000,576200,0.00,false
+US_Stanford_Dataset_PB_Chicago_49th_Ward_2017_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 49th Ward 2017,9,811,1000000,1,1000000,8,573200,1,0,1000000,573200,0.00,false
+US_Stanford_Dataset_PB_Chicago_49th_Ward_2018_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 49th Ward 2018,8,572,1000000,1,1000000,7,506000,1,0,1000000,506000,0.00,false
+US_Stanford_Dataset_PB_Chicago_49th_Ward_2019_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 49th Ward 2019,11,609,1000000,1,1000000,10,913000,1.63,0,1000000,913000,0.00,false
+US_Stanford_Dataset_PB_Chicago_49th_Ward_2020_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Chicago 49th Ward 2020,5,320,1000000,1,1000000,4,415000,1,0,1000000,415000,0.00,false
+US_Stanford_Dataset_PB_Greensboro_District_1_2019_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Greensboro District 1 2019,7,439,100000,5,87500,5,87500,1.15,87500,0,0,87.50,true
+US_Stanford_Dataset_PB_Greensboro_District_2_2019_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Greensboro District 2 2019,7,469,100000,5,94000,5,94000,1.26,94000,0,0,94.00,true
+US_Stanford_Dataset_PB_Greensboro_District_3_2019_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Greensboro District 3 2019,6,1365,100000,3,78000,4,81500,1.23,28000,50000,53500,28.00,false
+US_Stanford_Dataset_PB_Greensboro_District_4_2016_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Greensboro District 4 2016,14,102,100000,6,99000,7,89000,1,69000,30000,20000,69.00,false
+US_Stanford_Dataset_PB_Greensboro_District_4_2019_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Greensboro District 4 2019,6,1249,100000,4,62500,4,62500,1,62500,0,0,62.50,true
+US_Stanford_Dataset_PB_Greensboro_District_5_2019_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Greensboro District 5 2019,5,518,100000,4,98000,4,98000,1.19,98000,0,0,98.00,true
+US_Stanford_Dataset_PB_Long_Beach_District_9_2015_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Long Beach District 9 2015,11,229,250000,3,230000,5,205300,1.08,130000,100000,75300,52.00,false
+US_Stanford_Dataset_PB_Long_Beach_District_9_2016_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Long Beach District 9 2016,9,162,250000,4,248000,4,198000,1.12,148000,100000,50000,59.20,false
+US_Stanford_Dataset_PB_Merced_County_District_2_2018_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Merced County District 2 2018,10,677,40000,5,39500,5,35500,1.12,29500,10000,6000,73.75,false
+US_Stanford_Dataset_PB_North_East_San_Fernando_Valley_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB North East San Fernando Valley 2021,11,996,180000,4,180000,4,180000,1.61,135000,45000,45000,75.00,false
+US_Stanford_Dataset_PB_Oakland_2017_District_1_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Oakland 2017 District 1,8,550,227308,8,8,8,8,1,8,0,0,0.00,true
+US_Stanford_Dataset_PB_Oakland_2017_District_2_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Oakland 2017 District 2,19,626,557370,19,19,19,19,1,19,0,0,0.00,true
+US_Stanford_Dataset_PB_Rochester_NY_2019_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,PB Rochester NY 2019,22,740,200000,7,192025,9,187025,1.42,142025,50000,45000,71.01,false
+US_Stanford_Dataset_PB_Seattle_2016_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Seattle 2016,19,486,700000,9,698700,11,663400,1.18,493700,205000,169700,70.53,false
+US_Stanford_Dataset_PB_Vallejo_2015_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Vallejo 2015,17,1851,1000000,6,1000000,10,902000,1.44,365000,635000,537000,36.50,false
+US_Stanford_Dataset_PB_Vallejo_2017_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Vallejo 2017,19,2698,1000000,7,1000000,11,905000,1.09,600000,400000,305000,60.00,false
+US_Stanford_Dataset_PB_Vallejo_2018_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Vallejo 2018,10,2450,1000000,9,928450,9,928450,1.92,928450,0,0,92.84,true
+US_Stanford_Dataset_PB_Vallejo_2019-2_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Vallejo 2019-2,12,1687,1000000,9,976441,10,851053,1.27,706441,270000,144612,70.64,false
+US_Stanford_Dataset_PB_Vallejo_2021_vote_approvals.pb,US,Stanford Dataset,vote approvals,PB Vallejo 2021,11,1709,500000,7,485038,7,469050,1.43,415750,69288,53300,83.15,false
+US_Stanford_Dataset_Participatory_Budgeting_Project_PB2_2021_Ballot_vote_approvals.pb,US,Stanford Dataset,vote approvals,Participatory Budgeting Project PB2 2021 Ballot,12,129,26000,3,26000,3,21000,1.21,16000,10000,5000,61.54,false
+US_Stanford_Dataset_Participatory_Budgeting_Project_PB2_2022_Ballot_vote_approvals.pb,US,Stanford Dataset,vote approvals,Participatory Budgeting Project PB2 2022 Ballot,6,166,20000,3,20000,3,15000,1,10000,10000,5000,50.00,false
+US_Stanford_Dataset_SF_Tenderloin_December_2022_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,SF Tenderloin December 2022,31,1169,3500000,21,3478443,25,3362200,1.98,2226500,1251943,1135700,63.61,false
+US_Stanford_Dataset_South_Lake_Tahoe_2021_Quadrant_1_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,South Lake Tahoe 2021 Quadrant 1,20,609,5300000,16,4990000,17,5190000,1.43,3690000,1300000,1500000,69.62,false
+US_Stanford_Dataset_South_Lake_Tahoe_2021_Quadrant_3_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,South Lake Tahoe 2021 Quadrant 3,20,212,5300000,15,5290000,17,5190000,1.4,3290000,2000000,1900000,62.08,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_1_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 1,9,507,285000,3,260081,4,273316,1.28,170081,90000,103235,59.68,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_2_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 2,9,820,285000,4,276000,5,246900,1.17,186000,90000,60900,65.26,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_3_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 3,10,431,285000,4,263000,5,238000,1.27,173000,90000,65000,60.70,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_4_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 4,9,594,285000,7,279270,7,205270,1.14,199270,80000,6000,69.92,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_5_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 5,10,1431,285000,4,283200,5,263600,1.41,195000,88200,68600,68.42,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_6_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 6,8,872,285000,7,276030,6,210430,1.24,210430,65600,0,73.84,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2017_District_7_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2017 District 7,10,666,285000,4,268000,3,197899,1.05,135000,133000,62899,47.37,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_1_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 1,11,599,285000,6,282500,6,207830,1.3,192500,90000,15330,67.54,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_2_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 2,15,707,285000,4,275900,5,259880,1.58,185900,90000,73980,65.23,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_3_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 3,10,563,285000,8,271698,8,249298,1.79,202898,68800,46400,71.19,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_4_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 4,9,682,285000,4,257870,4,202870,1.15,167870,90000,35000,58.90,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_5_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 5,11,590,285000,8,272070,8,272070,1.86,272070,0,0,95.46,true
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_6_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 6,11,903,285000,6,275200,7,240200,1.49,185200,90000,55000,64.98,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2018_District_7_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2018 District 7,10,541,285000,3,270000,3,223000,1.2,180000,90000,43000,63.16,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_1_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 1,11,994,190476,4,190000,6,170000,1.54,70000,120000,100000,36.75,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_1_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 1,11,232,190476,6,170000,6,170000,1.45,170000,0,0,89.25,true
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_2_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 2,8,336,190476,5,186900,5,186900,3.08,186900,0,0,98.12,true
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_3_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 3,10,696,190476,4,144500,4,144500,1.71,144500,0,0,75.86,true
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_3_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 3,10,175,190476,4,144500,4,144500,1.77,144500,0,0,75.86,true
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_4_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 4,6,287,190476,3,130000,3,130000,1.15,130000,0,0,68.25,true
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_5_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 5,8,604,190476,3,182000,4,144600,1.28,82000,100000,62600,43.05,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_5_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 5,8,149,190476,3,182000,4,144600,1.11,82000,100000,62600,43.05,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_6_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 6,10,905,190476,5,181600,5,102000,1.23,74000,107600,28000,38.85,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_6_vote_knapsacks.pb,US,Stanford Dataset,vote knapsacks,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 6,10,221,190476,5,181600,5,102000,1,74000,107600,28000,38.85,false
+US_Stanford_Dataset_Your_Voice_Your_Choice_Parks_and_Streets-_Seattle_2019_District_7_vote_approvals.pb,US,Stanford Dataset,vote approvals,Your Voice Your Choice: Parks and Streets- Seattle 2019 District 7,8,272,190476,3,145000,3,145000,1.28,145000,0,0,76.13,true

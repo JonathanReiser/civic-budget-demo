@@ -97,21 +97,43 @@ Three reasons to publish it rather than adopt it:
    rather than having a designer pick the fair-but-inexplicable one for
    them up front.
 
-   The sandbox's `Broad agreement` preset shows that the two rules *can*
-   land in the same place. How often they actually do, on real ballots, is
-   an empirical question this repo does not yet answer — the worked
-   example above is constructed, not observed. Preliminary runs against
-   real published participatory-budgeting elections suggest divergence is
-   the norm rather than the exception, which would strengthen the case for
-   publishing the counterfactual; that analysis isn't in this repo yet, so
-   treat it as motivation rather than as a result.
-
 Equal shares is not the binding rule for a reason you can watch happen:
 try explaining it, including the completion step that spends the leftover,
 to a room. That difficulty is evidence in the argument, not an
 inconvenience to be smoothed over — which is why `completion` is
 implemented (leaving it out would misrepresent the rule) and off by
 default.
+
+## Does the choice of rule actually matter?
+
+The worked example above is constructed. It was built to make a point,
+which means it cannot be evidence for the point — so `analysis/` runs both
+rules over **463 real participatory budgeting elections** published on
+[pabulib.org](https://pabulib.org): 2.17 million ballots, 15,287 proposals,
+five countries. Equal shares is run with its completion step on, so both
+rules spend the budget comparably and a negative result was possible.
+
+**The two rules agree on a median of 55% of the budget.** They funded
+exactly the same set in 61 of 463 elections — about one in eight. Equal
+shares funds a median of 1.4× as many, smaller projects.
+
+So the honest version of the claim is narrower than "the rules pick
+different things," and stronger than "this rarely matters": **the choice of
+counting rule moves roughly half the money, in most elections, and the two
+rules coincide about an eighth of the time.** Divergence also grows with
+the size of the election — from 59% overlap in elections under a thousand
+ballots down to 49% in those above twenty thousand, where the most money is
+at stake.
+
+That is the case for publishing the counterfactual, and it is a measured
+one rather than an assumed one. Full distribution, per-country and
+per-size breakdowns, exclusions and caveats: **[analysis/RESULTS.md](analysis/RESULTS.md)**.
+
+One more thing the corpus settled. Of the 484 approval elections published,
+the rule the city actually used was a greedy variant in essentially all of
+them, and the Method of Equal Shares in **two**. The fair rule is not merely
+theoretical — but it is also not what communities are choosing, which is
+exactly the situation a published counterfactual is for.
 
 ## The protocol
 
@@ -187,7 +209,7 @@ written down.
 ## Running it
 
 ```
-npm test     # 109 tests, no network
+npm test     # 117 tests, no network
 npm run demo # full round against the real ANU + NIST endpoints
 ```
 
@@ -247,6 +269,12 @@ src/canonicalJson.js deterministic serialization for hashing (shared)
 src/quantumRng.js    ANU QRNG entropy, honest fallback     (shared)
 src/nistBeacon.js    NIST beacon entropy, honest fallback  (shared)
 demo.js              one full round, then four attacks on it
+
+analysis/            does the choice of rule actually matter? (see analysis/README.md)
+  fetch.js           catalogue and download real elections from pabulib.org
+  pb.js              parse the .pb format into what tally.js already takes
+  mesFast.js         the same equal-shares rule, fast enough for the corpus
+  run.js             run both rules over every election; writes RESULTS.md
 ```
 
 ## The argument
