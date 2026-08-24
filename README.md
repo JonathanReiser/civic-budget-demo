@@ -95,9 +95,16 @@ Three reasons to publish it rather than adopt it:
    real evidence about whether the two rules actually diverge — and if
    they do, a community can change its own rule for its own reasons,
    rather than having a designer pick the fair-but-inexplicable one for
-   them up front. The `Broad agreement` case in the sandbox is the one
-   that matters here: the rules often agree, and *showing* that beats
-   assuming it either way.
+   them up front.
+
+   The sandbox's `Broad agreement` preset shows that the two rules *can*
+   land in the same place. How often they actually do, on real ballots, is
+   an empirical question this repo does not yet answer — the worked
+   example above is constructed, not observed. Preliminary runs against
+   real published participatory-budgeting elections suggest divergence is
+   the norm rather than the exception, which would strengthen the case for
+   publishing the counterfactual; that analysis isn't in this repo yet, so
+   treat it as motivation rather than as a result.
 
 Equal shares is not the binding rule for a reason you can watch happen:
 try explaining it, including the completion step that spends the leftover,
