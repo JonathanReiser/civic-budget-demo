@@ -3,15 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check a budget round</title>
-<meta http-equiv="refresh" content="0; url=web/verify.html">
-<link rel="canonical" href="web/verify.html">
+<title>Two Rules, One Budget</title>
+<meta name="description" content="Your budget round used the rule anyone can check by hand. Here's what the fair rule would have funded on the exact same ballots — try it in two minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@400;500;700&display=swap">
+<!--
+  Hand-written, not generated — like server/ballot.html, this carries no
+  counting-rule code of its own, so it doesn't need web/build.js's
+  drift-checking treatment. It exists to be the link: the thing a cold
+  click from outside this repo actually lands on, instead of a README
+  written for someone who already cares or a tool with no context around
+  it. Its only job is getting someone from "what is this" to clicking
+  "Load the dog park example" on the calculator in under twenty seconds.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #eceef0; --surface: #ffffff; --sunk: #e3e6e9;
+    --ink: #14181c; --ink-mid: #4a545e; --ink-soft: #6d7883;
+    --line: #ccd2d8; --hair: #dfe3e7;
+    --accent: #24506e; --accent-soft: #dce9f1;
+    --warm: #96610c; --warm-soft: #f2e4cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #101418; --surface: #181d22; --sunk: #131418;
+      --ink: #e6eaee; --ink-mid: #a6b0ba; --ink-soft: #7f8a94;
+      --line: #2c343c; --hair: #232a31;
+      --accent: #8fb6d6; --accent-soft: #12293a;
+      --warm: #e3ac55; --warm-soft: #3a2e18;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #101418; --surface: #181d22; --sunk: #131418;
+    --ink: #e6eaee; --ink-mid: #a6b0ba; --ink-soft: #7f8a94;
+    --line: #2c343c; --hair: #232a31;
+    --accent: #8fb6d6; --accent-soft: #12293a;
+    --warm: #e3ac55; --warm-soft: #3a2e18;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 90px; display: flex; flex-direction: column; gap: 44px; }
+  h1, h2 { font-family: Chivo, ui-sans-serif, system-ui, sans-serif; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+  h2 { font-size: 1.25rem; font-weight: 700; }
+  p { margin: 0; }
+  .num { font-family: "Roboto Mono", ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---------------- hero ---------------- */
+  .hero { display: flex; flex-direction: column; gap: 22px; }
+  .eyebrow { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .hero .stat-line {
+    font-family: Chivo, sans-serif; font-weight: 800; letter-spacing: -0.03em;
+    font-size: clamp(2.1rem, 7vw, 3.4rem); line-height: 1.05;
+  }
+  .hero .stat-line .pct { color: var(--warm); }
+  .hero p.lede { font-size: 1.08rem; color: var(--ink-mid); max-width: 56ch; }
+
+  /* ---------------- worked example ---------------- */
+  .example {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 22px 24px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: .95rem; }
+  .row:last-child { border-bottom: none; }
+  .row .who { color: var(--ink-mid); }
+  .row .amt { font-weight: 600; }
+  .row.win .amt { color: var(--warm); }
+  .row.lose .amt { color: var(--ink-soft); }
+
+  /* ---------------- CTA ---------------- */
+  .cta {
+    background: var(--accent); color: var(--accent-soft);
+    border-radius: 10px; padding: 30px 28px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .cta h2 { color: var(--accent-soft); }
+  .cta p { color: var(--accent-soft); opacity: .92; max-width: 52ch; }
+  .cta a.button {
+    align-self: flex-start; font-family: Chivo, sans-serif; font-weight: 700; font-size: 1.02rem;
+    background: var(--surface); color: var(--accent); text-decoration: none;
+    padding: 12px 22px; border-radius: 7px; letter-spacing: -0.01em;
+  }
+  .cta a.button:hover { filter: brightness(0.97); }
+  .cta .fine { font-size: .85rem; opacity: .8; }
+
+  /* ---------------- three reasons ---------------- */
+  ol.reasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; counter-reset: r; }
+  ol.reasons li { display: flex; gap: 14px; }
+  ol.reasons li::before {
+    counter-increment: r; content: counter(r);
+    font-family: Chivo, sans-serif; font-weight: 700; font-size: .85rem;
+    width: 24px; height: 24px; border-radius: 50%; flex: none;
+    background: var(--sunk); color: var(--ink-mid);
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.reasons .body p { color: var(--ink-mid); font-size: .95rem; }
+  ol.reasons .body strong { color: var(--ink); }
+
+  /* ---------------- links out ---------------- */
+  .links { display: flex; flex-direction: column; gap: 10px; }
+  .links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  .links .desc { color: var(--ink-soft); font-size: .9rem; font-weight: 400; }
+  .link-row { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .link-row:last-child { border-bottom: none; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+  footer p { color: var(--ink-soft); font-size: .87rem; max-width: 66ch; }
+  code { font-family: "Roboto Mono", monospace; font-size: .85em; background: var(--sunk); padding: 1px 5px; border-radius: 3px; }
+  a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
-<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:40rem;margin:6rem auto;padding:0 1.25rem;line-height:1.6">
-  <p>Taking you to <a href="web/verify.html">the round verifier</a>&hellip;</p>
-  <p style="color:#6d7883;font-size:.9rem">
-    If nothing happens, follow that link. The source for all of this is at
-    <a href="https://github.com/JonathanReiser/civic-budget-demo">github.com/JonathanReiser/civic-budget-demo</a>.
-  </p>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Participatory budgeting</p>
+    <p class="hero stat-line">
+      55% of the room got <span class="pct">100%</span> of the money.
+    </p>
+    <p class="lede">
+      Nobody cheated. The rule was public, the vote was honest, the arithmetic was right.
+      That's just what the counting rule most cities actually use can do &mdash; and there's
+      a fairer one that would have split it differently, on the exact same ballots.
+    </p>
+  </section>
+
+  <div class="example">
+    <div class="row win"><span class="who">Dog park benches, lighting, fence &mdash; 22 of 40 residents</span><span class="amt num">$5,000</span></div>
+    <div class="row lose"><span class="who">Garden tools, after-school snacks &mdash; 18 of 40 residents</span><span class="amt num">$0</span></div>
+  </div>
+
+  <section class="cta">
+    <h2>See it on your own round</h2>
+    <p>
+      Drop in the CSV you already have &mdash; proposals and costs, ballots in whatever
+      shape your tool exported &mdash; and see what a fairer rule would have funded
+      instead. Nothing you upload leaves your browser. No files handy yet? The tool loads
+      this exact example in one click.
+    </p>
+    <a class="button" href="web/calculator.html">Try the calculator &rarr;</a>
+    <p class="fine">Takes about two minutes. Real math, not a mockup &mdash; the same rules a hash-chained,
+      independently verifiable protocol runs on, described below.</p>
+  </section>
+
+  <section>
+    <h2>Why publish a rule you're not using</h2>
+    <ol class="reasons">
+      <li>
+        <div class="body">
+          <p><strong>It's honest.</strong> The cost of using the simple rule becomes a
+          number on the record, instead of something nobody ever computed.</p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <p><strong>It's free.</strong> Same ballots, one more calculation, checkable by
+          anyone who can check the first result.</p>
+        </div>
+      </li>
+      <li>
+        <div class="body">
+          <p><strong>It's the community's call, not a designer's.</strong> After a few
+          rounds there's real evidence about how often the two rules actually diverge
+          &mdash; and a community can change its own rule for its own reasons, rather than
+          having the fairer-but-harder-to-explain one picked for it up front.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The real number, not a made-up example</h2>
+    <p style="color:var(--ink-mid); max-width:60ch;">
+      The dog park story above is constructed &mdash; built to make the point clearly, which
+      means it can't be evidence for it. So the two rules were run over
+      <strong style="color:var(--ink);">463 real participatory budgeting elections</strong>,
+      2.17 million real ballots, five countries. <strong style="color:var(--ink);">Median
+      overlap: 55% of the budget.</strong> The two rules fund the exact same set only
+      about one election in eight.
+    </p>
+  </section>
+
+  <section class="links">
+    <div class="link-row">
+      <a href="analysis/RESULTS.md">Full results &rarr;</a>
+      <span class="desc">Every number above, plus per-country and per-size breakdowns, and what got excluded and why.</span>
+    </div>
+    <div class="link-row">
+      <a href="web/verify.html">Check a real round &rarr;</a>
+      <span class="desc">A hash-chained, independently verifiable record of an actual vote &mdash; drop one on this page and it re-derives the whole result locally.</span>
+    </div>
+    <div class="link-row">
+      <a href="https://github.com/JonathanReiser/civic-budget-demo">Read the code &rarr;</a>
+      <span class="desc">The full protocol: committed voter roll, public ballots, real entropy for tie-breaks, a running server, 173 tests.</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Working prototype, not a deployed system &mdash; not legally reviewed, not run by any
+      actual institution. Ballots here are public by design, which is what makes them
+      checkable by hand; that also means this is for a discretionary pot decided among
+      neighbors, never for anything where someone's housing or a job depends on how they
+      voted. Full honest limits in the repo's README.
+    </p>
+  </footer>
+
+</div>
 </body>
 </html>
