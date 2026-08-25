@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The counterfactual calculator</title>
+<!--
+  GENERATED FILE — do not edit web/calculator.html by hand.
+  Built from web/calculator-template.html plus src/tally.js and
+  src/sha256.js by `node web/build.js`. Editing the output would create a
+  second copy of the counting rules that could drift from the real ones —
+  see web/build.js's header for the full argument.
+
+  Everything is inline and everything runs locally: no fonts, no scripts,
+  no network calls. Ballot data — real people's votes — never leaves this
+  browser tab. That is not a performance choice, it is the reason this
+  exists: an organizer should not have to trust a server with data they
+  would not otherwise publish.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #eceef0; --surface: #ffffff; --sunk: #e3e6e9;
+    --ink: #14181c; --ink-mid: #4a545e; --ink-soft: #6d7883;
+    --line: #ccd2d8; --hair: #dfe3e7;
+    --pass: #146b52; --pass-bg: #dcece6;
+    --fail: #9c2c1c; --fail-bg: #f6e0dc;
+    --accent: #24506e; --accent-bg: #dce9f1;
+    --warn: #855312; --warn-bg: #f5e7d2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #101418; --surface: #181d22; --sunk: #131418;
+      --ink: #e6eaee; --ink-mid: #a6b0ba; --ink-soft: #7f8a94;
+      --line: #2c343c; --hair: #232a31;
+      --pass: #57c39d; --pass-bg: #102c24;
+      --fail: #e88b78; --fail-bg: #33170f;
+      --accent: #8fb6d6; --accent-bg: #12293a;
+      --warn: #dfac57; --warn-bg: #322411;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 26px; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 1.1rem; margin: 0; letter-spacing: -0.01em; }
+  h3 { font-size: .95rem; margin: 0; }
+  p { margin: 0; }
+  .lede { color: var(--ink-mid); max-width: 68ch; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .card-head { padding: 14px 18px; border-bottom: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .muted { color: var(--ink-soft); font-size: .87rem; }
+
+  .step { display: flex; gap: 12px; align-items: flex-start; }
+  .step-n {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--sunk); color: var(--ink-mid); font-size: .82rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step.done .step-n { background: var(--pass); color: var(--pass-bg); }
+  .step-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+  .drop-target {
+    border: 2px dashed var(--line); border-radius: 8px; background: var(--surface);
+    padding: 20px 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center;
+  }
+  .drop-target.over { border-color: var(--accent); background: var(--sunk); }
+  button {
+    font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 5px; padding: 7px 14px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: var(--sunk); border-color: var(--ink-soft); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-bg); font-weight: 600; }
+  button.primary:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select, input[type=text], input[type=number] {
+    font: inherit; font-size: .9rem; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 5px; padding: 6px 9px;
+  }
+  input[type=file] { font-size: .85rem; }
+  label { font-size: .87rem; font-weight: 600; }
+
+  .tbl-scroll { overflow-x: auto; margin: 0 -18px; padding: 0 18px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--hair); font-size: .9rem; }
+  th { font-size: .68rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); border-bottom-color: var(--line); white-space: nowrap; }
+  td.r, th.r { text-align: right; }
+  td.c, th.c { text-align: center; }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.mismatch td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+
+  .mapping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .mapping-row { display: flex; flex-direction: column; gap: 4px; }
+  .mapping-row .k { font-size: .78rem; color: var(--ink-soft); }
+  .confidence { font-size: .76rem; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+  .confidence.high { background: var(--pass-bg); color: var(--pass); }
+  .confidence.low { background: var(--warn-bg); color: var(--warn); }
+
+  .verdict { border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); }
+  .verdict.agree { background: var(--pass-bg); border-left: 6px solid var(--pass); }
+  .verdict.disagree { background: var(--accent-bg); border-left: 6px solid var(--accent); }
+  .verdict .headline { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .verdict.agree .headline { color: var(--pass); }
+  .verdict.disagree .headline { color: var(--accent); }
+  .verdict .detail { color: var(--ink-mid); }
+
+  .mark { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 600; }
+  .mark .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .mark.yes-g { color: var(--warn); } .mark.yes-g .dot { background: var(--warn); }
+  .mark.yes-m { color: var(--accent); } .mark.yes-m .dot { background: var(--accent); }
+  .mark.no { color: var(--ink-soft); } .mark.no .dot { background: transparent; border: 1px solid var(--ink-soft); }
+
+  .callout { border-radius: 6px; padding: 12px 16px; font-size: .87rem; border: 1px solid var(--line); }
+  .callout.warn { background: var(--warn-bg); border-left: 4px solid var(--warn); color: var(--ink); }
+  .callout.error { background: var(--fail-bg); border-left: 4px solid var(--fail); color: var(--ink); }
+  .hidden { display: none; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  footer p { color: var(--ink-mid); font-size: .87rem; max-width: 70ch; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; background: var(--sunk); padding: 1px 5px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header style="display:flex;flex-direction:column;gap:11px;">
+    <p class="muted" style="font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;">Participatory budgeting</p>
+    <h1>The counterfactual calculator</h1>
+    <p class="lede">
+      You already ran a budget round with the rule your residents can check by hand:
+      count approvals, fund down the list until the money runs out. That rule can be
+      perfectly honest and still hand most of the money to a bare majority. This page
+      computes what a fairer rule &mdash; the Method of Equal Shares &mdash; would have
+      funded on the exact same ballots, so you can publish both. Nothing you upload
+      leaves this browser tab.
+    </p>
+  </header>
+
+  <!-- ============ STEP 1: proposals ============ -->
+  <section class="card">
+    <div class="step">
+      <div class="step-n" id="step1-n">1</div>
+      <div class="step-body">
+        <h2>Your proposals and their costs</h2>
+        <p class="muted">
+          A CSV with one row per proposal. Any column names work &mdash; point at the
+          right ones below. Costs need to be numbers, no currency symbols.
+        </p>
+        <div id="proj-drop" class="drop-target">
+          <p style="font-size:.9rem;"><strong>Drop the proposals CSV here</strong>, or</p>
+          <input type="file" id="proj-file" accept=".csv,text/csv">
+        </div>
+        <div id="proj-mapping" class="hidden"></div>
+        <div id="proj-preview" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2: ballots ============ -->
+  <section class="card">
+    <div class="step">
+      <div class="step-n" id="step2-n">2</div>
+      <div class="step-body">
+        <h2>Your ballots</h2>
+        <p class="muted">
+          Two shapes both work. <b>One column per proposal</b> (a checkbox export: 1/0,
+          yes/no, x/blank) &mdash; most common from spreadsheet tools. Or <b>one column
+          listing approvals</b> per voter, comma- or semicolon-separated proposal names.
+        </p>
+        <div id="ballot-drop" class="drop-target">
+          <p style="font-size:.9rem;"><strong>Drop the ballots CSV here</strong>, or</p>
+          <input type="file" id="ballot-file" accept=".csv,text/csv">
+        </div>
+        <div id="ballot-mapping" class="hidden"></div>
+        <div id="ballot-preview" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3: budget + run ============ -->
+  <section class="card">
+    <div class="step">
+      <div class="step-n" id="step3-n">3</div>
+      <div class="step-body">
+        <h2>The budget</h2>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <input type="number" id="budget" placeholder="total budget" min="0" step="any" style="width:180px;">
+          <label style="font-weight:400; display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="completion" checked>
+            let Equal Shares spend down its own leftover (recommended &mdash; see below)
+          </label>
+        </div>
+        <p class="muted">
+          Equal Shares often stops with money unspent, because no group can still afford
+          anything on its own. The usual fix hands every voter a bigger imaginary wallet
+          and reruns, keeping the most expensive result that still fits the real budget.
+          Leaving this off compares an underspending rule to one that spends everything,
+          which is not a fair comparison.
+        </p>
+        <div>
+          <button class="primary" id="run" disabled>Compare the two rules</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="out"></div>
+
+  <footer>
+    <h3>What this page does and does not do</h3>
+    <p>
+      It computes two well-defined, checkable rules on the ballots you provide and shows
+      what each would fund. It does not run a vote, verify that a ballot came from an
+      eligible voter, or publish anything &mdash; for that, see the protocol and offline
+      verifier at <code>github.com/JonathanReiser/civic-budget-demo</code>.
+    </p>
+    <p class="muted">
+      <b>Most votes first:</b> sort proposals by approval count, fund down the list until
+      the budget runs out, skip anything that no longer fits.
+      <b>Method of Equal Shares:</b> every voter gets an equal slice of the budget; a
+      proposal is funded once its own supporters can cover it from what they have left,
+      cheapest such proposal first. Same rules, same code, as the published protocol.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/*INLINE_SOURCES*/
+
+/* ============ page ============ */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------ CSV parsing */
+
+  /** RFC4180-ish CSV parser: handles quoted fields, embedded commas/newlines, "" escaping. */
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += c;
+      } else if (c === '"') {
+        inQuotes = true;
+      } else if (c === ",") {
+        row.push(field); field = "";
+      } else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        row = [];
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    if (!rows.length) return { headers: [], rows: [] };
+    return { headers: rows[0].map((h) => h.trim()), rows: rows.slice(1) };
+  }
+
+  /* ------------------------------------------------------------ column guessing */
+
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  // Split a header into normalized WORDS rather than one run-together blob.
+  // A blob-substring check ("does 'whattheyapproved' contain 'approved'")
+  // false-positives constantly on real headers — "Voter" contains "vote",
+  // "Costs" contains "cost" fine but "Discussion" contains "cuss", and so
+  // on. Word tokens turn "does this string appear inside that one" into
+  // "is this an actual word in the header", which real column names are
+  // built from.
+  function words(header) {
+    return header.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  }
+
+  function bestMatch(headers, candidates) {
+    const normedFull = headers.map(norm);
+    const headerWords = headers.map(words);
+
+    // Whole header matches a candidate exactly — "Cost" === "cost".
+    for (const c of candidates) {
+      const i = normedFull.indexOf(norm(c));
+      if (i >= 0) return { index: i, confidence: "high" };
+    }
+    // A candidate word EQUALS one of the header's actual words — "Ask
+    // ($)" has the word "ask", "What they approved" has the word
+    // "approved". Equality, not "one contains the other": a substring
+    // check here would still catch "Voter" against candidate "vote"
+    // (voter contains vote) even after tokenizing, since "voter" IS
+    // already a single whole word. Only exact word matches are safe.
+    // headerWords[i] is itself a WORD LIST per header — a header can be
+    // "Total Cost", not just one word — so this checks for any overlap
+    // between that list and the full set of candidate words, not string
+    // equality against the list itself.
+    const candidateWords = new Set(candidates.flatMap(words));
+    const i = headerWords.findIndex((hw) => hw.some((w) => candidateWords.has(w)));
+    if (i >= 0) return { index: i, confidence: "low" };
+    return { index: -1, confidence: "low" };
+  }
+
+  function isNumericColumn(rows, idx, sample = 30) {
+    let seen = 0, numeric = 0;
+    for (const r of rows) {
+      if (seen >= sample) break;
+      const v = (r[idx] ?? "").trim();
+      if (v === "") continue;
+      seen++;
+      if (/^-?[\d.,]+\s*[a-zA-Z$€£¥%]*$/.test(v)) numeric++;
+    }
+    return seen > 0 && numeric / seen > 0.7;
+  }
+
+  function parseMoney(v) {
+    const n = Number(String(v ?? "").replace(/[^0-9.\-]/g, ""));
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  const TRUTHY = new Set(["1", "true", "yes", "y", "x", "✓", "checked", "approve", "approved", "for"]);
+  const isChecked = (v) => TRUTHY.has(String(v ?? "").trim().toLowerCase());
+
+  /* ------------------------------------------------------------ state */
+
+  const state = {
+    proposals: null,   // { headers, rows } raw CSV
+    projMap: null,     // { name: idx, cost: idx }
+    ballots: null,     // { headers, rows } raw CSV
+    ballotMode: null,  // "matrix" | "list"
+    ballotMap: null,   // matrix: { colByProposalId: {id: colIdx} } ; list: { voterIdx, approvalsIdx }
+  };
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function money(n) { return n.toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+
+  function markStepDone(n, done) {
+    document.getElementById(`step${n}-n`).parentElement.classList.toggle("done", done);
+    document.getElementById(`step${n}-n`).textContent = done ? "✓" : String(n);
+  }
+
+  /* ------------------------------------------------------------ step 1: proposals */
+
+  function renderProjectMapping() {
+    const { headers, rows } = state.proposals;
+    const nameGuess = bestMatch(headers, ["name", "title", "project", "proposal", "id"]);
+    const costGuess = (() => {
+      const byName = bestMatch(headers, ["cost", "price", "amount", "budget", "ask", "requested"]);
+      if (byName.index >= 0 && isNumericColumn(rows, byName.index)) return byName;
+      const numericCols = headers.map((_, i) => i).filter((i) => i !== nameGuess.index && isNumericColumn(rows, i));
+      return numericCols.length ? { index: numericCols[0], confidence: "low" } : { index: -1, confidence: "low" };
+    })();
+
+    const host = document.getElementById("proj-mapping");
+    host.classList.remove("hidden");
+    host.textContent = "";
+    const grid = el("div", "mapping-grid");
+    grid.appendChild(mappingSelect("Proposal name / id", headers, nameGuess, (idx) => {
+      state.projMap.name = idx; recomputeReady();
+    }));
+    grid.appendChild(mappingSelect("Cost", headers, costGuess, (idx) => {
+      state.projMap.cost = idx; recomputeReady();
+    }));
+    host.appendChild(grid);
+
+    state.projMap = { name: nameGuess.index, cost: costGuess.index };
+    renderProjectPreview();
+    recomputeReady();
+  }
+
+  function mappingSelect(label, headers, guess, onChange) {
+    const row = el("div", "mapping-row");
+    const k = el("div", "k");
+    k.appendChild(document.createTextNode(label + " "));
+    const badge = el("span", "confidence " + (guess.confidence === "high" ? "high" : "low"),
+      guess.index < 0 ? "not found" : guess.confidence === "high" ? "auto-detected" : "guessed — check this");
+    k.appendChild(badge);
+    row.appendChild(k);
+
+    const sel = document.createElement("select");
+    const none = document.createElement("option");
+    none.value = "-1"; none.textContent = "(choose a column)";
+    sel.appendChild(none);
+    headers.forEach((h, i) => {
+      const o = document.createElement("option");
+      o.value = String(i); o.textContent = h || `(column ${i + 1})`;
+      if (i === guess.index) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", () => {
+      onChange(Number(sel.value));
+      renderProjectPreview();
+      renderBallotMapping(); // proposal names may have changed
+    });
+    row.appendChild(sel);
+    return row;
+  }
+
+  function getProposals() {
+    if (!state.proposals || !state.projMap || state.projMap.name < 0 || state.projMap.cost < 0) return null;
+    const { rows } = state.proposals;
+    const seen = new Map();
+    const out = [];
+    const problems = [];
+    rows.forEach((r, i) => {
+      const name = (r[state.projMap.name] ?? "").trim();
+      if (!name) return;
+      const cost = parseMoney(r[state.projMap.cost]);
+      if (!Number.isFinite(cost) || cost <= 0) {
+        problems.push(`row ${i + 2}: "${name}" has no usable cost (got "${r[state.projMap.cost] ?? ""}")`);
+        return;
+      }
+      if (seen.has(name)) {
+        problems.push(`row ${i + 2}: "${name}" duplicates an earlier proposal — kept the first, skipped this one`);
+        return;
+      }
+      seen.set(name, true);
+      out.push({ id: name, cost });
+    });
+    return { proposals: out, problems };
+  }
+
+  function renderProjectPreview() {
+    const host = document.getElementById("proj-preview");
+    const result = getProposals();
+    host.classList.remove("hidden");
+    host.textContent = "";
+    if (!result) { host.textContent = ""; return; }
+    const { proposals, problems } = result;
+
+    const summary = el("p", "muted",
+      `${proposals.length} usable proposal${proposals.length === 1 ? "" : "s"}` +
+      (problems.length ? `, ${problems.length} row${problems.length === 1 ? "" : "s"} skipped` : ""));
+    host.appendChild(summary);
+
+    if (problems.length) {
+      const c = el("div", "callout warn");
+      c.appendChild(el("div", null, problems.slice(0, 6).join(" • ") + (problems.length > 6 ? ` … and ${problems.length - 6} more` : "")));
+      host.appendChild(c);
+    }
+    if (proposals.length) {
+      const scroll = el("div", "tbl-scroll");
+      const t = el("table");
+      const thead = el("thead"); const hr = el("tr");
+      hr.append(el("th", null, "Proposal"), el("th", "r", "Cost"));
+      thead.appendChild(hr); t.appendChild(thead);
+      const tb = el("tbody");
+      proposals.slice(0, 8).forEach((p) => {
+        const tr = el("tr");
+        tr.append(el("td", null, p.id), el("td", "r mono", money(p.cost)));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      scroll.appendChild(t);
+      host.appendChild(scroll);
+      if (proposals.length > 8) host.appendChild(el("p", "muted", `… and ${proposals.length - 8} more`));
+    }
+    markStepDone(1, proposals.length > 0);
+    recomputeReady();
+  }
+
+  /** Wires both click-to-choose and drag-and-drop onto one drop zone. */
+  function wireFileZone(zoneId, inputId, onFile) {
+    const zone = document.getElementById(zoneId);
+    const input = document.getElementById(inputId);
+    input.addEventListener("change", () => { if (input.files[0]) onFile(input.files[0]); });
+    ["dragenter", "dragover"].forEach((ev) =>
+      zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((ev) =>
+      zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("over"); }));
+    zone.addEventListener("drop", (e) => {
+      if (e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]);
+    });
+  }
+
+  wireFileZone("proj-drop", "proj-file", async (f) => {
+    state.proposals = parseCSV(await f.text());
+    renderProjectMapping();
+  });
+
+  /* ------------------------------------------------------------ step 2: ballots */
+
+  function renderBallotMapping() {
+    if (!state.ballots) return;
+    const { headers, rows } = state.ballots;
+    const proj = getProposals();
+    const proposalNames = proj ? proj.proposals.map((p) => p.id) : [];
+
+    // Mode detection: does a meaningful fraction of headers name a known
+    // proposal? If so it's a wide one-hot matrix. Otherwise look for a
+    // single column whose values look like comma/semicolon lists.
+    const normedHeaders = headers.map(norm);
+    const normedProposals = new Set(proposalNames.map(norm));
+    const matrixHits = normedHeaders.filter((h) => normedProposals.has(h)).length;
+    const looksLikeMatrix = proposalNames.length > 0 && matrixHits >= Math.max(2, proposalNames.length * 0.4);
+
+    const listGuess = bestMatch(headers, ["approvals", "approved", "approval", "votes", "vote", "choices", "selections", "picks"]);
+
+    const host = document.getElementById("ballot-mapping");
+    host.classList.remove("hidden");
+    host.textContent = "";
+
+    const modeRow = el("div", "muted");
+    modeRow.style.display = "flex"; modeRow.style.gap = "14px"; modeRow.style.alignItems = "center";
+    const matrixBtn = el("button", null, "One column per proposal");
+    const listBtn = el("button", null, "One approvals column");
+    [matrixBtn, listBtn].forEach((b) => { b.type = "button"; b.style.fontSize = ".85rem"; });
+    modeRow.append("Ballot shape:", matrixBtn, listBtn);
+    host.appendChild(modeRow);
+
+    const body = el("div");
+    host.appendChild(body);
+
+    function selectMode(mode) {
+      state.ballotMode = mode;
+      matrixBtn.classList.toggle("primary", mode === "matrix");
+      listBtn.classList.toggle("primary", mode === "list");
+      body.textContent = "";
+      if (mode === "matrix") renderMatrixMapping(body, headers, proposalNames);
+      else renderListMapping(body, headers, listGuess);
+      renderBallotPreview();
+    }
+    matrixBtn.addEventListener("click", () => selectMode("matrix"));
+    listBtn.addEventListener("click", () => selectMode("list"));
+    selectMode(looksLikeMatrix ? "matrix" : "list");
+  }
+
+  function renderMatrixMapping(body, headers, proposalNames) {
+    const normedHeaders = headers.map(norm);
+    state.ballotMap = { colByProposalId: {} };
+    const grid = el("div", "mapping-grid");
+    proposalNames.forEach((name) => {
+      const idx = normedHeaders.indexOf(norm(name));
+      state.ballotMap.colByProposalId[name] = idx;
+      const row = el("div", "mapping-row");
+      row.appendChild(el("div", "k", name));
+      const sel = document.createElement("select");
+      const none = document.createElement("option");
+      none.value = "-1"; none.textContent = "(not in this file)";
+      sel.appendChild(none);
+      headers.forEach((h, i) => {
+        const o = document.createElement("option");
+        o.value = String(i); o.textContent = h || `(column ${i + 1})`;
+        if (i === idx) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", () => {
+        state.ballotMap.colByProposalId[name] = Number(sel.value);
+        renderBallotPreview();
+      });
+      row.appendChild(sel);
+      grid.appendChild(row);
+    });
+    body.appendChild(grid);
+    if (!proposalNames.length) {
+      body.appendChild(el("p", "muted", "Map your proposals in step 1 first — their names are the columns to look for here."));
+    }
+  }
+
+  function renderListMapping(body, headers, listGuess) {
+    state.ballotMap = { approvalsIdx: listGuess.index };
+    const grid = el("div", "mapping-grid");
+    grid.appendChild(mappingSelect("Column listing approvals", headers, listGuess, (idx) => {
+      state.ballotMap.approvalsIdx = idx; renderBallotPreview();
+    }));
+    body.appendChild(grid);
+    body.appendChild(el("p", "muted",
+      "Values like “Benches, Lighting, Fence” or “Benches; Lighting; Fence” — " +
+      "names are matched against your proposal names, case- and space-insensitive."));
+  }
+
+  function getBallots() {
+    if (!state.ballots || !state.ballotMap) return null;
+    const { rows } = state.ballots;
+    const proj = getProposals();
+    if (!proj) return null;
+    const validNames = new Map(proj.proposals.map((p) => [norm(p.id), p.id]));
+    const problems = [];
+    const ballots = [];
+
+    if (state.ballotMode === "matrix") {
+      const cols = Object.entries(state.ballotMap.colByProposalId).filter(([, idx]) => idx >= 0);
+      if (!cols.length) return { ballots: [], problems: ["no proposal columns mapped"] };
+      rows.forEach((r) => {
+        const approvals = cols.filter(([, idx]) => isChecked(r[idx])).map(([name]) => name);
+        if (approvals.length) ballots.push({ approvals });
+      });
+    } else {
+      const idx = state.ballotMap.approvalsIdx;
+      if (idx < 0) return { ballots: [], problems: ["no approvals column chosen"] };
+      let unmatched = 0;
+      rows.forEach((r) => {
+        const raw = (r[idx] ?? "").trim();
+        if (!raw) return;
+        const parts = raw.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
+        const approvals = [];
+        for (const part of parts) {
+          const match = validNames.get(norm(part));
+          if (match) approvals.push(match);
+          else unmatched++;
+        }
+        if (approvals.length) ballots.push({ approvals });
+      });
+      if (unmatched) problems.push(`${unmatched} approval${unmatched === 1 ? "" : "s"} did not match a known proposal name and were dropped`);
+    }
+    return { ballots, problems };
+  }
+
+  function renderBallotPreview() {
+    const host = document.getElementById("ballot-preview");
+    host.classList.remove("hidden");
+    host.textContent = "";
+    const result = getBallots();
+    if (!result) return;
+    const { ballots, problems } = result;
+
+    host.appendChild(el("p", "muted",
+      `${ballots.length.toLocaleString()} usable ballot${ballots.length === 1 ? "" : "s"}` +
+      (ballots.length ? `, approving a median of ${median(ballots.map((b) => b.approvals.length))} proposal${"s"} each` : "")));
+    if (problems.length) {
+      const c = el("div", "callout warn");
+      c.textContent = problems.join(" • ");
+      host.appendChild(c);
+    }
+    markStepDone(2, ballots.length > 0);
+    recomputeReady();
+  }
+
+  function median(xs) {
+    if (!xs.length) return 0;
+    const s = [...xs].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+  }
+
+  wireFileZone("ballot-drop", "ballot-file", async (f) => {
+    state.ballots = parseCSV(await f.text());
+    renderBallotMapping();
+  });
+
+  document.getElementById("budget").addEventListener("input", recomputeReady);
+
+  function recomputeReady() {
+    const proj = getProposals();
+    const bal = getBallots();
+    const budget = Number(document.getElementById("budget").value);
+    const ready = proj && proj.proposals.length > 0 && bal && bal.ballots.length > 0 && Number.isFinite(budget) && budget > 0;
+    document.getElementById("run").disabled = !ready;
+  }
+
+  /* ------------------------------------------------------------ step 3: run */
+
+  document.getElementById("run").addEventListener("click", () => {
+    const { proposals } = getProposals();
+    const { ballots } = getBallots();
+    const budget = Number(document.getElementById("budget").value);
+    const completion = document.getElementById("completion").checked;
+
+    let binding, shadow;
+    try {
+      // No entropy draw here — this page computes a counterfactual on
+      // data you already have, it doesn't run a round. A fixed seed makes
+      // the comparison reproducible; if a real tie-break matters for your
+      // actual round, that belongs in the protocol, not this calculator.
+      const seed = sha256(JSON.stringify({ proposals, n: ballots.length, budget }));
+      const seedNum = parseInt(seed.slice(0, 8), 16);
+      binding = mostVotesFirst(proposals, ballots, budget, seedNum);
+      shadow = equalShares(proposals, ballots, budget, seedNum, { completion });
+    } catch (err) {
+      renderError(err);
+      return;
+    }
+    renderResult(proposals, ballots, budget, binding, shadow);
+  });
+
+  function renderError(err) {
+    const host = document.getElementById("out");
+    host.textContent = "";
+    const c = el("div", "callout error");
+    c.appendChild(el("div", null, "Could not compute a result: " + err.message));
+    host.appendChild(c);
+  }
+
+  function renderResult(proposals, ballots, budget, binding, shadow) {
+    const host = document.getElementById("out");
+    host.textContent = "";
+    const cmp = compare(binding, shadow, proposals);
+
+    const v = el("div", "verdict " + (cmp.agree ? "agree" : "disagree"));
+    v.appendChild(el("p", "headline", cmp.agree
+      ? "The two rules agree."
+      : "The two rules disagree."));
+    v.appendChild(el("p", "detail", cmp.agree
+      ? `Same proposals funded either way — ${money(binding.spent)} of ${money(budget)}. The simple rule cost nothing in fairness on this round.`
+      : `They differ on ${money(cmp.divergentCost)} of proposals. Neither result is dishonest — this is what the choice of rule does, which is the case for publishing both.`));
+    host.appendChild(v);
+
+    const c = el("section", "card");
+    const head = el("div", "card-head");
+    head.appendChild(el("h2", null, "What each rule funds"));
+    head.appendChild(el("span", "muted", `${ballots.length.toLocaleString()} ballots, ${money(budget)} budget`));
+    c.appendChild(head);
+    const body = el("div", "card-body");
+
+    const fundedG = new Set(binding.funded);
+    const fundedM = new Set(shadow.funded);
+    const counts = approvalCounts(proposals, ballots);
+    const rows = [...proposals].sort((a, b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0));
+
+    const scroll = el("div", "tbl-scroll");
+    const t = el("table");
+    const thead = el("thead"); const hr = el("tr");
+    hr.append(el("th", null, "Proposal"), el("th", "r", "Cost"), el("th", "r", "Approvals"),
+      el("th", "c", "Most votes first"), el("th", "c", "Equal shares"));
+    thead.appendChild(hr); t.appendChild(thead);
+    const tb = el("tbody");
+    rows.forEach((p) => {
+      const inG = fundedG.has(p.id), inM = fundedM.has(p.id);
+      const tr = el("tr", inG !== inM ? "mismatch" : "");
+      tr.append(
+        el("td", null, p.id),
+        el("td", "r mono", money(p.cost)),
+        el("td", "r mono", String(counts.get(p.id) || 0)),
+        markCell(inG, "yes-g"),
+        markCell(inM, "yes-m")
+      );
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    const tfoot = el("tfoot");
+    const fr = el("tr");
+    fr.append(el("td", null, "Spent"), el("td"), el("td"),
+      el("td", "c mono", money(binding.spent) + (binding.leftover > 0 ? ` (${money(binding.leftover)} left)` : "")),
+      el("td", "c mono", money(shadow.spent) + (shadow.leftover > 0 ? ` (${money(shadow.leftover)} left)` : "")));
+    tfoot.appendChild(fr);
+    t.appendChild(tfoot);
+    scroll.appendChild(t);
+    body.appendChild(scroll);
+    c.appendChild(body);
+    host.appendChild(c);
+
+    host.appendChild(el("p", "muted",
+      "A black edge marks a proposal the two rules disagree about. Copy this table (or the " +
+      "underlying CSVs) into your own results announcement — publishing both is the point."));
+  }
+
+  function markCell(yes, cls) {
+    const td = el("td", "c");
+    const m = el("span", "mark " + (yes ? cls : "no"));
+    m.appendChild(el("span", "dot"));
+    m.appendChild(document.createTextNode(yes ? "Funded" : "—"));
+    td.appendChild(m);
+    return td;
+  }
+})();
+</script>
+</body>
+</html>

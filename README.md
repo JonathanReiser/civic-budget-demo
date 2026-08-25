@@ -135,6 +135,21 @@ them, and the Method of Equal Shares in **two**. The fair rule is not merely
 theoretical — but it is also not what communities are choosing, which is
 exactly the situation a published counterfactual is for.
 
+## If you already ran a round
+
+Everything below this point is a full protocol — a committed roll, public
+ballots, a hash-chained record — for running a round from scratch. Adopting
+all of it is a real ask.
+
+If you already ran a participatory budget round with any tool at all, you
+don't need any of that to get the argument above onto your own data. **[web/calculator.html](web/calculator.html)**
+takes your proposals and ballots as plain CSVs — however messy, whatever
+column names — computes both rules locally in your browser, and shows what
+each would fund. Nothing you upload leaves the tab; there's no server to
+send it to. It's the same `mostVotesFirst`/`equalShares` code as the
+protocol below, not a rewritten copy, so the number it gives you is the
+number the protocol would give you.
+
 ## The protocol
 
 ```
@@ -288,8 +303,11 @@ src/publish.js       write and read the published record
 src/sha256.js        one sha256 that runs in Node and in a browser
 
 web/verify.html      the verifier — one file, no server, works offline
-  template.html      its markup and styling
-  build.js           inlines src/ into verify.html; --check catches drift
+web/calculator.html  the counterfactual for an EXISTING PB round — drop
+                      in your own CSVs, no protocol adoption required
+  template.html          verify.html's markup and styling
+  calculator-template.html  calculator.html's
+  build.js           inlines src/ into both pages; --check catches drift
 
 analysis/            does the choice of rule actually matter? (see analysis/README.md)
   fetch.js           catalogue and download real elections from pabulib.org

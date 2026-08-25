@@ -6,8 +6,10 @@
   "scripts": {
     "demo": "node demo.js",
     "test": "node --test",
-    "verifier": "node web/build.js",
-    "verifier:check": "node web/build.js --check"
+    "pages": "node web/build.js",
+    "pages:check": "node web/build.js --check",
+    "verifier": "node web/build.js verify",
+    "calculator": "node web/build.js calculator"
   },
   "license": "ISC"
 }
