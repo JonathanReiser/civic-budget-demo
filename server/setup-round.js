@@ -22,9 +22,11 @@ import { Ledger } from "../src/ledger.js";
 import { issueTokens, buildRoll, commitRoll } from "../src/roll.js";
 import { commitRound } from "../src/budget.js";
 import { publish, openPublished } from "../src/publish.js";
+import { renderSlips } from "./slips.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LEDGER_PATH = join(HERE, "round.json");
+const SLIPS_PATH = join(HERE, "slips.html");
 
 // Demo residents, same shape as demo.js's — real deployment replaces this
 // list and the tokens are handed out on paper, not printed to a terminal.
@@ -73,9 +75,15 @@ async function main() {
 
   writeFileSync(LEDGER_PATH, publish(ledger, { note: "Maple Street — set up via server/setup-round.js" }));
 
+  writeFileSync(SLIPS_PATH, renderSlips(registrations, { roundName: "Maple Street — discretionary fund" }));
+
   console.log(`\nWrote ${LEDGER_PATH}. ${roll.count} households on the roll, ${PROPOSALS.length} proposals, $${BUDGET} budget.\n`);
-  console.log("Voter credentials (a real deployment hands these out on paper, once,");
-  console.log("and the operator does not keep a copy — see src/roll.js):\n");
+  console.log(`Wrote ${SLIPS_PATH} — one printable slip per voter.`);
+  console.log("Print it now, cut the slips, and delete the file. A real deployment does");
+  console.log("not keep a copy of anyone's token after handing it out — see src/roll.js,");
+  console.log("and see server/PAPER-PATH.md for the registration-desk procedure.\n");
+  console.log("Voter credentials, same reason printed here as scrollback — clear your");
+  console.log("terminal history after this too:\n");
   for (const r of registrations) {
     console.log(`  ${r.voterId.padEnd(28)} ${r.token}`);
   }

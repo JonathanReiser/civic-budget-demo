@@ -232,7 +232,7 @@ written down.
 **The scripted demo** — one full round, no server, real network calls:
 
 ```
-npm test     # 165 tests, no network
+npm test     # 173 tests, no network
 npm run demo # full round against the real ANU + NIST endpoints, writes published-round.json
 ```
 
@@ -298,13 +298,15 @@ not just a naive one.
   not have: TLS, rate limiting, or any access control on the admin route
   that closes the round. Putting this where strangers can reach it is a
   real, separate decision — see `server/server.js`'s own header.
-- **Tokens are printed to a terminal at setup time.** In a real
-  deployment they're handed to people once, on paper, and the operator
-  does not keep them — an operator who keeps every token can forge any
-  voter's proof of membership. `server/setup-round.js` printing them is a
-  demo affordance, not a design; so is `demo.js` grouping like-minded
-  voters into blocs to keep its own output readable, even though the
-  tally code and the server both work one real ballot at a time.
+- **Tokens are printed to a terminal, and to `server/slips.html`, at
+  setup time.** `server/PAPER-PATH.md` says to print and delete the file
+  and clear the scrollback right after — the same "the operator does not
+  keep a copy" property `src/roll.js` argues for, applied to paper — but
+  that only holds if someone actually does it. `setup-round.js` printing
+  them at all, rather than handing them to a real print queue directly,
+  is a demo affordance; so is `demo.js` grouping like-minded voters into
+  blocs to keep its own output readable, even though the tally code and
+  the server both work one real ballot at a time.
 - **No identity verification, no accessibility work, no legal review.**
 
 ## Shared with civic-lottery-demo
@@ -348,6 +350,8 @@ server/              the actual protocol, running — real ballots over HTTP
   setup-round.js      operator side: commit a roll + round, print tokens
   server.js           voter side: cast, look up a receipt, close, tally
   ballot.html          the form voters actually use
+  slips.js             printable credential slips (setup-round.js calls this)
+  PAPER-PATH.md         registration desk + paper-ballot procedure
 
 analysis/            does the choice of rule actually matter? (see analysis/README.md)
   fetch.js           catalogue and download real elections from pabulib.org
