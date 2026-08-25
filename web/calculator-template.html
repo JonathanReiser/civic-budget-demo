@@ -145,6 +145,10 @@
       funded on the exact same ballots, so you can publish both. Nothing you upload
       leaves this browser tab.
     </p>
+    <p class="muted">
+      Nothing to upload yet? <button type="button" id="load-sample" style="font-size:.85rem; padding:4px 10px;">Load the dog park example</button>
+      &mdash; fills in both steps below with a worked example, no files needed.
+    </p>
   </header>
 
   <!-- ============ STEP 1: proposals ============ -->
@@ -768,6 +772,38 @@
     td.appendChild(m);
     return td;
   }
+
+  /* ------------------------------------------------------------ sample data */
+
+  // The same worked example used throughout the study and the README —
+  // inlined as text rather than a fetched file, so trying the tool needs
+  // no network request and works exactly as offline as everything else
+  // here. Deliberately messy in the same ways real exports are (a "$"
+  // and a thousands separator in the costs) so the example demonstrates
+  // the column-mapping step actually doing something, not just a clean
+  // best case.
+  const SAMPLE_PROPOSALS_CSV =
+    'Project Title,Ask ($)\n' +
+    'Dog park benches,"2,000"\n' +
+    'Dog park lighting,1500\n' +
+    'Dog park fence,$1500\n' +
+    'Community garden tools,1500\n' +
+    'After-school snacks,1500\n';
+  const SAMPLE_BALLOTS_CSV =
+    'Voter ID,Dog park benches,Dog park lighting,Dog park fence,Community garden tools,After-school snacks\n' +
+    '1,x,x,x,,\n' +
+    '2,x,x,x,,\n' +
+    '3,,,,x,x\n';
+
+  document.getElementById("load-sample").addEventListener("click", () => {
+    state.proposals = parseCSV(SAMPLE_PROPOSALS_CSV);
+    renderProjectMapping();
+    state.ballots = parseCSV(SAMPLE_BALLOTS_CSV);
+    renderBallotMapping();
+    document.getElementById("budget").value = "5000";
+    recomputeReady();
+    document.getElementById("proj-mapping").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 })();
 </script>
 </body>
