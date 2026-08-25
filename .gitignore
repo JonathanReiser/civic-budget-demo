@@ -1,4 +1,5 @@
 node_modules/
 analysis/data/
 published-round.json
+server/round.json
 linkedin-draft.md

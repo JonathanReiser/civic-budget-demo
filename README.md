@@ -166,6 +166,12 @@ number the protocol would give you.
 6. VERIFY   anyone replays all of it from the ledger alone
 ```
 
+Steps 0–1 are `server/setup-round.js`; step 2 runs against `server/server.js`'s
+real HTTP API, through the ballot form at `server/ballot.html` or directly;
+steps 3–5 are one call to `POST /api/admin/close-and-tally`; step 6 is
+`web/verify.html`, unchanged, on whatever the server wrote to disk. See
+"Running it" below for the actual commands.
+
 **Why the tie-break entropy comes after the close.** The obvious
 alternative — break ties by whichever proposal was listed first — hands a
 quiet tiebreaking vote to whoever typed up the ballot paper. Seeding from
@@ -223,8 +229,10 @@ written down.
 
 ## Running it
 
+**The scripted demo** — one full round, no server, real network calls:
+
 ```
-npm test     # 141 tests, no network
+npm test     # 165 tests, no network
 npm run demo # full round against the real ANU + NIST endpoints, writes published-round.json
 ```
 
@@ -240,6 +248,28 @@ seed, which is exactly why there are two sources.)
 
 Tie-broken proposals will differ between demo runs, because the seed is
 real. That is the feature.
+
+**The real thing, running locally** — an actual server, actual ballots
+over HTTP:
+
+```
+node server/setup-round.js   # commits a roll + round, prints voter tokens
+node server/server.js        # http://localhost:8420
+```
+
+Open `http://localhost:8420` for the ballot form, or vote directly:
+
+```
+curl -X POST http://localhost:8420/api/vote \
+  -H 'Content-Type: application/json' \
+  -d '{"voterId":"maple-st-household-01","token":"<their token>","approvals":["benches"]}'
+```
+
+Then `curl -X POST http://localhost:8420/api/admin/close-and-tally` to
+close voting, draw real entropy, and tally — and drop the resulting
+`server/round.json` on `web/verify.html`, same as the scripted demo's
+output. It's the same file shape either way, because it's the same
+`publish()`.
 
 ## What's real here and what's a stand-in
 
@@ -258,18 +288,23 @@ not just a naive one.
   everyone can get it, and nothing here stops an operator from handing
   different files to different people. A single canonical location — a
   notice board, a website, one transaction per entry on a chain — is the
-  next real step, and `src/ledger.js` says the same in its own header.
-  `src/ledger.js` says the same thing in its own header;
+  next real step. `src/ledger.js` says the same thing in its own header;
   governance-playground demonstrates the real Solidity/Hardhat deployment
   elsewhere in this research program.
-- **Voters are simulated as identical blocs.** Real ballots are cast one
-  person at a time. `demo.js` groups people who vote alike to keep the
-  output readable; the tally code itself works per-ballot.
-- **Tokens are returned to the caller at issue time.** In a real
+- **`server/` runs the real thing, but only on a laptop.** Ballots go
+  through real HTTP, get checked by the real `castBallot()`, and are
+  durable on disk before the voter is told it worked — proven, not just
+  claimed, by `test/server.test.js`'s concurrent-vote test. What it does
+  not have: TLS, rate limiting, or any access control on the admin route
+  that closes the round. Putting this where strangers can reach it is a
+  real, separate decision — see `server/server.js`'s own header.
+- **Tokens are printed to a terminal at setup time.** In a real
   deployment they're handed to people once, on paper, and the operator
   does not keep them — an operator who keeps every token can forge any
-  voter's proof of membership. `issueTokens()` returning them is a demo
-  affordance, not a design.
+  voter's proof of membership. `server/setup-round.js` printing them is a
+  demo affordance, not a design; so is `demo.js` grouping like-minded
+  voters into blocs to keep its own output readable, even though the
+  tally code and the server both work one real ballot at a time.
 - **No identity verification, no accessibility work, no legal review.**
 
 ## Shared with civic-lottery-demo
@@ -308,6 +343,11 @@ web/calculator.html  the counterfactual for an EXISTING PB round — drop
   template.html          verify.html's markup and styling
   calculator-template.html  calculator.html's
   build.js           inlines src/ into both pages; --check catches drift
+
+server/              the actual protocol, running — real ballots over HTTP
+  setup-round.js      operator side: commit a roll + round, print tokens
+  server.js           voter side: cast, look up a receipt, close, tally
+  ballot.html          the form voters actually use
 
 analysis/            does the choice of rule actually matter? (see analysis/README.md)
   fetch.js           catalogue and download real elections from pabulib.org

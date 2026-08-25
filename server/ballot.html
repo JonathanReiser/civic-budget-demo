@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast your ballot</title>
+<!--
+  Hand-written, not generated. Unlike web/verify.html and
+  web/calculator.html, this page carries none of the counting rules — it
+  only talks to server.js's JSON API, which is where castBallot() and
+  friends actually run. There is nothing here that could drift from
+  src/, so it doesn't need the build.js treatment.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #eceef0; --surface: #ffffff; --sunk: #e3e6e9;
+    --ink: #14181c; --ink-mid: #4a545e; --ink-soft: #6d7883;
+    --line: #ccd2d8; --hair: #dfe3e7;
+    --pass: #146b52; --pass-bg: #dcece6;
+    --fail: #9c2c1c; --fail-bg: #f6e0dc;
+    --accent: #24506e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #101418; --surface: #181d22; --sunk: #131418;
+      --ink: #e6eaee; --ink-mid: #a6b0ba; --ink-soft: #7f8a94;
+      --line: #2c343c; --hair: #232a31;
+      --pass: #57c39d; --pass-bg: #102c24;
+      --fail: #e88b78; --fail-bg: #33170f;
+      --accent: #8fb6d6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 36px 20px 70px; display: flex; flex-direction: column; gap: 22px; }
+  h1 { font-size: 1.8rem; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 1.05rem; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--ink-soft); font-size: .88rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  label { font-size: .87rem; font-weight: 600; display: block; margin-bottom: 4px; }
+  input[type=text] {
+    width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px;
+    background: var(--surface); color: var(--ink);
+  }
+  .proposal { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  .proposal:last-child { border-bottom: none; }
+  .proposal input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); }
+  .proposal .name { font-weight: 600; }
+  .proposal .cost { color: var(--ink-soft); font-size: .85rem; }
+  button {
+    font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 5px; border: 1px solid var(--accent);
+    background: var(--accent); color: var(--surface); cursor: pointer;
+  }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .banner { border-radius: 6px; padding: 16px 18px; border: 1px solid var(--line); display: none; flex-direction: column; gap: 6px; }
+  .banner.show { display: flex; }
+  .banner.ok { background: var(--pass-bg); border-left: 4px solid var(--pass); color: var(--ink); }
+  .banner.err { background: var(--fail-bg); border-left: 4px solid var(--fail); color: var(--ink); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; background: var(--sunk); padding: 1px 5px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Cast your ballot</h1>
+    <p class="muted" id="subtitle">Loading the round…</p>
+  </header>
+
+  <div id="banner-ok" class="banner ok">
+    <strong>Ballot recorded.</strong>
+    <p>Your receipt — save this. You can look up your ballot with it at any time.</p>
+    <code id="receipt-code"></code>
+  </div>
+  <div id="banner-err" class="banner err">
+    <strong>Couldn't record that.</strong>
+    <p id="err-text"></p>
+  </div>
+
+  <form id="ballot-form" class="card">
+    <div>
+      <label for="voterId">Household ID</label>
+      <input type="text" id="voterId" autocomplete="off" placeholder="maple-st-household-01">
+    </div>
+    <div>
+      <label for="token">Your token</label>
+      <input type="text" id="token" autocomplete="off" placeholder="the credential you were handed">
+    </div>
+    <div>
+      <label>Proposals — approve as many as you want</label>
+      <div id="proposals"></div>
+    </div>
+    <button type="submit" id="submit">Cast ballot</button>
+  </form>
+
+  <div class="card">
+    <h2>Check your receipt</h2>
+    <p class="muted">Paste a receipt to confirm it's in the record, exactly as cast.</p>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="receipt-lookup" placeholder="receipt">
+      <button type="button" id="lookup-btn" style="white-space:nowrap;">Look up</button>
+    </div>
+    <p id="lookup-result" class="muted"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function money(n) { return "$" + n.toLocaleString(); }
+
+  async function loadRound() {
+    const res = await fetch("/api/round");
+    const round = await res.json();
+    if (!res.ok) throw new Error(round.error || "could not load the round");
+    return round;
+  }
+
+  function renderProposals(round) {
+    const host = document.getElementById("proposals");
+    host.textContent = "";
+    round.proposals.forEach((p) => {
+      const row = document.createElement("div");
+      row.className = "proposal";
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = p.id; cb.id = "p-" + p.id;
+      const label = document.createElement("label");
+      label.htmlFor = cb.id; label.style.margin = "0"; label.style.flex = "1"; label.style.fontWeight = "400";
+      const name = document.createElement("div");
+      name.className = "name"; name.textContent = p.title || p.name || p.id;
+      const cost = document.createElement("div");
+      cost.className = "cost"; cost.textContent = money(p.cost);
+      label.append(name, cost);
+      row.append(cb, label);
+      host.appendChild(row);
+    });
+  }
+
+  function showBanner(id, text) {
+    document.getElementById("banner-ok").classList.remove("show");
+    document.getElementById("banner-err").classList.remove("show");
+    if (id === "ok") {
+      document.getElementById("receipt-code").textContent = text;
+    } else {
+      document.getElementById("err-text").textContent = text;
+    }
+    document.getElementById("banner-" + id).classList.add("show");
+  }
+
+  async function init() {
+    let round;
+    try {
+      round = await loadRound();
+    } catch (err) {
+      document.getElementById("subtitle").textContent = "Could not load this round: " + err.message;
+      return;
+    }
+
+    document.getElementById("subtitle").textContent =
+      `${round.proposals.length} proposals, ${money(round.budget)} budget, ` +
+      `${round.ballotsCast} of ${round.rollCount} households have voted.` +
+      (round.closed ? " Voting is closed." : "");
+    renderProposals(round);
+    if (round.closed) document.getElementById("submit").disabled = true;
+
+    document.getElementById("ballot-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const voterId = document.getElementById("voterId").value.trim();
+      const token = document.getElementById("token").value.trim();
+      const approvals = Array.from(document.querySelectorAll("#proposals input:checked")).map((el) => el.value);
+
+      const btn = document.getElementById("submit");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/vote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ voterId, token, approvals }),
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.error || "vote was not recorded");
+        showBanner("ok", body.receipt);
+        document.getElementById("ballot-form").reset();
+      } catch (err) {
+        showBanner("err", err.message);
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("lookup-btn").addEventListener("click", async () => {
+      const receipt = document.getElementById("receipt-lookup").value.trim();
+      const out = document.getElementById("lookup-result");
+      if (!receipt) { out.textContent = "Enter a receipt first."; return; }
+      const res = await fetch("/api/receipt/" + encodeURIComponent(receipt));
+      const body = await res.json();
+      out.textContent = body.found
+        ? "Found — approving: " + body.approvals.join(", ")
+        : "No ballot in the record has that receipt.";
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
