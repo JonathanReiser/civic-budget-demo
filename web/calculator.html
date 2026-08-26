@@ -965,13 +965,26 @@ function spentOnApprovals(fundedIds, proposals, ballot) {
     selectMode(looksLikeMatrix ? "matrix" : "list");
   }
 
+  // A dropdown per proposal makes sense when a name has to be matched to
+  // a column by hand. When the header IS the proposal name — the common
+  // case for a checkbox export — showing all of them anyway is a wall of
+  // redundant selects that all say the obviously-right thing. So: only
+  // the proposals that didn't auto-match get a dropdown; the rest get one
+  // sentence, with an escape hatch to override an auto-match that's
+  // wrong (e.g. two proposals whose names collide after normalizing).
   function renderMatrixMapping(body, headers, proposalNames) {
     const normedHeaders = headers.map(norm);
     state.ballotMap = { colByProposalId: {} };
-    const grid = el("div", "mapping-grid");
+    const matched = [];
+    const unmatched = [];
     proposalNames.forEach((name) => {
       const idx = normedHeaders.indexOf(norm(name));
       state.ballotMap.colByProposalId[name] = idx;
+      (idx >= 0 ? matched : unmatched).push(name);
+    });
+
+    function selectRow(name) {
+      const idx = normedHeaders.indexOf(norm(name));
       const row = el("div", "mapping-row");
       row.appendChild(el("div", "k", name));
       const sel = document.createElement("select");
@@ -989,9 +1002,35 @@ function spentOnApprovals(fundedIds, proposals, ballot) {
         renderBallotPreview();
       });
       row.appendChild(sel);
-      grid.appendChild(row);
-    });
-    body.appendChild(grid);
+      return row;
+    }
+
+    function draw(expandAll) {
+      body.textContent = "";
+      if (matched.length) {
+        const summary = el("div", "muted");
+        summary.style.display = "flex"; summary.style.gap = "10px";
+        summary.style.alignItems = "baseline"; summary.style.flexWrap = "wrap";
+        summary.appendChild(document.createTextNode(
+          `${matched.length} proposal${matched.length === 1 ? "" : "s"} matched a column automatically: ${matched.join(", ")}.`
+        ));
+        if (!expandAll) {
+          const btn = el("button", null, "Change a match");
+          btn.type = "button"; btn.style.fontSize = ".8rem";
+          btn.addEventListener("click", () => draw(true));
+          summary.appendChild(btn);
+        }
+        body.appendChild(summary);
+      }
+      const shown = expandAll ? proposalNames : unmatched;
+      if (shown.length) {
+        const grid = el("div", "mapping-grid");
+        shown.forEach((name) => grid.appendChild(selectRow(name)));
+        body.appendChild(grid);
+      }
+    }
+    draw(false);
+
     if (!proposalNames.length) {
       body.appendChild(el("p", "muted", "Map your proposals in step 1 first — their names are the columns to look for here."));
     }
@@ -1062,6 +1101,32 @@ function spentOnApprovals(fundedIds, proposals, ballot) {
       c.textContent = problems.join(" • ");
       host.appendChild(c);
     }
+
+    // The mapping step above never shows the votes themselves — just a
+    // dropdown per proposal and a one-line count. That's the "this is
+    // confusing" gap: nothing here lets you sanity-check what got parsed
+    // before running the comparison. This table is that check.
+    const proj = getProposals();
+    if (ballots.length && proj && proj.proposals.length) {
+      const counts = approvalCounts(proj.proposals, ballots);
+      const rows = [...proj.proposals].sort((a, b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0));
+      const scroll = el("div", "tbl-scroll");
+      const t = el("table");
+      const thead = el("thead"); const hr = el("tr");
+      hr.append(el("th", null, "Proposal"), el("th", "r", "Approvals"));
+      thead.appendChild(hr); t.appendChild(thead);
+      const tb = el("tbody");
+      rows.forEach((p) => {
+        const tr = el("tr");
+        tr.append(el("td", null, p.id), el("td", "r mono", String(counts.get(p.id) || 0)));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      scroll.appendChild(t);
+      host.appendChild(scroll);
+      host.appendChild(el("p", "muted", "This is what got parsed from your file, before either rule runs."));
+    }
+
     markStepDone(2, ballots.length > 0);
     recomputeReady();
   }
